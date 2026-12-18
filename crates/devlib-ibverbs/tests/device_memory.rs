@@ -5,6 +5,8 @@
 //!
 //! Where the library or a device is absent, the test says so and passes.
 
+mod common;
+
 use devlib::LoadError;
 use devlib::test_util::{Watch, absent};
 use devlib_ibverbs::{
@@ -56,14 +58,7 @@ fn device_memory_copies_whole_words_inside_the_allocation_both_ways() {
         }
         Err(other) => panic!("libibverbs is installed and did not resolve: {other}"),
     };
-    let mut names: Vec<String> = std::fs::read_dir("/sys/class/infiniband")
-        .map(|dir| {
-            dir.filter_map(Result::ok)
-                .map(|entry| entry.file_name().to_string_lossy().into_owned())
-                .collect()
-        })
-        .unwrap_or_default();
-    names.sort();
+    let names = common::listed();
     if names.is_empty() {
         return absent("this host lists no RDMA device");
     }
@@ -241,14 +236,10 @@ fn each_device_says_what_it_can_do_and_windows_come_from_max_mw() {
     let Ok(verbs) = Verbs::resolve(&w) else {
         return absent("libibverbs.so.1 is not installed");
     };
-    let Ok(dir) = std::fs::read_dir("/sys/class/infiniband") else {
+    let names = common::listed();
+    if names.is_empty() {
         return absent("this host lists no RDMA device");
-    };
-    let mut names: Vec<String> = dir
-        .filter_map(Result::ok)
-        .map(|entry| entry.file_name().to_string_lossy().into_owned())
-        .collect();
-    names.sort();
+    }
     for name in &names {
         let device = Device::open(&verbs, name).expect("a listed device opens");
         // SAFETY: the context is open: `device` holds it.

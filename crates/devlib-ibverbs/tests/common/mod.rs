@@ -106,6 +106,22 @@ where
     names
 }
 
+/// The names of the devices the kernel lists, sorted, with no call of the library; empty as
+/// [`devices`] is.
+pub fn listed() -> Vec<String> {
+    if std::env::var_os("DEVLIB_NO_DEVICES").is_some() {
+        return Vec::new();
+    }
+    let mut names: Vec<String> = std::fs::read_dir("/sys/class/infiniband")
+        .into_iter()
+        .flatten()
+        .filter_map(Result::ok)
+        .map(|entry| entry.file_name().to_string_lossy().into_owned())
+        .collect();
+    names.sort();
+    names
+}
+
 /// Opens the device called `name` through `verbs`, by a call a test may refuse. `Err` holds
 /// the `errno` of a failed open.
 ///

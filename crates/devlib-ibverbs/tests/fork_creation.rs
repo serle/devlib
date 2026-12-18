@@ -4,6 +4,8 @@
 //! Opens the first device the host lists; where the library or a device is absent, the test
 //! says so and passes.
 
+mod common;
+
 use devlib::LoadError;
 use devlib::test_util::{Watch, absent};
 use devlib_ibverbs::{Device, Pd, ibv_alloc_pd};
@@ -37,12 +39,7 @@ fn a_forked_child_makes_nothing_through_an_inherited_device() {
         }
         Err(other) => panic!("libibverbs is installed and did not resolve: {other}"),
     };
-    let Some(name) = std::fs::read_dir("/sys/class/infiniband")
-        .ok()
-        .and_then(|mut dir| dir.next())
-        .and_then(Result::ok)
-        .map(|entry| entry.file_name().to_string_lossy().into_owned())
-    else {
+    let Some(name) = common::listed().into_iter().next() else {
         return absent("this host lists no RDMA device");
     };
     let device = Device::open(&verbs, &name).expect("a listed device opens");
