@@ -1,0 +1,8 @@
+pub mod devlib_nvshmem
+pub enum devlib_nvshmem::Nvshmem
+impl devlib_nvshmem::Nvshmem
+pub fn devlib_nvshmem::Nvshmem::open(&impl worldports::world::World) -> core::result::Result<&'static devlib::binding::Binding<Self>, devlib::error::LoadError>
+pub fn devlib_nvshmem::Nvshmem::open_by(&impl worldports::world::World, worldports::clock::timestamp::Timestamp) -> core::result::Result<&'static devlib::binding::Binding<Self>, devlib::error::LoadError>
+impl devlib::binding::Library for devlib_nvshmem::Nvshmem
+impl devlib::binding::sealed::Sealed for devlib_nvshmem::Nvshmem
+pub fn devlib_nvshmem::status(&impl worldports::world::World) -> devlib::report::Status

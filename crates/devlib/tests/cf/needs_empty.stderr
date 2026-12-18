@@ -1,0 +1,5 @@
+error: `needs` lists at least one file: a library whose files load alone leaves the key out
+ --> tests/cf/needs_empty.rs:5:12
+  |
+5 |     needs: [],
+  |            ^^

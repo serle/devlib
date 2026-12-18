@@ -1,0 +1,23 @@
+devlib-bpf
+
+This crate declares libbpf's exported functions and C types for devlib. It links no libbpf
+code: the library is opened at run time.
+
+Parts of it are transcribed from libbpf's header bpf/libbpf.h, which is offered under a
+choice of the GNU Lesser General Public License version 2.1 or the BSD 2-Clause licence.
+This crate takes the BSD 2-Clause licence (LICENSES/BSD-2-Clause.txt), for the C types in
+src/abi/. Those files carry the SPDX line and these copyright lines of the header they
+follow:
+
+  bpf/libbpf.h         Copyright (C) 2013-2015 Alexei Starovoitov <ast@kernel.org>
+                       Copyright (C) 2015 Wang Nan <wangnan0@huawei.com>
+                       Copyright (C) 2015 Huawei Inc.
+
+The numbers in src/abi/mod.rs that the kernel's headers name (linux/bpf.h, linux/if_link.h,
+linux/netdev.h) are values of the kernel's interface to user space, written again here.
+
+The BPF objects under tests/fixtures/ are test fixtures of this crate's own, built from the
+sources beside them, and are under the workspace's licence. They are not part of the library
+the crate builds. Each program in them names its licence to the kernel as "Dual MIT/GPL".
+cross.bpf.c includes libbpf's bpf/bpf_helpers.h when it is built, a header offered under the
+same choice as bpf/libbpf.h.

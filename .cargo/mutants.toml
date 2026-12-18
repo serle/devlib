@@ -1,0 +1,25 @@
+# cargo-mutants: every library feature on; the unit tests and every test binary but
+# the two that compile other crates (`compile_fail`, `expansion`), `linkers` included, since
+# only its non-PIE build reaches the PLT-stub paths of `locate` and `undefined_at`.
+all_features = true
+additional_cargo_test_args = [
+    "--lib",
+    "--test", "binding",
+    "--test", "dl_bans",
+    "--test", "examples",
+    "--test", "firmware",
+    "--test", "linkers",
+    "--test", "public_api",
+    "--test", "real_libraries",
+    "--test", "report",
+    "--test", "static_exported",
+    "--test", "static_hidden",
+    "--test", "static_node",
+    "--test", "static_partial",
+    "--test", "tables",
+    "--test", "getter",
+    "--test", "observed",
+    "--test", "union",
+    "--test", "vulkan",
+    "--test", "worlds",
+]

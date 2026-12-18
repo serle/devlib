@@ -1,0 +1,22 @@
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-print-in-tests = true
+allow-dbg-in-tests = true
+doc-valid-idents = ["ConnectX", "NVMe", ".."]
+# The dl bans are every consumer's, and devlib's own: inside devlib only its `dl` module
+# opens a library, under an #[expect] at each call. Nothing calls `dlclose`: that
+# ban's one #[expect] is its canary's. tests/dl_bans.rs holds the canaries and requires these paths.
+disallowed-methods = [
+  { path = "libc::dlopen", reason = "only devlib's `dl` module opens a library" },
+  { path = "libc::dlmopen", reason = "only devlib's `dl` module opens a library" },
+  { path = "libc::dlsym", reason = "only devlib's `dl` module looks a symbol up" },
+  { path = "libc::dlvsym", reason = "only devlib's `dl` module looks a symbol up" },
+  { path = "libloading::Library::new", reason = "only devlib's `dl` module opens a library" },
+  { path = "libc::dlclose", reason = "a library devlib binds is never closed" },
+  { path = "worldports::Loader::open", reason = "only devlib's `dl` module opens a library" },
+  { path = "worldports::Loader::open_set", reason = "only devlib's `dl` module opens a library" },
+  { path = "worldports::Loader::symbol", reason = "only devlib's `dl` module looks a symbol up" },
+  { path = "worldports::Loader::versioned_symbol", reason = "only devlib's `dl` module looks a symbol up" },
+  { path = "worldports::Loader::global_symbol", reason = "only devlib's `dl` module looks a symbol up" },
+  { path = "worldports::Loader::global_versioned_symbol", reason = "only devlib's `dl` module looks a symbol up" },
+]

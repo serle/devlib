@@ -1,0 +1,5 @@
+error: `acme_count` is made on `q`, a handle of the dispatcher `Queue`, and does not say whose callbacks may run inside it: `dispatches: Queue` if the library can run them during this call (read its source for every call of the callback), or `dispatches: none`
+  --> tests/cf_callbacks/row_on_a_handle_without_dispatches.rs:25:9
+   |
+25 |         acme_count: {
+   |         ^^^^^^^^^^

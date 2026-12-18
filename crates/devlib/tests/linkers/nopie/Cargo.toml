@@ -1,0 +1,9 @@
+[package]
+name = "nopie"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+devlib.workspace = true
+worldports-host.workspace = true

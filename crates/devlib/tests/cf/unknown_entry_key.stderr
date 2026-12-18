@@ -1,0 +1,5 @@
+error: unknown entry key; expected `node` or `since`
+ --> tests/cf/unknown_entry_key.rs:4:14
+  |
+4 |     #[devlib(version = "IBVERBS_1.1")]
+  |              ^^^^^^^

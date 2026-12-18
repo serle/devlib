@@ -1,0 +1,106 @@
+[package]
+name = "devlib"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Opens the device driver libraries of a Linux 7.0 host at runtime: the process's own copy first, one version floor per library, symbol tables, and a status report"
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+documentation = "https://docs.rs/devlib"
+keywords = ["ffi", "dlopen", "driver", "linux", "hardware"]
+categories = ["external-ffi-bindings", "hardware-support", "os::linux-apis"]
+include = ["src/**", "build.rs", "README.md", "tests/fixtures/c/**", "LICENSE-*"]
+# One devlib per binary: Cargo refuses a second copy in one build.
+links = "devlib"
+
+[package.metadata.docs.rs]
+features = ["firmware"]
+
+[features]
+default = []
+# The core declares no library, so it has no library feature: each family is a crate of its own.
+# The kernel-side floors: firmware and out-of-tree modules.
+firmware = []
+# The lease ledger's counters in a build without debug assertions (`devlib::lease::Ledger`):
+# they are always kept where debug assertions are on.
+ledger = []
+# Test only, not surface: declarations over the C fixture libraries build.rs then builds
+# (tests/fixtures/c), reached through the hidden `__private::fixtures`.
+fixtures = []
+# Test only: what a family's tests share (`devlib::test_util`): the checks of its C types and
+# signatures against the installed headers, the observer that counts and refuses its calls, and
+# a loader over tables of Rust functions, which is why it brings the host's world.
+test_util = ["dep:worldports-host"]
+
+# Every dependency in this workspace is written by its path, never inherited from the workspace:
+# the compile-fail and expansion tests build a project of their own from these lists, and read
+# each path against this file.
+[dependencies]
+# The macros' expansions name the core's hidden items, so the two are released together.
+devlib-macros = { path = "../devlib-macros", version = "=0.1.0" }
+# The error types' `Display` and `Error`.
+thiserror = "2"
+# Only with `test_util`: the observer of `devlib::test_util` is one of this crate's. Listed here
+# and not under the Linux target below, because the expansion test's own project copies this list
+# and the features, and a feature may only name an optional dependency its manifest lists.
+worldports-host = { git = "https://github.com/serle/worldports", features = ["test_util"], optional = true }
+
+# The world devlib reads the machine through: its loader, files, environment and system calls. The
+# core names only the contract; the caller brings the world (`Host`, or a double), so a consumer's
+# build links no host part devlib chose. Taken from its repository until the
+# worldports release devlib is built on is published.
+[target.'cfg(target_os = "linux")'.dependencies]
+worldports = { git = "https://github.com/serle/worldports" }
+
+# The tests' world: `Host`, `parts!` for a double's part beside it, and `observed!` for a test
+# that watches the calls devlib makes.
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+worldports-host = { git = "https://github.com/serle/worldports", features = ["test_util"] }
+
+# Every test needs the fixtures: a dev-dependency on this package turns `fixtures` on for test
+# builds only, and `test_util` with it, whose checks have a test of their own. A test over the
+# kernel-side floors needs `firmware`, and names it under `required-features` below
+# (`--all-features` runs all).
+[dev-dependencies]
+trybuild = "1"
+# The tests' own loader calls: the canaries of the libc dl bans (tests/dl_bans.rs), and the
+# third-party loads and checks of the binding tests.
+libc = "0.2.191"
+# The canary of the `libloading::Library::new` ban (tests/dl_bans.rs): a ban resolves only against
+# a crate in the graph.
+libloading = "0.9"
+devlib = { path = ".", features = ["fixtures", "test_util"] }
+# The families the core's tests name, every one: a table over each, the report's lines, the
+# firmware routes. Dev-dependencies only: the core names no family.
+devlib-bpf = { path = "../devlib-bpf" }
+devlib-cuda = { path = "../devlib-cuda" }
+devlib-doca = { path = "../devlib-doca" }
+devlib-dpdk = { path = "../devlib-dpdk" }
+devlib-efvi = { path = "../devlib-efvi" }
+devlib-ibverbs = { path = "../devlib-ibverbs" }
+devlib-mlx5dv = { path = "../devlib-mlx5dv" }
+devlib-nvml = { path = "../devlib-nvml" }
+devlib-nvshmem = { path = "../devlib-nvshmem" }
+devlib-opae = { path = "../devlib-opae" }
+devlib-spdk = { path = "../devlib-spdk" }
+devlib-vulkan = { path = "../devlib-vulkan" }
+devlib-xrt = { path = "../devlib-xrt" }
+macrotest = "1.3.0"
+
+[lints]
+workspace = true
+
+# The tests of the kernel-side floors run where `firmware` is built.
+[[test]]
+name = "examples"
+required-features = ["firmware"]
+
+[[test]]
+name = "firmware"
+required-features = ["firmware"]
+
+[[test]]
+name = "public_api"
+required-features = ["firmware"]

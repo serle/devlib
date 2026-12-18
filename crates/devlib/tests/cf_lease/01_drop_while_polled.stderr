@@ -1,0 +1,11 @@
+error[E0505]: cannot move out of `pair` because it is borrowed
+  --> tests/cf_lease/01_drop_while_polled.rs:10:10
+   |
+ 8 |     let mut pair = Pair::new(&c, s, 64);
+   |         -------- binding `pair` declared here
+ 9 |     let polled = &mut pair;
+   |                  --------- borrow of `pair` occurs here
+10 |     drop(pair);                 // the poll below still borrows it
+   |          ^^^^ move out of `pair` occurs here
+11 |     polled.poll(0, &mut h); }
+   |     ------ borrow later used here

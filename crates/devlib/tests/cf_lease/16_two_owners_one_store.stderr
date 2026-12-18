@@ -1,0 +1,10 @@
+error[E0382]: use of moved value: `s`
+ --> tests/cf_lease/16_two_owners_one_store.rs:9:31
+  |
+6 | fn main() { let c = Controller::attach(); let s = Leases::<u32, 8>::new();
+  |                                               - move occurs because `s` has type `devlib::lease::Leases<u32, 8>`, which does not implement the `Copy` trait
+7 |     let mut h = |_: u32, _: Status, _: &mut W8| {};
+8 |     let mut a = Pair::new(&c, s, 64);
+  |                               - value moved here
+9 |     let mut b = Pair::new(&c, s, 64);
+  |                               ^ value used here after move

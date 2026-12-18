@@ -1,0 +1,152 @@
+# Where SPDK 26.01 calls the program's callbacks, read from its source: the list behind each
+# row's `dispatches:` in the catalogue. `tests/doors.rs` compares it with the installed source.
+#
+# door  <owner> | <row> | <file>:<line> | <text on that line>
+#   The row can run the owner's callbacks, because its code reaches this line.
+# calls <callback type> | <pattern> [| <pattern> ..]
+#   Every spelling by which the library calls a function of this type.
+# sites <pattern> | <file> | <every line of the file that holds the pattern>
+#   Every place a pattern appears, in every file under `scope`. A line that moves, comes or
+#   goes, in a listed file or in one that had none, fails the lane: read the new place, and
+#   say which rows reach it.
+# scope <directory> ..
+#   The directories of the source that are searched, every .c and .h file under them.
+
+# A command's completion (spdk_nvme_cmd_cb), through nvme_complete_request.
+sites nvme_complete_request( | lib/nvme/nvme_internal.h | 1565 1679
+sites nvme_complete_request( | lib/nvme/nvme_qpair.c | 634
+sites nvme_complete_request( | lib/nvme/nvme_pcie_common.c | 357 746
+sites nvme_complete_request( | lib/nvme/nvme_tcp.c | 1116
+sites nvme_complete_request( | lib/nvme/nvme_rdma.c | 424
+sites nvme_complete_request( | lib/nvme/nvme_ctrlr.c | 1715
+sites nvme_complete_request( | lib/nvme/nvme_ctrlr_cmd.c | 613 703 822
+
+# The poll: the transport's part, and what the poll does before and after it.
+door QueuePair | spdk_nvme_qpair_process_completions | lib/nvme/nvme_qpair.c:880 | nvme_transport_qpair_process_completions(qpair, max_completions)
+door QueuePair | spdk_nvme_qpair_process_completions | lib/nvme/nvme_qpair.c:850 | nvme_qpair_abort_all_queued_reqs(qpair)
+door QueuePair | spdk_nvme_qpair_process_completions | lib/nvme/nvme_qpair.c:856 | nvme_qpair_check_enabled(qpair)
+door QueuePair | spdk_nvme_qpair_process_completions | lib/nvme/nvme_qpair.c:872 | nvme_qpair_manual_complete_request(qpair, req,
+door QueuePair | spdk_nvme_qpair_process_completions | lib/nvme/nvme_qpair.c:906 | nvme_qpair_resubmit_requests(qpair, ret)
+door QueuePair | spdk_nvme_qpair_process_completions | lib/nvme/nvme_qpair.c:908 | _nvme_qpair_complete_abort_queued_reqs(qpair)
+# Any submit: the pair is looked at first, and after a reset every command out is aborted.
+door QueuePair | spdk_nvme_ns_cmd_read | lib/nvme/nvme_qpair.c:1034 | nvme_qpair_check_enabled(qpair)
+door QueuePair | spdk_nvme_ns_cmd_write | lib/nvme/nvme_qpair.c:1034 | nvme_qpair_check_enabled(qpair)
+door QueuePair | spdk_nvme_ns_cmd_flush | lib/nvme/nvme_qpair.c:1034 | nvme_qpair_check_enabled(qpair)
+door QueuePair | spdk_nvme_ns_cmd_read_ext | lib/nvme/nvme_qpair.c:1034 | nvme_qpair_check_enabled(qpair)
+door QueuePair | spdk_nvme_ns_cmd_write_ext | lib/nvme/nvme_qpair.c:1034 | nvme_qpair_check_enabled(qpair)
+door QueuePair | spdk_nvme_ns_cmd_read | lib/nvme/nvme_qpair.c:727 | nvme_qpair_abort_all_queued_reqs(qpair)
+door QueuePair | spdk_nvme_ns_cmd_read | lib/nvme/nvme_qpair.c:728 | nvme_transport_qpair_abort_reqs(qpair)
+# Over TCP a failed socket write inside a submit disconnects the pair and aborts what is out.
+door QueuePair | spdk_nvme_ns_cmd_write | lib/nvme/nvme_tcp.c:528 | nvme_transport_ctrlr_disconnect_qpair(tqpair->qpair.ctrlr, &tqpair->qpair)
+door QueuePair | spdk_nvme_ns_cmd_write | lib/nvme/nvme_tcp.c:433 | nvme_tcp_qpair_abort_reqs(qpair, qpair->abort_dnr)
+# The free.
+door QueuePair | spdk_nvme_ctrlr_free_io_qpair | lib/nvme/nvme_ctrlr.c:612 | nvme_transport_ctrlr_disconnect_qpair(ctrlr, qpair)
+door QueuePair | spdk_nvme_ctrlr_free_io_qpair | lib/nvme/nvme_ctrlr.c:646 | nvme_qpair_abort_all_queued_reqs(qpair)
+# A disconnect, which a reset, a failure and a failed reconnect each make.
+door QueuePair | spdk_nvme_ctrlr_reset | lib/nvme/nvme_transport.c:591 | nvme_qpair_abort_all_queued_reqs(qpair)
+door QueuePair | spdk_nvme_ctrlr_reconnect_io_qpair | lib/nvme/nvme_transport.c:591 | nvme_qpair_abort_all_queued_reqs(qpair)
+door QueuePair | spdk_nvme_ctrlr_process_admin_completions | lib/nvme/nvme_transport.c:591 | nvme_qpair_abort_all_queued_reqs(qpair)
+# A detach frees the pairs the controller still has.
+door QueuePair | spdk_nvme_detach | lib/nvme/nvme_ctrlr.c:4492 | spdk_nvme_ctrlr_free_io_qpair(qpair)
+door QueuePair | spdk_nvme_detach_async | lib/nvme/nvme.c:658 | nvme_ctrlr_destruct_async(ctrlr, detach_ctx)
+door QueuePair | spdk_nvme_detach_poll_async | lib/nvme/nvme.c:1565 | nvme_ctrlr_destruct_poll_async(detach_ctx->ctrlr, detach_ctx)
+door QueuePair | spdk_nvme_probe | lib/nvme/nvme_pcie.c:95 | ctrlr->remove_cb(ctrlr->cb_ctx, ctrlr)
+
+# The controller's callbacks: the timeout check inside a poll, async events, a probe's three.
+door Controller | spdk_nvme_ctrlr_process_admin_completions | lib/nvme/nvme_pcie_common.c:854 | nvme_request_check_timeout(tr->req, tr->cid, active_proc, t02)
+door Controller | spdk_nvme_ctrlr_process_admin_completions | lib/nvme/nvme_tcp.c:2146 | nvme_request_check_timeout(tcp_req->req, tcp_req->cid, active_proc, t02)
+# An I/O pair's own poll checks its commands for a timeout too, and the callback is the
+# process's, given that pair.
+door Controller | spdk_nvme_qpair_process_completions | lib/nvme/nvme_tcp.c:2180 | nvme_tcp_qpair_check_timeout(qpair)
+door Controller | spdk_nvme_qpair_process_completions | lib/nvme/nvme_pcie_common.c:995 | nvme_pcie_qpair_check_timeout(qpair)
+door Controller | spdk_nvme_qpair_process_completions | lib/nvme/nvme_rdma.c:3098 | nvme_rdma_qpair_check_timeout(qpair)
+door Controller | spdk_nvme_qpair_process_completions | lib/nvme/nvme.c:447 | active_proc->timeout_cb_fn(active_proc->timeout_cb_arg, ctrlr, qpair, cid)
+door Controller | spdk_nvme_ctrlr_process_admin_completions | lib/nvme/nvme_ctrlr.c:3239 | active_proc->aer_cb_fn(active_proc->aer_cb_arg, &async_event->cpl)
+door Controller | spdk_nvme_probe | lib/nvme/nvme.c:589 | probe_ctx->probe_cb(probe_ctx->cb_ctx, trid, &opts)
+door Controller | spdk_nvme_probe | lib/nvme/nvme.c:608 | probe_ctx->attach_cb(probe_ctx->cb_ctx, &ctrlr->trid, ctrlr, &ctrlr->opts)
+door Controller | spdk_nvme_probe | lib/nvme/nvme_pcie.c:137 | ctrlr->remove_cb(ctrlr->cb_ctx, ctrlr)
+door Controller | spdk_nvme_ctrlr_reset | lib/nvme/nvme_ctrlr.c:1117 | nvme_transport_ctrlr_disconnect_qpair(ctrlr, ctrlr->adminq)
+# A disconnect, a reset's first half, ends the queued aborts and the event requests, and drops
+# the admin queue's connection.
+door Controller | spdk_nvme_ctrlr_reset | lib/nvme/nvme_ctrlr.c:1742 | nvme_ctrlr_abort_queued_aborts(ctrlr)
+door Controller | spdk_nvme_ctrlr_reset | lib/nvme/nvme_ctrlr.c:1744 | nvme_transport_admin_qpair_abort_aers(ctrlr->adminq)
+door Controller | spdk_nvme_ctrlr_reset | lib/nvme/nvme_ctrlr.c:1747 | nvme_transport_ctrlr_disconnect_qpair(ctrlr, ctrlr->adminq)
+door Controller | spdk_nvme_ctrlr_disconnect | lib/nvme/nvme_ctrlr.c:1742 | nvme_ctrlr_abort_queued_aborts(ctrlr)
+door Controller | spdk_nvme_ctrlr_disconnect | lib/nvme/nvme_ctrlr.c:1744 | nvme_transport_admin_qpair_abort_aers(ctrlr->adminq)
+door Controller | spdk_nvme_ctrlr_disconnect | lib/nvme/nvme_ctrlr.c:1747 | nvme_transport_ctrlr_disconnect_qpair(ctrlr, ctrlr->adminq)
+# The destruct ends the queued aborts and the event requests through their callbacks.
+door Controller | spdk_nvme_detach | lib/nvme/nvme_ctrlr.c:4488 | nvme_ctrlr_abort_queued_aborts(ctrlr)
+door Controller | spdk_nvme_detach | lib/nvme/nvme_ctrlr.c:4489 | nvme_transport_admin_qpair_abort_aers(ctrlr->adminq)
+door Controller | spdk_nvme_detach | lib/nvme/nvme.c:80 | nvme_ctrlr_destruct_async(ctrlr, ctx)
+door Controller | spdk_nvme_detach_async | lib/nvme/nvme.c:658 | nvme_ctrlr_destruct_async(ctrlr, detach_ctx)
+door Controller | spdk_nvme_detach_poll_async | lib/nvme/nvme.c:1565 | nvme_ctrlr_destruct_poll_async(detach_ctx->ctrlr, detach_ctx)
+
+# A bdev request's completion (spdk_bdev_io_completion_cb), through internal.cb.
+sites internal.cb( | lib/bdev/bdev.c | 3042 3305 3437 3552 5791 6372 6397 6400 6419 6575 6664 6922 7927 10068 10080 11334 11354 11368 11393 11402
+# The common path: a completion in submit context is put off to a message.
+door Thread | spdk_thread_poll | lib/bdev/bdev.c:7943 | spdk_thread_send_msg(spdk_bdev_io_get_thread(bdev_io),
+door Thread | spdk_thread_poll | lib/bdev/bdev.c:7927 | bdev_io->internal.cb(bdev_io, bdev_io->internal.status == SPDK_BDEV_IO_STATUS_SUCCESS,
+# Inside a submit, by the source: a part of a split request that fails with anything but
+# -ENOMEM, and a first part shorter than a block. A run that splits (tests/block_queue.rs)
+# reached neither; the three submits stay dispatch points.
+door Thread | spdk_bdev_read_blocks | lib/bdev/bdev.c:3305 | bdev_io->internal.cb(bdev_io, false, bdev_io->internal.caller_ctx)
+door Thread | spdk_bdev_write_blocks | lib/bdev/bdev.c:3305 | bdev_io->internal.cb(bdev_io, false, bdev_io->internal.caller_ctx)
+door Thread | spdk_bdev_read_blocks | lib/bdev/bdev.c:3437 | bdev_io->internal.cb(bdev_io, false, bdev_io->internal.caller_ctx)
+door Thread | spdk_bdev_write_blocks | lib/bdev/bdev.c:3437 | bdev_io->internal.cb(bdev_io, false, bdev_io->internal.caller_ctx)
+door Thread | spdk_bdev_flush_blocks | lib/bdev/bdev.c:3305 | bdev_io->internal.cb(bdev_io, false, bdev_io->internal.caller_ctx)
+# A wait entry's callback runs inside the free of a request.
+door Thread | spdk_bdev_free_io | lib/bdev/bdev.c:2700 | entry->cb_fn(entry->cb_arg)
+# The thread's poll: messages, pollers; and the thread library's own callback at a create.
+door Thread | spdk_thread_poll | lib/thread/thread.c:898 | msg->fn(msg->arg)
+door Thread | spdk_thread_poll | lib/thread/thread.c:1003 | poller->fn(poller->arg)
+door Thread | spdk_thread_poll | lib/thread/thread.c:1064 | poller->fn(poller->arg)
+door Thread | spdk_thread_poll | lib/bdev/bdev.c:5679 | desc->callback.event_fn(type,
+door Thread | spdk_thread_create | lib/thread/thread.c:615 | g_new_thread_fn(thread)
+# The subsystems: inside the call where nothing waits.
+door Thread | spdk_subsystem_init | lib/init/subsystem.c:168 | g_subsystem_start_fn(0, g_subsystem_start_arg)
+door Thread | spdk_subsystem_init | lib/init/subsystem.c:193 | g_subsystem_start_fn(-1, g_subsystem_start_arg)
+door Thread | spdk_subsystem_fini | lib/init/subsystem.c:237 | g_subsystem_stop_fn(g_subsystem_stop_arg)
+door Thread | spdk_subsystem_load_config | lib/init/json_config.c:585 | cb_fn(-ENOMEM, cb_arg)
+
+# The directories searched, and how each callback type the catalogue declares is called.
+scope lib/nvme lib/bdev lib/thread lib/init lib/dma
+calls spdk_nvme_cmd_cb | nvme_complete_request( | ->cb_fn(
+calls spdk_nvme_probe_cb | probe_cb(
+calls spdk_nvme_attach_cb | attach_cb(
+calls spdk_nvme_remove_cb | remove_cb(
+calls spdk_nvme_timeout_cb | timeout_cb_fn(
+calls spdk_bdev_event_cb_t | event_fn(
+calls spdk_bdev_io_completion_cb | internal.cb(
+calls spdk_bdev_io_wait_cb | ->cb_fn(
+calls spdk_new_thread_fn | g_new_thread_fn(
+calls spdk_msg_fn | msg->fn(
+calls spdk_subsystem_init_fn | g_subsystem_start_fn( | ->cb_fn(
+calls spdk_subsystem_fini_fn | g_subsystem_stop_fn(
+sites ->cb_fn( | lib/bdev/bdev.c | 625 2700 4419 5633 9076 10094 10371 10402 10534 10691 10724 10934 11058 11072
+sites ->cb_fn( | lib/init/json_config.c | 114
+sites ->cb_fn( | lib/nvme/nvme_ctrlr.c | 4517
+sites ->cb_fn( | lib/nvme/nvme_discovery.c | 26 33 38 52 62 79 89 117 131
+sites ->cb_fn( | lib/nvme/nvme_fabric.c | 77 189
+sites ->cb_fn( | lib/nvme/nvme_qpair.c | 819
+sites ->cb_fn( | lib/nvme/nvme_tcp.c | 533
+sites ->cb_fn( | lib/thread/iobuf.c | 821 834
+sites probe_cb( | lib/nvme/nvme.c | 589 897
+sites probe_cb( | lib/nvme/nvme_fabric.c | 391
+sites attach_cb( | lib/nvme/nvme.c | 602 608 682 689 809 814
+sites remove_cb( | lib/bdev/part.c | 447
+sites remove_cb( | lib/nvme/nvme_ctrlr.c | 2040
+sites remove_cb( | lib/nvme/nvme_pcie.c | 95 137
+sites timeout_cb_fn( | lib/nvme/nvme.c | 447
+sites event_fn( | lib/bdev/bdev.c | 5679
+sites g_new_thread_fn( | lib/thread/thread.c | 615
+sites msg->fn( | lib/thread/thread.c | 898
+sites g_subsystem_start_fn( | lib/init/subsystem.c | 156 168 193 199
+sites g_subsystem_stop_fn( | lib/init/subsystem.c | 237
+# The async event callback is no declared type (its register row is not bound); its one call.
+sites aer_cb_fn( | lib/nvme/nvme_ctrlr.c | 3239
+
+# A memory domain's translation: called only by `spdk_memory_domain_translate_data`, which the
+# NVMe RDMA transport calls as it submits a command whose memory is in a domain (no owner
+# dispatches it: `runs_in: any_call`).
+calls spdk_memory_domain_translate_memory_cb | ->translate_cb(
+sites ->translate_cb( | lib/dma/dma.c | 295

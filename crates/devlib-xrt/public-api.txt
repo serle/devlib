@@ -1,0 +1,8 @@
+pub mod devlib_xrt
+pub enum devlib_xrt::Xrt
+impl devlib_xrt::Xrt
+pub fn devlib_xrt::Xrt::open(&impl worldports::world::World) -> core::result::Result<&'static devlib::binding::Binding<Self>, devlib::error::LoadError>
+pub fn devlib_xrt::Xrt::open_by(&impl worldports::world::World, worldports::clock::timestamp::Timestamp) -> core::result::Result<&'static devlib::binding::Binding<Self>, devlib::error::LoadError>
+impl devlib::binding::Library for devlib_xrt::Xrt
+impl devlib::binding::sealed::Sealed for devlib_xrt::Xrt
+pub fn devlib_xrt::status(&impl worldports::world::World) -> devlib::report::Status

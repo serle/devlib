@@ -1,0 +1,556 @@
+pub mod devlib_mlx5dv
+pub mod devlib_mlx5dv::abi
+#[repr(C)] pub struct devlib_mlx5dv::abi::mlx5_cqe64
+pub devlib_mlx5dv::abi::mlx5_cqe64::app: u8
+pub devlib_mlx5dv::abi::mlx5_cqe64::app_info: u16
+pub devlib_mlx5dv::abi::mlx5_cqe64::app_op: u8
+pub devlib_mlx5dv::abi::mlx5_cqe64::byte_cnt: u32
+pub devlib_mlx5dv::abi::mlx5_cqe64::imm_inval_pkey: u32
+pub devlib_mlx5dv::abi::mlx5_cqe64::op_own: u8
+pub devlib_mlx5dv::abi::mlx5_cqe64::signature: u8
+pub devlib_mlx5dv::abi::mlx5_cqe64::sop_drop_qpn: u32
+pub devlib_mlx5dv::abi::mlx5_cqe64::srqn_uidx: u32
+pub devlib_mlx5dv::abi::mlx5_cqe64::timestamp: core::ffi::primitives::c_ulonglong
+pub devlib_mlx5dv::abi::mlx5_cqe64::tm_cqe: [u32; 8]
+pub devlib_mlx5dv::abi::mlx5_cqe64::wqe_counter: u16
+impl core::clone::Clone for devlib_mlx5dv::abi::mlx5_cqe64
+pub fn devlib_mlx5dv::abi::mlx5_cqe64::clone(&self) -> Self
+impl core::default::Default for devlib_mlx5dv::abi::mlx5_cqe64
+pub fn devlib_mlx5dv::abi::mlx5_cqe64::default() -> Self
+impl core::marker::Copy for devlib_mlx5dv::abi::mlx5_cqe64
+#[repr(transparent)] pub struct devlib_mlx5dv::abi::mlx5_cqe_opcode(pub core::ffi::primitives::c_uint)
+impl devlib_mlx5dv::abi::mlx5_cqe_opcode
+pub const devlib_mlx5dv::abi::mlx5_cqe_opcode::INVALID: Self
+pub const devlib_mlx5dv::abi::mlx5_cqe_opcode::NO_PACKET: Self
+pub const devlib_mlx5dv::abi::mlx5_cqe_opcode::REQ: Self
+pub const devlib_mlx5dv::abi::mlx5_cqe_opcode::REQ_ERR: Self
+pub const devlib_mlx5dv::abi::mlx5_cqe_opcode::RESIZE_CQ: Self
+pub const devlib_mlx5dv::abi::mlx5_cqe_opcode::RESP_ERR: Self
+pub const devlib_mlx5dv::abi::mlx5_cqe_opcode::RESP_SEND: Self
+pub const devlib_mlx5dv::abi::mlx5_cqe_opcode::RESP_SEND_IMM: Self
+pub const devlib_mlx5dv::abi::mlx5_cqe_opcode::RESP_SEND_INV: Self
+pub const devlib_mlx5dv::abi::mlx5_cqe_opcode::RESP_WR_IMM: Self
+pub const devlib_mlx5dv::abi::mlx5_cqe_opcode::SIG_ERR: Self
+impl core::clone::Clone for devlib_mlx5dv::abi::mlx5_cqe_opcode
+pub fn devlib_mlx5dv::abi::mlx5_cqe_opcode::clone(&self) -> Self
+impl core::default::Default for devlib_mlx5dv::abi::mlx5_cqe_opcode
+pub fn devlib_mlx5dv::abi::mlx5_cqe_opcode::default() -> Self
+impl core::fmt::Debug for devlib_mlx5dv::abi::mlx5_cqe_opcode
+pub fn devlib_mlx5dv::abi::mlx5_cqe_opcode::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for devlib_mlx5dv::abi::mlx5_cqe_opcode
+#[repr(transparent)] pub struct devlib_mlx5dv::abi::mlx5_cqe_syndrome(pub core::ffi::primitives::c_uint)
+impl devlib_mlx5dv::abi::mlx5_cqe_syndrome
+pub const devlib_mlx5dv::abi::mlx5_cqe_syndrome::BAD_RESP_ERR: Self
+pub const devlib_mlx5dv::abi::mlx5_cqe_syndrome::LOCAL_ACCESS_ERR: Self
+pub const devlib_mlx5dv::abi::mlx5_cqe_syndrome::LOCAL_LENGTH_ERR: Self
+pub const devlib_mlx5dv::abi::mlx5_cqe_syndrome::LOCAL_PROT_ERR: Self
+pub const devlib_mlx5dv::abi::mlx5_cqe_syndrome::LOCAL_QP_OP_ERR: Self
+pub const devlib_mlx5dv::abi::mlx5_cqe_syndrome::MW_BIND_ERR: Self
+pub const devlib_mlx5dv::abi::mlx5_cqe_syndrome::REMOTE_ABORTED_ERR: Self
+pub const devlib_mlx5dv::abi::mlx5_cqe_syndrome::REMOTE_ACCESS_ERR: Self
+pub const devlib_mlx5dv::abi::mlx5_cqe_syndrome::REMOTE_INVAL_REQ_ERR: Self
+pub const devlib_mlx5dv::abi::mlx5_cqe_syndrome::REMOTE_OP_ERR: Self
+pub const devlib_mlx5dv::abi::mlx5_cqe_syndrome::RNR_RETRY_EXC_ERR: Self
+pub const devlib_mlx5dv::abi::mlx5_cqe_syndrome::TRANSPORT_RETRY_EXC_ERR: Self
+pub const devlib_mlx5dv::abi::mlx5_cqe_syndrome::WR_FLUSH_ERR: Self
+impl core::clone::Clone for devlib_mlx5dv::abi::mlx5_cqe_syndrome
+pub fn devlib_mlx5dv::abi::mlx5_cqe_syndrome::clone(&self) -> Self
+impl core::default::Default for devlib_mlx5dv::abi::mlx5_cqe_syndrome
+pub fn devlib_mlx5dv::abi::mlx5_cqe_syndrome::default() -> Self
+impl core::fmt::Debug for devlib_mlx5dv::abi::mlx5_cqe_syndrome
+pub fn devlib_mlx5dv::abi::mlx5_cqe_syndrome::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for devlib_mlx5dv::abi::mlx5_cqe_syndrome
+#[repr(C)] pub struct devlib_mlx5dv::abi::mlx5_err_cqe
+pub devlib_mlx5dv::abi::mlx5_err_cqe::op_own: u8
+pub devlib_mlx5dv::abi::mlx5_err_cqe::rsvd0: [u8; 32]
+pub devlib_mlx5dv::abi::mlx5_err_cqe::rsvd1: [u8; 18]
+pub devlib_mlx5dv::abi::mlx5_err_cqe::s_wqe_opcode_qpn: u32
+pub devlib_mlx5dv::abi::mlx5_err_cqe::signature: u8
+pub devlib_mlx5dv::abi::mlx5_err_cqe::srqn: u32
+pub devlib_mlx5dv::abi::mlx5_err_cqe::syndrome: u8
+pub devlib_mlx5dv::abi::mlx5_err_cqe::vendor_err_synd: u8
+pub devlib_mlx5dv::abi::mlx5_err_cqe::wqe_counter: u16
+impl core::clone::Clone for devlib_mlx5dv::abi::mlx5_err_cqe
+pub fn devlib_mlx5dv::abi::mlx5_err_cqe::clone(&self) -> Self
+impl core::default::Default for devlib_mlx5dv::abi::mlx5_err_cqe
+pub fn devlib_mlx5dv::abi::mlx5_err_cqe::default() -> Self
+impl core::marker::Copy for devlib_mlx5dv::abi::mlx5_err_cqe
+#[repr(transparent)] pub struct devlib_mlx5dv::abi::mlx5_opcode(pub core::ffi::primitives::c_uint)
+impl devlib_mlx5dv::abi::mlx5_opcode
+pub const devlib_mlx5dv::abi::mlx5_opcode::ATOMIC_CS: Self
+pub const devlib_mlx5dv::abi::mlx5_opcode::ATOMIC_FA: Self
+pub const devlib_mlx5dv::abi::mlx5_opcode::NOP: Self
+pub const devlib_mlx5dv::abi::mlx5_opcode::RDMA_READ: Self
+pub const devlib_mlx5dv::abi::mlx5_opcode::RDMA_WRITE: Self
+pub const devlib_mlx5dv::abi::mlx5_opcode::RDMA_WRITE_IMM: Self
+pub const devlib_mlx5dv::abi::mlx5_opcode::SEND: Self
+pub const devlib_mlx5dv::abi::mlx5_opcode::SEND_IMM: Self
+impl core::clone::Clone for devlib_mlx5dv::abi::mlx5_opcode
+pub fn devlib_mlx5dv::abi::mlx5_opcode::clone(&self) -> Self
+impl core::default::Default for devlib_mlx5dv::abi::mlx5_opcode
+pub fn devlib_mlx5dv::abi::mlx5_opcode::default() -> Self
+impl core::fmt::Debug for devlib_mlx5dv::abi::mlx5_opcode
+pub fn devlib_mlx5dv::abi::mlx5_opcode::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for devlib_mlx5dv::abi::mlx5_opcode
+#[repr(C)] pub struct devlib_mlx5dv::abi::mlx5_wqe_atomic_seg
+pub devlib_mlx5dv::abi::mlx5_wqe_atomic_seg::compare: core::ffi::primitives::c_ulonglong
+pub devlib_mlx5dv::abi::mlx5_wqe_atomic_seg::swap_add: core::ffi::primitives::c_ulonglong
+impl core::clone::Clone for devlib_mlx5dv::abi::mlx5_wqe_atomic_seg
+pub fn devlib_mlx5dv::abi::mlx5_wqe_atomic_seg::clone(&self) -> Self
+impl core::default::Default for devlib_mlx5dv::abi::mlx5_wqe_atomic_seg
+pub fn devlib_mlx5dv::abi::mlx5_wqe_atomic_seg::default() -> Self
+impl core::marker::Copy for devlib_mlx5dv::abi::mlx5_wqe_atomic_seg
+#[repr(transparent)] pub struct devlib_mlx5dv::abi::mlx5_wqe_ctrl(pub core::ffi::primitives::c_uint)
+impl devlib_mlx5dv::abi::mlx5_wqe_ctrl
+pub const devlib_mlx5dv::abi::mlx5_wqe_ctrl::CQ_UPDATE: Self
+pub const devlib_mlx5dv::abi::mlx5_wqe_ctrl::FENCE: Self
+pub const devlib_mlx5dv::abi::mlx5_wqe_ctrl::SOLICITED: Self
+impl devlib_mlx5dv::abi::mlx5_wqe_ctrl
+pub const fn devlib_mlx5dv::abi::mlx5_wqe_ctrl::bits(self) -> core::ffi::primitives::c_uint
+pub const fn devlib_mlx5dv::abi::mlx5_wqe_ctrl::contains(self, Self) -> bool
+pub const fn devlib_mlx5dv::abi::mlx5_wqe_ctrl::empty() -> Self
+pub const fn devlib_mlx5dv::abi::mlx5_wqe_ctrl::union(self, Self) -> Self
+impl core::clone::Clone for devlib_mlx5dv::abi::mlx5_wqe_ctrl
+pub fn devlib_mlx5dv::abi::mlx5_wqe_ctrl::clone(&self) -> Self
+impl core::default::Default for devlib_mlx5dv::abi::mlx5_wqe_ctrl
+pub fn devlib_mlx5dv::abi::mlx5_wqe_ctrl::default() -> Self
+impl core::fmt::Debug for devlib_mlx5dv::abi::mlx5_wqe_ctrl
+pub fn devlib_mlx5dv::abi::mlx5_wqe_ctrl::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for devlib_mlx5dv::abi::mlx5_wqe_ctrl
+impl core::ops::bit::BitAnd for devlib_mlx5dv::abi::mlx5_wqe_ctrl
+pub type devlib_mlx5dv::abi::mlx5_wqe_ctrl::Output = devlib_mlx5dv::abi::mlx5_wqe_ctrl
+pub fn devlib_mlx5dv::abi::mlx5_wqe_ctrl::bitand(self, Self) -> Self
+impl core::ops::bit::BitAndAssign for devlib_mlx5dv::abi::mlx5_wqe_ctrl
+pub fn devlib_mlx5dv::abi::mlx5_wqe_ctrl::bitand_assign(&mut self, Self)
+impl core::ops::bit::BitOr for devlib_mlx5dv::abi::mlx5_wqe_ctrl
+pub type devlib_mlx5dv::abi::mlx5_wqe_ctrl::Output = devlib_mlx5dv::abi::mlx5_wqe_ctrl
+pub fn devlib_mlx5dv::abi::mlx5_wqe_ctrl::bitor(self, Self) -> Self
+impl core::ops::bit::BitOrAssign for devlib_mlx5dv::abi::mlx5_wqe_ctrl
+pub fn devlib_mlx5dv::abi::mlx5_wqe_ctrl::bitor_assign(&mut self, Self)
+#[repr(C)] pub struct devlib_mlx5dv::abi::mlx5_wqe_ctrl_seg
+pub devlib_mlx5dv::abi::mlx5_wqe_ctrl_seg::dci_stream_channel_id: [u8; 2]
+pub devlib_mlx5dv::abi::mlx5_wqe_ctrl_seg::fm_ce_se: u8
+pub devlib_mlx5dv::abi::mlx5_wqe_ctrl_seg::imm: u32
+pub devlib_mlx5dv::abi::mlx5_wqe_ctrl_seg::opmod_idx_opcode: u32
+pub devlib_mlx5dv::abi::mlx5_wqe_ctrl_seg::qpn_ds: u32
+pub devlib_mlx5dv::abi::mlx5_wqe_ctrl_seg::signature: u8
+impl core::clone::Clone for devlib_mlx5dv::abi::mlx5_wqe_ctrl_seg
+pub fn devlib_mlx5dv::abi::mlx5_wqe_ctrl_seg::clone(&self) -> Self
+impl core::default::Default for devlib_mlx5dv::abi::mlx5_wqe_ctrl_seg
+pub fn devlib_mlx5dv::abi::mlx5_wqe_ctrl_seg::default() -> Self
+impl core::marker::Copy for devlib_mlx5dv::abi::mlx5_wqe_ctrl_seg
+#[repr(C)] pub struct devlib_mlx5dv::abi::mlx5_wqe_data_seg
+pub devlib_mlx5dv::abi::mlx5_wqe_data_seg::addr: core::ffi::primitives::c_ulonglong
+pub devlib_mlx5dv::abi::mlx5_wqe_data_seg::byte_count: u32
+pub devlib_mlx5dv::abi::mlx5_wqe_data_seg::lkey: u32
+impl core::clone::Clone for devlib_mlx5dv::abi::mlx5_wqe_data_seg
+pub fn devlib_mlx5dv::abi::mlx5_wqe_data_seg::clone(&self) -> Self
+impl core::default::Default for devlib_mlx5dv::abi::mlx5_wqe_data_seg
+pub fn devlib_mlx5dv::abi::mlx5_wqe_data_seg::default() -> Self
+impl core::marker::Copy for devlib_mlx5dv::abi::mlx5_wqe_data_seg
+#[repr(C)] pub struct devlib_mlx5dv::abi::mlx5_wqe_inl_data_seg
+pub devlib_mlx5dv::abi::mlx5_wqe_inl_data_seg::byte_count: u32
+impl core::clone::Clone for devlib_mlx5dv::abi::mlx5_wqe_inl_data_seg
+pub fn devlib_mlx5dv::abi::mlx5_wqe_inl_data_seg::clone(&self) -> Self
+impl core::default::Default for devlib_mlx5dv::abi::mlx5_wqe_inl_data_seg
+pub fn devlib_mlx5dv::abi::mlx5_wqe_inl_data_seg::default() -> Self
+impl core::marker::Copy for devlib_mlx5dv::abi::mlx5_wqe_inl_data_seg
+#[repr(C)] pub struct devlib_mlx5dv::abi::mlx5_wqe_raddr_seg
+pub devlib_mlx5dv::abi::mlx5_wqe_raddr_seg::raddr: core::ffi::primitives::c_ulonglong
+pub devlib_mlx5dv::abi::mlx5_wqe_raddr_seg::reserved: u32
+pub devlib_mlx5dv::abi::mlx5_wqe_raddr_seg::rkey: u32
+impl core::clone::Clone for devlib_mlx5dv::abi::mlx5_wqe_raddr_seg
+pub fn devlib_mlx5dv::abi::mlx5_wqe_raddr_seg::clone(&self) -> Self
+impl core::default::Default for devlib_mlx5dv::abi::mlx5_wqe_raddr_seg
+pub fn devlib_mlx5dv::abi::mlx5_wqe_raddr_seg::default() -> Self
+impl core::marker::Copy for devlib_mlx5dv::abi::mlx5_wqe_raddr_seg
+#[repr(C)] pub struct devlib_mlx5dv::abi::mlx5dv_cq
+pub devlib_mlx5dv::abi::mlx5dv_cq::buf: *mut core::ffi::c_void
+pub devlib_mlx5dv::abi::mlx5dv_cq::comp_mask: u64
+pub devlib_mlx5dv::abi::mlx5dv_cq::cq_uar: *mut core::ffi::c_void
+pub devlib_mlx5dv::abi::mlx5dv_cq::cqe_cnt: u32
+pub devlib_mlx5dv::abi::mlx5dv_cq::cqe_size: u32
+pub devlib_mlx5dv::abi::mlx5dv_cq::cqn: u32
+pub devlib_mlx5dv::abi::mlx5dv_cq::dbrec: *mut u32
+impl core::clone::Clone for devlib_mlx5dv::abi::mlx5dv_cq
+pub fn devlib_mlx5dv::abi::mlx5dv_cq::clone(&self) -> Self
+impl core::default::Default for devlib_mlx5dv::abi::mlx5dv_cq
+pub fn devlib_mlx5dv::abi::mlx5dv_cq::default() -> Self
+impl core::marker::Copy for devlib_mlx5dv::abi::mlx5dv_cq
+#[repr(C)] pub struct devlib_mlx5dv::abi::mlx5dv_obj
+pub devlib_mlx5dv::abi::mlx5dv_obj::ah: devlib_mlx5dv::abi::mlx5dv_obj_other
+pub devlib_mlx5dv::abi::mlx5dv_obj::cq: devlib_mlx5dv::abi::mlx5dv_obj_cq
+pub devlib_mlx5dv::abi::mlx5dv_obj::devx: devlib_mlx5dv::abi::mlx5dv_obj_other
+pub devlib_mlx5dv::abi::mlx5dv_obj::dm: devlib_mlx5dv::abi::mlx5dv_obj_other
+pub devlib_mlx5dv::abi::mlx5dv_obj::pd: devlib_mlx5dv::abi::mlx5dv_obj_other
+pub devlib_mlx5dv::abi::mlx5dv_obj::qp: devlib_mlx5dv::abi::mlx5dv_obj_qp
+pub devlib_mlx5dv::abi::mlx5dv_obj::rwq: devlib_mlx5dv::abi::mlx5dv_obj_other
+pub devlib_mlx5dv::abi::mlx5dv_obj::srq: devlib_mlx5dv::abi::mlx5dv_obj_other
+impl core::clone::Clone for devlib_mlx5dv::abi::mlx5dv_obj
+pub fn devlib_mlx5dv::abi::mlx5dv_obj::clone(&self) -> Self
+impl core::default::Default for devlib_mlx5dv::abi::mlx5dv_obj
+pub fn devlib_mlx5dv::abi::mlx5dv_obj::default() -> Self
+impl core::marker::Copy for devlib_mlx5dv::abi::mlx5dv_obj
+#[repr(C)] pub struct devlib_mlx5dv::abi::mlx5dv_obj_cq
+pub devlib_mlx5dv::abi::mlx5dv_obj_cq::in: *mut devlib_ibverbs::abi::objects::ibv_cq
+pub devlib_mlx5dv::abi::mlx5dv_obj_cq::out: *mut devlib_mlx5dv::abi::mlx5dv_cq
+impl core::clone::Clone for devlib_mlx5dv::abi::mlx5dv_obj_cq
+pub fn devlib_mlx5dv::abi::mlx5dv_obj_cq::clone(&self) -> Self
+impl core::default::Default for devlib_mlx5dv::abi::mlx5dv_obj_cq
+pub fn devlib_mlx5dv::abi::mlx5dv_obj_cq::default() -> Self
+impl core::marker::Copy for devlib_mlx5dv::abi::mlx5dv_obj_cq
+#[repr(C)] pub struct devlib_mlx5dv::abi::mlx5dv_obj_other
+pub devlib_mlx5dv::abi::mlx5dv_obj_other::in: *mut core::ffi::c_void
+pub devlib_mlx5dv::abi::mlx5dv_obj_other::out: *mut core::ffi::c_void
+impl core::clone::Clone for devlib_mlx5dv::abi::mlx5dv_obj_other
+pub fn devlib_mlx5dv::abi::mlx5dv_obj_other::clone(&self) -> Self
+impl core::default::Default for devlib_mlx5dv::abi::mlx5dv_obj_other
+pub fn devlib_mlx5dv::abi::mlx5dv_obj_other::default() -> Self
+impl core::marker::Copy for devlib_mlx5dv::abi::mlx5dv_obj_other
+#[repr(C)] pub struct devlib_mlx5dv::abi::mlx5dv_obj_qp
+pub devlib_mlx5dv::abi::mlx5dv_obj_qp::in: *mut devlib_ibverbs::abi::objects::ibv_qp
+pub devlib_mlx5dv::abi::mlx5dv_obj_qp::out: *mut devlib_mlx5dv::abi::mlx5dv_qp
+impl core::clone::Clone for devlib_mlx5dv::abi::mlx5dv_obj_qp
+pub fn devlib_mlx5dv::abi::mlx5dv_obj_qp::clone(&self) -> Self
+impl core::default::Default for devlib_mlx5dv::abi::mlx5dv_obj_qp
+pub fn devlib_mlx5dv::abi::mlx5dv_obj_qp::default() -> Self
+impl core::marker::Copy for devlib_mlx5dv::abi::mlx5dv_obj_qp
+#[repr(transparent)] pub struct devlib_mlx5dv::abi::mlx5dv_obj_type(pub core::ffi::primitives::c_uint)
+impl devlib_mlx5dv::abi::mlx5dv_obj_type
+pub const devlib_mlx5dv::abi::mlx5dv_obj_type::CQ: Self
+pub const devlib_mlx5dv::abi::mlx5dv_obj_type::QP: Self
+impl devlib_mlx5dv::abi::mlx5dv_obj_type
+pub const fn devlib_mlx5dv::abi::mlx5dv_obj_type::bits(self) -> core::ffi::primitives::c_uint
+pub const fn devlib_mlx5dv::abi::mlx5dv_obj_type::contains(self, Self) -> bool
+pub const fn devlib_mlx5dv::abi::mlx5dv_obj_type::empty() -> Self
+pub const fn devlib_mlx5dv::abi::mlx5dv_obj_type::union(self, Self) -> Self
+impl core::clone::Clone for devlib_mlx5dv::abi::mlx5dv_obj_type
+pub fn devlib_mlx5dv::abi::mlx5dv_obj_type::clone(&self) -> Self
+impl core::default::Default for devlib_mlx5dv::abi::mlx5dv_obj_type
+pub fn devlib_mlx5dv::abi::mlx5dv_obj_type::default() -> Self
+impl core::fmt::Debug for devlib_mlx5dv::abi::mlx5dv_obj_type
+pub fn devlib_mlx5dv::abi::mlx5dv_obj_type::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for devlib_mlx5dv::abi::mlx5dv_obj_type
+impl core::ops::bit::BitAnd for devlib_mlx5dv::abi::mlx5dv_obj_type
+pub type devlib_mlx5dv::abi::mlx5dv_obj_type::Output = devlib_mlx5dv::abi::mlx5dv_obj_type
+pub fn devlib_mlx5dv::abi::mlx5dv_obj_type::bitand(self, Self) -> Self
+impl core::ops::bit::BitAndAssign for devlib_mlx5dv::abi::mlx5dv_obj_type
+pub fn devlib_mlx5dv::abi::mlx5dv_obj_type::bitand_assign(&mut self, Self)
+impl core::ops::bit::BitOr for devlib_mlx5dv::abi::mlx5dv_obj_type
+pub type devlib_mlx5dv::abi::mlx5dv_obj_type::Output = devlib_mlx5dv::abi::mlx5dv_obj_type
+pub fn devlib_mlx5dv::abi::mlx5dv_obj_type::bitor(self, Self) -> Self
+impl core::ops::bit::BitOrAssign for devlib_mlx5dv::abi::mlx5dv_obj_type
+pub fn devlib_mlx5dv::abi::mlx5dv_obj_type::bitor_assign(&mut self, Self)
+#[repr(C)] pub struct devlib_mlx5dv::abi::mlx5dv_qp
+pub devlib_mlx5dv::abi::mlx5dv_qp::bf: devlib_mlx5dv::abi::mlx5dv_qp_bf
+pub devlib_mlx5dv::abi::mlx5dv_qp::comp_mask: u64
+pub devlib_mlx5dv::abi::mlx5dv_qp::dbrec: *mut u32
+pub devlib_mlx5dv::abi::mlx5dv_qp::rq: devlib_mlx5dv::abi::mlx5dv_qp_sq
+pub devlib_mlx5dv::abi::mlx5dv_qp::rqn: u32
+pub devlib_mlx5dv::abi::mlx5dv_qp::sq: devlib_mlx5dv::abi::mlx5dv_qp_sq
+pub devlib_mlx5dv::abi::mlx5dv_qp::sqn: u32
+pub devlib_mlx5dv::abi::mlx5dv_qp::tir_icm_addr: u64
+pub devlib_mlx5dv::abi::mlx5dv_qp::tirn: u32
+pub devlib_mlx5dv::abi::mlx5dv_qp::tisn: u32
+pub devlib_mlx5dv::abi::mlx5dv_qp::uar_mmap_offset: core::ffi::primitives::c_long
+impl core::clone::Clone for devlib_mlx5dv::abi::mlx5dv_qp
+pub fn devlib_mlx5dv::abi::mlx5dv_qp::clone(&self) -> Self
+impl core::default::Default for devlib_mlx5dv::abi::mlx5dv_qp
+pub fn devlib_mlx5dv::abi::mlx5dv_qp::default() -> Self
+impl core::marker::Copy for devlib_mlx5dv::abi::mlx5dv_qp
+#[repr(C)] pub struct devlib_mlx5dv::abi::mlx5dv_qp_bf
+pub devlib_mlx5dv::abi::mlx5dv_qp_bf::reg: *mut core::ffi::c_void
+pub devlib_mlx5dv::abi::mlx5dv_qp_bf::size: u32
+impl core::clone::Clone for devlib_mlx5dv::abi::mlx5dv_qp_bf
+pub fn devlib_mlx5dv::abi::mlx5dv_qp_bf::clone(&self) -> Self
+impl core::default::Default for devlib_mlx5dv::abi::mlx5dv_qp_bf
+pub fn devlib_mlx5dv::abi::mlx5dv_qp_bf::default() -> Self
+impl core::marker::Copy for devlib_mlx5dv::abi::mlx5dv_qp_bf
+#[repr(C)] pub struct devlib_mlx5dv::abi::mlx5dv_qp_sq
+pub devlib_mlx5dv::abi::mlx5dv_qp_sq::buf: *mut core::ffi::c_void
+pub devlib_mlx5dv::abi::mlx5dv_qp_sq::stride: u32
+pub devlib_mlx5dv::abi::mlx5dv_qp_sq::wqe_cnt: u32
+impl core::clone::Clone for devlib_mlx5dv::abi::mlx5dv_qp_sq
+pub fn devlib_mlx5dv::abi::mlx5dv_qp_sq::clone(&self) -> Self
+impl core::default::Default for devlib_mlx5dv::abi::mlx5dv_qp_sq
+pub fn devlib_mlx5dv::abi::mlx5dv_qp_sq::default() -> Self
+impl core::marker::Copy for devlib_mlx5dv::abi::mlx5dv_qp_sq
+pub const devlib_mlx5dv::abi::CALLBACKS: [&[devlib::abi::Callback]; 3]
+pub const devlib_mlx5dv::abi::HEADERS: &[&str]
+pub const devlib_mlx5dv::abi::MLX5_CQE_OWNER_MASK: u8
+pub const devlib_mlx5dv::abi::MLX5_CQ_ARM_DB: usize
+pub const devlib_mlx5dv::abi::MLX5_CQ_DB_REQ_NOT: u32
+pub const devlib_mlx5dv::abi::MLX5_CQ_DB_REQ_NOT_SOL: u32
+pub const devlib_mlx5dv::abi::MLX5_CQ_DOORBELL: usize
+pub const devlib_mlx5dv::abi::MLX5_CQ_SET_CI: usize
+pub const devlib_mlx5dv::abi::MLX5_INLINE_SCATTER_32: u8
+pub const devlib_mlx5dv::abi::MLX5_INLINE_SEG: u32
+pub const devlib_mlx5dv::abi::MLX5_RCV_DBR: usize
+pub const devlib_mlx5dv::abi::MLX5_SEND_WQE_BB: usize
+pub const devlib_mlx5dv::abi::MLX5_SND_DBR: usize
+pub const devlib_mlx5dv::abi::TYPES: [&[devlib::abi::Type]; 3]
+pub mod devlib_mlx5dv::codes
+pub use devlib_mlx5dv::codes::<<devlib::errno::*>>
+pub enum devlib_mlx5dv::Arm
+pub devlib_mlx5dv::Arm::Next
+pub devlib_mlx5dv::Arm::Solicited
+#[non_exhaustive] pub enum devlib_mlx5dv::AttachError
+pub devlib_mlx5dv::AttachError::CqLength(u32)
+pub devlib_mlx5dv::AttachError::CqeSize(u32)
+pub devlib_mlx5dv::AttachError::NoMessages
+pub devlib_mlx5dv::AttachError::NotConnection(devlib_ibverbs::abi::attr::ibv_qp_type)
+pub devlib_mlx5dv::AttachError::NotMlx5
+pub devlib_mlx5dv::AttachError::NotReady(devlib_ibverbs::abi::attr::ibv_qp_state)
+pub devlib_mlx5dv::AttachError::NotSendCq
+pub devlib_mlx5dv::AttachError::Os
+pub devlib_mlx5dv::AttachError::Os::entry: &'static str
+pub devlib_mlx5dv::AttachError::Os::source: core::io::error::Error
+pub devlib_mlx5dv::AttachError::SharedCq
+pub devlib_mlx5dv::AttachError::SignedRequests
+pub devlib_mlx5dv::AttachError::SqLength(u32)
+impl<W: worldports::world::World> core::convert::From<devlib_mlx5dv::NotAttached<W>> for devlib_mlx5dv::AttachError
+pub fn devlib_mlx5dv::AttachError::from(devlib_mlx5dv::NotAttached<W>) -> Self
+#[non_exhaustive] pub enum devlib_mlx5dv::LocalError
+pub devlib_mlx5dv::LocalError::Empty
+pub devlib_mlx5dv::LocalError::OtherDomain
+pub devlib_mlx5dv::LocalError::OutOfRegion
+pub devlib_mlx5dv::LocalError::OutOfRegion::len: u32
+pub devlib_mlx5dv::LocalError::OutOfRegion::offset: u64
+pub devlib_mlx5dv::LocalError::OutOfRegion::region: u64
+pub devlib_mlx5dv::LocalError::OverMaxMsg
+pub devlib_mlx5dv::LocalError::OverMaxMsg::len: u32
+pub devlib_mlx5dv::LocalError::OverMaxMsg::max: u32
+pub enum devlib_mlx5dv::Mlx5dv
+impl devlib_mlx5dv::Mlx5dv
+pub const devlib_mlx5dv::Mlx5dv::CALLS: worldports::world::library_table::LibraryCalls
+pub const devlib_mlx5dv::Mlx5dv::CATALOGUE: &'static [devlib::catalogue::Columns]
+pub const devlib_mlx5dv::Mlx5dv::DISPATCHERS: &'static [devlib::callbacks::Dispatcher]
+pub const devlib_mlx5dv::Mlx5dv::ENTRIES: &'static [&'static str]
+pub const devlib_mlx5dv::Mlx5dv::PROTOTYPES: &'static [devlib::abi::Prototype]
+impl devlib_mlx5dv::Mlx5dv
+pub fn devlib_mlx5dv::Mlx5dv::open(&impl worldports::world::World) -> core::result::Result<&'static devlib::binding::Binding<Self>, devlib::error::LoadError>
+pub fn devlib_mlx5dv::Mlx5dv::open_by(&impl worldports::world::World, worldports::clock::timestamp::Timestamp) -> core::result::Result<&'static devlib::binding::Binding<Self>, devlib::error::LoadError>
+impl devlib::binding::Library for devlib_mlx5dv::Mlx5dv
+impl devlib::binding::sealed::Sealed for devlib_mlx5dv::Mlx5dv
+pub enum devlib_mlx5dv::MsgLenError
+pub devlib_mlx5dv::MsgLenError::TooLong
+pub devlib_mlx5dv::MsgLenError::TooLong::len: u64
+pub devlib_mlx5dv::MsgLenError::Zero
+#[non_exhaustive] pub enum devlib_mlx5dv::PostError
+pub devlib_mlx5dv::PostError::AtomicLength(devlib_mlx5dv::MsgLen)
+pub devlib_mlx5dv::PostError::Full
+pub devlib_mlx5dv::PostError::InlineTooLong
+pub devlib_mlx5dv::PostError::InlineTooLong::len: usize
+pub devlib_mlx5dv::PostError::InlineTooLong::max: usize
+pub enum devlib_mlx5dv::arm
+impl devlib_mlx5dv::arm
+pub const devlib_mlx5dv::arm::ASYNC_ERRORS: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+impl worldports::world::library::LibraryCall for devlib_mlx5dv::arm
+pub type devlib_mlx5dv::arm::Fails = worldports::world::library::CannotFail
+pub type devlib_mlx5dv::arm::Handle = *mut devlib_ibverbs::abi::objects::ibv_cq
+pub type devlib_mlx5dv::arm::Returned = ()
+pub const devlib_mlx5dv::arm::CODES: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+pub const devlib_mlx5dv::arm::MAY_WAIT: bool
+pub const devlib_mlx5dv::arm::MOVES_OWNERSHIP: bool
+impl worldports::world::site::Call for devlib_mlx5dv::arm
+pub const devlib_mlx5dv::arm::ENTRY: &'static str
+pub enum devlib_mlx5dv::mlx5dv_init_obj
+impl devlib_mlx5dv::mlx5dv_init_obj
+pub const devlib_mlx5dv::mlx5dv_init_obj::ASYNC_ERRORS: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+impl devlib::catalogue::Catalogued for devlib_mlx5dv::mlx5dv_init_obj
+pub type devlib_mlx5dv::mlx5dv_init_obj::Library = devlib_mlx5dv::Mlx5dv
+pub type devlib_mlx5dv::mlx5dv_init_obj::Raw = fn(*mut devlib_mlx5dv::abi::mlx5dv_obj, u64) -> i32
+pub const devlib_mlx5dv::mlx5dv_init_obj::COLUMNS: devlib::catalogue::Columns
+impl worldports::world::library::LibraryCall for devlib_mlx5dv::mlx5dv_init_obj
+pub type devlib_mlx5dv::mlx5dv_init_obj::Fails = devlib::as_code::Returned
+pub type devlib_mlx5dv::mlx5dv_init_obj::Handle = ()
+pub type devlib_mlx5dv::mlx5dv_init_obj::Returned = i32
+pub const devlib_mlx5dv::mlx5dv_init_obj::CODES: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+pub const devlib_mlx5dv::mlx5dv_init_obj::MAY_WAIT: bool
+pub const devlib_mlx5dv::mlx5dv_init_obj::MOVES_OWNERSHIP: bool
+impl worldports::world::site::Call for devlib_mlx5dv::mlx5dv_init_obj
+pub const devlib_mlx5dv::mlx5dv_init_obj::ENTRY: &'static str
+pub enum devlib_mlx5dv::mlx5dv_is_supported
+impl devlib_mlx5dv::mlx5dv_is_supported
+pub const devlib_mlx5dv::mlx5dv_is_supported::ASYNC_ERRORS: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+impl devlib::catalogue::Catalogued for devlib_mlx5dv::mlx5dv_is_supported
+pub type devlib_mlx5dv::mlx5dv_is_supported::Library = devlib_mlx5dv::Mlx5dv
+pub type devlib_mlx5dv::mlx5dv_is_supported::Raw = fn(*mut devlib_ibverbs::abi::types::ibv_device) -> bool
+pub const devlib_mlx5dv::mlx5dv_is_supported::COLUMNS: devlib::catalogue::Columns
+impl worldports::world::library::LibraryCall for devlib_mlx5dv::mlx5dv_is_supported
+pub type devlib_mlx5dv::mlx5dv_is_supported::Fails = worldports::world::library::CannotFail
+pub type devlib_mlx5dv::mlx5dv_is_supported::Handle = *mut devlib_ibverbs::abi::types::ibv_device
+pub type devlib_mlx5dv::mlx5dv_is_supported::Returned = bool
+pub const devlib_mlx5dv::mlx5dv_is_supported::CODES: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+pub const devlib_mlx5dv::mlx5dv_is_supported::MAY_WAIT: bool
+pub const devlib_mlx5dv::mlx5dv_is_supported::MOVES_OWNERSHIP: bool
+impl worldports::world::site::Call for devlib_mlx5dv::mlx5dv_is_supported
+pub const devlib_mlx5dv::mlx5dv_is_supported::ENTRY: &'static str
+pub enum devlib_mlx5dv::post
+impl devlib_mlx5dv::post
+pub const devlib_mlx5dv::post::ASYNC_ERRORS: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+impl worldports::world::library::LibraryCall for devlib_mlx5dv::post
+pub type devlib_mlx5dv::post::Fails = devlib::as_code::Returned
+pub type devlib_mlx5dv::post::Handle = *mut devlib_ibverbs::abi::objects::ibv_qp
+pub type devlib_mlx5dv::post::Returned = i32
+pub const devlib_mlx5dv::post::CODES: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+pub const devlib_mlx5dv::post::MAY_WAIT: bool
+pub const devlib_mlx5dv::post::MOVES_OWNERSHIP: bool
+impl worldports::world::site::Call for devlib_mlx5dv::post
+pub const devlib_mlx5dv::post::ENTRY: &'static str
+pub struct devlib_mlx5dv::Always<'a, W, T, S>
+impl<W: worldports::world::World, T> devlib_mlx5dv::Always<'_, W, T, worldports::world::site::Site<devlib_mlx5dv::arm>>
+pub unsafe fn devlib_mlx5dv::Always<'_, W, T, worldports::world::site::Site<devlib_mlx5dv::arm>>::arm(self, *mut devlib_ibverbs::abi::objects::ibv_cq, &mut devlib_mlx5dv::cq_ring::CqRing, devlib_mlx5dv::Arm)
+impl<W: worldports::world::World, T> devlib_mlx5dv::Always<'_, W, T, worldports::world::site::Site<devlib_mlx5dv::mlx5dv_init_obj>>
+pub unsafe fn devlib_mlx5dv::Always<'_, W, T, worldports::world::site::Site<devlib_mlx5dv::mlx5dv_init_obj>>::mlx5dv_init_obj(self, *mut devlib_mlx5dv::abi::mlx5dv_obj, u64) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_mlx5dv::mlx5dv_init_obj>
+impl<W: worldports::world::World, T> devlib_mlx5dv::Always<'_, W, T, worldports::world::site::Site<devlib_mlx5dv::mlx5dv_is_supported>>
+pub unsafe fn devlib_mlx5dv::Always<'_, W, T, worldports::world::site::Site<devlib_mlx5dv::mlx5dv_is_supported>>::mlx5dv_is_supported(self, *mut devlib_ibverbs::abi::types::ibv_device) -> bool where T: devlib::catalogue::Binds<devlib_mlx5dv::mlx5dv_is_supported>
+impl<W: worldports::world::World, T> devlib_mlx5dv::Always<'_, W, T, worldports::world::site::Site<devlib_mlx5dv::post>>
+pub unsafe fn devlib_mlx5dv::Always<'_, W, T, worldports::world::site::Site<devlib_mlx5dv::post>>::post(self, *mut devlib_ibverbs::abi::objects::ibv_qp, &mut devlib_mlx5dv::sq_ring::SqRing, &devlib_mlx5dv::Wqe<'_>) -> core::ffi::primitives::c_int
+impl<W: worldports::world::World, T> devlib_mlx5dv::Always<'_, W, T>
+pub unsafe fn devlib_mlx5dv::Always<'_, W, T>::arm(self, *mut devlib_ibverbs::abi::objects::ibv_cq, &mut devlib_mlx5dv::cq_ring::CqRing, devlib_mlx5dv::Arm)
+pub unsafe fn devlib_mlx5dv::Always<'_, W, T>::mlx5dv_init_obj(self, *mut devlib_mlx5dv::abi::mlx5dv_obj, u64) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_mlx5dv::mlx5dv_init_obj>
+pub unsafe fn devlib_mlx5dv::Always<'_, W, T>::mlx5dv_is_supported(self, *mut devlib_ibverbs::abi::types::ibv_device) -> bool where T: devlib::catalogue::Binds<devlib_mlx5dv::mlx5dv_is_supported>
+pub unsafe fn devlib_mlx5dv::Always<'_, W, T>::post(self, *mut devlib_ibverbs::abi::objects::ibv_qp, &mut devlib_mlx5dv::sq_ring::SqRing, &devlib_mlx5dv::Wqe<'_>) -> core::ffi::primitives::c_int
+impl<W, T, S> core::fmt::Debug for devlib_mlx5dv::Always<'_, W, T, S>
+pub fn devlib_mlx5dv::Always<'_, W, T, S>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct devlib_mlx5dv::AtCq<'q, W: worldports::world::World>
+impl<W: worldports::world::World> devlib_mlx5dv::AtCq<'_, W>
+pub fn devlib_mlx5dv::AtCq<'_, W>::arm(self, devlib_mlx5dv::Arm)
+impl<W: worldports::world::World> core::fmt::Debug for devlib_mlx5dv::AtCq<'_, W>
+pub fn devlib_mlx5dv::AtCq<'_, W>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct devlib_mlx5dv::AtSq<'q, W: worldports::world::World>
+impl<W: worldports::world::World> devlib_mlx5dv::AtSq<'_, W>
+pub unsafe fn devlib_mlx5dv::AtSq<'_, W>::post(self, &devlib_mlx5dv::Wqe<'_>) -> core::result::Result<(), devlib_mlx5dv::PostError>
+impl<W: worldports::world::World> core::fmt::Debug for devlib_mlx5dv::AtSq<'_, W>
+pub fn devlib_mlx5dv::AtSq<'_, W>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct devlib_mlx5dv::Bound<W, T>
+impl<W: worldports::world::World, T> devlib_mlx5dv::Bound<W, T>
+pub fn devlib_mlx5dv::Bound<W, T>::always(&self) -> devlib_mlx5dv::Always<'_, W, T>
+pub fn devlib_mlx5dv::Bound<W, T>::at<C>(&self, worldports::world::site::Site<C>) -> devlib_mlx5dv::Labelled<'_, W, T, C> where C: worldports::world::library::LibraryCall
+pub fn devlib_mlx5dv::Bound<W, T>::global<E>(&self) -> devlib::data::Global<<E as devlib::data::GlobalEntry>::Item> where E: devlib::data::GlobalEntry<Library = devlib_mlx5dv::Mlx5dv>, T: devlib::catalogue::Binds<E>
+pub fn devlib_mlx5dv::Bound<W, T>::offered<E>(&self) -> core::option::Option<devlib_mlx5dv::Bound<W, devlib::catalogue::One<E>>> where E: devlib::catalogue::Catalogued<Library = devlib_mlx5dv::Mlx5dv>, T: devlib::catalogue::MayBind<E>
+pub fn devlib_mlx5dv::Bound<W, T>::only<E>(&self) -> devlib_mlx5dv::Bound<W, devlib::catalogue::One<E>> where E: devlib::catalogue::Catalogued<Library = devlib_mlx5dv::Mlx5dv>, T: devlib::catalogue::Binds<E>
+pub unsafe fn devlib_mlx5dv::Bound<W, T>::resolve_for<O>(&self, <O as devlib::handle::HandleTable>::Handle) -> core::result::Result<devlib_mlx5dv::Bound<W, O>, devlib::error::LoadError> where O: devlib::handle::HandleTable<Library = devlib_mlx5dv::Mlx5dv>
+pub fn devlib_mlx5dv::Bound<W, T>::world(&self) -> &W
+impl<W: worldports::world::World, T> devlib_mlx5dv::Bound<W, T>
+pub unsafe fn devlib_mlx5dv::Bound<W, T>::arm(&self, *mut devlib_ibverbs::abi::objects::ibv_cq, &mut devlib_mlx5dv::cq_ring::CqRing, devlib_mlx5dv::Arm)
+pub unsafe fn devlib_mlx5dv::Bound<W, T>::mlx5dv_init_obj(&self, *mut devlib_mlx5dv::abi::mlx5dv_obj, u64) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_mlx5dv::mlx5dv_init_obj>
+pub unsafe fn devlib_mlx5dv::Bound<W, T>::mlx5dv_is_supported(&self, *mut devlib_ibverbs::abi::types::ibv_device) -> bool where T: devlib::catalogue::Binds<devlib_mlx5dv::mlx5dv_is_supported>
+pub unsafe fn devlib_mlx5dv::Bound<W, T>::post(&self, *mut devlib_ibverbs::abi::objects::ibv_qp, &mut devlib_mlx5dv::sq_ring::SqRing, &devlib_mlx5dv::Wqe<'_>) -> core::ffi::primitives::c_int
+impl<W, T> core::fmt::Debug for devlib_mlx5dv::Bound<W, T>
+pub fn devlib_mlx5dv::Bound<W, T>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<W: core::clone::Clone, T: core::clone::Clone> core::clone::Clone for devlib_mlx5dv::Bound<W, T>
+pub fn devlib_mlx5dv::Bound<W, T>::clone(&self) -> Self
+impl<W: core::marker::Copy, T: core::marker::Copy> core::marker::Copy for devlib_mlx5dv::Bound<W, T>
+pub struct devlib_mlx5dv::Cq<W: worldports::world::World>
+impl<W: worldports::world::World> devlib_mlx5dv::Cq<W>
+pub fn devlib_mlx5dv::Cq<W>::arm(&mut self, devlib_mlx5dv::Arm)
+pub fn devlib_mlx5dv::Cq<W>::as_ptr(&self) -> *mut devlib_ibverbs::abi::objects::ibv_cq
+pub fn devlib_mlx5dv::Cq<W>::at(&mut self, worldports::world::site::Site<devlib_mlx5dv::arm>) -> devlib_mlx5dv::AtCq<'_, W>
+pub fn devlib_mlx5dv::Cq<W>::channel(&self) -> core::option::Option<&devlib_ibverbs::comp_channel::CompChannel<W>>
+pub fn devlib_mlx5dv::Cq<W>::event_taken(&mut self)
+pub fn devlib_mlx5dv::Cq<W>::poll(&mut self) -> core::option::Option<devlib_mlx5dv::Cqe<'_>>
+impl<W: worldports::world::World> core::fmt::Debug for devlib_mlx5dv::Cq<W>
+pub fn devlib_mlx5dv::Cq<W>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<W: worldports::world::World> core::marker::Send for devlib_mlx5dv::Cq<W>
+pub struct devlib_mlx5dv::Cqe<'c>
+impl devlib_mlx5dv::Cqe<'_>
+pub fn devlib_mlx5dv::Cqe<'_>::byte_len(&self) -> u32
+pub fn devlib_mlx5dv::Cqe<'_>::inline_data(&self) -> core::option::Option<&[u8]>
+pub fn devlib_mlx5dv::Cqe<'_>::opcode(&self) -> devlib_mlx5dv::abi::mlx5_cqe_opcode
+pub fn devlib_mlx5dv::Cqe<'_>::qp_num(&self) -> u32
+pub fn devlib_mlx5dv::Cqe<'_>::syndrome(&self) -> core::option::Option<devlib_mlx5dv::abi::mlx5_cqe_syndrome>
+pub fn devlib_mlx5dv::Cqe<'_>::vendor_syndrome(&self) -> core::option::Option<u8>
+pub fn devlib_mlx5dv::Cqe<'_>::wqe_counter(&self) -> u16
+impl core::fmt::Debug for devlib_mlx5dv::Cqe<'_>
+pub fn devlib_mlx5dv::Cqe<'_>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::ops::drop::Drop for devlib_mlx5dv::Cqe<'_>
+pub fn devlib_mlx5dv::Cqe<'_>::drop(&mut self)
+pub struct devlib_mlx5dv::Labelled<'a, W, T, C: worldports::world::site::Call>
+impl<'a, W: worldports::world::World, T, C: worldports::world::site::Call> devlib_mlx5dv::Labelled<'a, W, T, C>
+pub fn devlib_mlx5dv::Labelled<'a, W, T, C>::always(self) -> devlib_mlx5dv::Always<'a, W, T, worldports::world::site::Site<C>>
+impl<W: worldports::world::World, T> devlib_mlx5dv::Labelled<'_, W, T, devlib_mlx5dv::arm>
+pub unsafe fn devlib_mlx5dv::Labelled<'_, W, T, devlib_mlx5dv::arm>::arm(self, *mut devlib_ibverbs::abi::objects::ibv_cq, &mut devlib_mlx5dv::cq_ring::CqRing, devlib_mlx5dv::Arm)
+impl<W: worldports::world::World, T> devlib_mlx5dv::Labelled<'_, W, T, devlib_mlx5dv::mlx5dv_init_obj>
+pub unsafe fn devlib_mlx5dv::Labelled<'_, W, T, devlib_mlx5dv::mlx5dv_init_obj>::mlx5dv_init_obj(self, *mut devlib_mlx5dv::abi::mlx5dv_obj, u64) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_mlx5dv::mlx5dv_init_obj>
+impl<W: worldports::world::World, T> devlib_mlx5dv::Labelled<'_, W, T, devlib_mlx5dv::mlx5dv_is_supported>
+pub unsafe fn devlib_mlx5dv::Labelled<'_, W, T, devlib_mlx5dv::mlx5dv_is_supported>::mlx5dv_is_supported(self, *mut devlib_ibverbs::abi::types::ibv_device) -> bool where T: devlib::catalogue::Binds<devlib_mlx5dv::mlx5dv_is_supported>
+impl<W: worldports::world::World, T> devlib_mlx5dv::Labelled<'_, W, T, devlib_mlx5dv::post>
+pub unsafe fn devlib_mlx5dv::Labelled<'_, W, T, devlib_mlx5dv::post>::post(self, *mut devlib_ibverbs::abi::objects::ibv_qp, &mut devlib_mlx5dv::sq_ring::SqRing, &devlib_mlx5dv::Wqe<'_>) -> core::ffi::primitives::c_int
+impl<W, T, C: worldports::world::site::Call> core::fmt::Debug for devlib_mlx5dv::Labelled<'_, W, T, C>
+pub fn devlib_mlx5dv::Labelled<'_, W, T, C>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct devlib_mlx5dv::Local<'r>
+impl devlib_mlx5dv::Local<'_>
+pub fn devlib_mlx5dv::Local<'_>::iova(&self) -> u64
+pub fn devlib_mlx5dv::Local<'_>::len(&self) -> devlib_mlx5dv::MsgLen
+pub fn devlib_mlx5dv::Local<'_>::lkey(&self) -> u32
+pub struct devlib_mlx5dv::MsgLen(_)
+impl devlib_mlx5dv::MsgLen
+pub const devlib_mlx5dv::MsgLen::ATOMIC: Self
+pub const devlib_mlx5dv::MsgLen::MAX: Self
+pub const fn devlib_mlx5dv::MsgLen::get(self) -> u32
+pub const fn devlib_mlx5dv::MsgLen::new(u32) -> core::option::Option<Self>
+impl core::convert::From<devlib_mlx5dv::MsgLen> for u32
+pub fn u32::from(devlib_mlx5dv::MsgLen) -> Self
+impl core::convert::From<devlib_mlx5dv::MsgLen> for usize
+pub fn usize::from(devlib_mlx5dv::MsgLen) -> Self
+impl core::convert::TryFrom<u32> for devlib_mlx5dv::MsgLen
+pub type devlib_mlx5dv::MsgLen::Error = devlib_mlx5dv::MsgLenError
+pub fn devlib_mlx5dv::MsgLen::try_from(u32) -> core::result::Result<Self, devlib_mlx5dv::MsgLenError>
+impl core::convert::TryFrom<usize> for devlib_mlx5dv::MsgLen
+pub type devlib_mlx5dv::MsgLen::Error = devlib_mlx5dv::MsgLenError
+pub fn devlib_mlx5dv::MsgLen::try_from(usize) -> core::result::Result<Self, devlib_mlx5dv::MsgLenError>
+pub struct devlib_mlx5dv::NotAttached<W: worldports::world::World>
+impl<W: worldports::world::World> devlib_mlx5dv::NotAttached<W>
+pub fn devlib_mlx5dv::NotAttached<W>::error(&self) -> &devlib_mlx5dv::AttachError
+pub fn devlib_mlx5dv::NotAttached<W>::into_parts(self) -> (devlib_mlx5dv::AttachError, devlib_ibverbs::qp::Qp<W>, devlib_ibverbs::cq::Cq<W>)
+impl<W: worldports::world::World> core::convert::From<devlib_mlx5dv::NotAttached<W>> for devlib_mlx5dv::AttachError
+pub fn devlib_mlx5dv::AttachError::from(devlib_mlx5dv::NotAttached<W>) -> Self
+impl<W: worldports::world::World> core::fmt::Debug for devlib_mlx5dv::NotAttached<W>
+pub fn devlib_mlx5dv::NotAttached<W>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct devlib_mlx5dv::Region<'r>
+impl<'r> devlib_mlx5dv::Region<'r>
+pub fn devlib_mlx5dv::Region<'r>::iova(&self) -> u64
+pub fn devlib_mlx5dv::Region<'r>::len(&self) -> core::num::nonzero::NonZeroU64
+pub fn devlib_mlx5dv::Region<'r>::lkey(&self) -> u32
+pub fn devlib_mlx5dv::Region<'r>::local(&self, u64, devlib_mlx5dv::MsgLen) -> core::result::Result<devlib_mlx5dv::Local<'r>, devlib_mlx5dv::LocalError>
+pub struct devlib_mlx5dv::Remote
+pub devlib_mlx5dv::Remote::iova: u64
+pub devlib_mlx5dv::Remote::rkey: u32
+pub struct devlib_mlx5dv::Sq<W: worldports::world::World>
+impl<W: worldports::world::World> devlib_mlx5dv::Sq<W>
+pub fn devlib_mlx5dv::Sq<W>::at(&mut self, worldports::world::site::Site<devlib_mlx5dv::post>) -> devlib_mlx5dv::AtSq<'_, W>
+pub fn devlib_mlx5dv::Sq<W>::max_inline(&self) -> usize
+pub fn devlib_mlx5dv::Sq<W>::max_msg(&self) -> devlib_mlx5dv::MsgLen
+pub fn devlib_mlx5dv::Sq<W>::part<'r>(&self, &'r impl devlib_ibverbs::completions::CardBuffer) -> core::result::Result<devlib_mlx5dv::Region<'r>, devlib_mlx5dv::LocalError>
+pub unsafe fn devlib_mlx5dv::Sq<W>::post(&mut self, &devlib_mlx5dv::Wqe<'_>) -> core::result::Result<(), devlib_mlx5dv::PostError>
+pub unsafe fn devlib_mlx5dv::Sq<W>::push_requests(&mut self) -> bool
+pub fn devlib_mlx5dv::Sq<W>::qp(&self) -> &devlib_ibverbs::qp::Qp<W>
+pub fn devlib_mlx5dv::Sq<W>::region<'r, A: devlib_ibverbs::mr::Granted>(&self, &'r devlib_ibverbs::mr::Mr<W, A>) -> core::result::Result<devlib_mlx5dv::Region<'r>, devlib_mlx5dv::LocalError>
+pub fn devlib_mlx5dv::Sq<W>::retire(&mut self, &devlib_mlx5dv::Cqe<'_>)
+pub fn devlib_mlx5dv::Sq<W>::room(&self) -> u32
+impl<W: worldports::world::World> core::fmt::Debug for devlib_mlx5dv::Sq<W>
+pub fn devlib_mlx5dv::Sq<W>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<W: worldports::world::World> core::marker::Send for devlib_mlx5dv::Sq<W>
+pub struct devlib_mlx5dv::Wqe<'d>
+impl<'d> devlib_mlx5dv::Wqe<'d>
+pub const fn devlib_mlx5dv::Wqe<'d>::atomic_cs(devlib_mlx5dv::Local<'d>, devlib_mlx5dv::Remote, u64, u64) -> Self
+pub const fn devlib_mlx5dv::Wqe<'d>::atomic_fa(devlib_mlx5dv::Local<'d>, devlib_mlx5dv::Remote, u64) -> Self
+pub const fn devlib_mlx5dv::Wqe<'d>::fenced(self) -> Self
+pub const fn devlib_mlx5dv::Wqe<'d>::rdma_read(devlib_mlx5dv::Local<'d>, devlib_mlx5dv::Remote) -> Self
+pub const fn devlib_mlx5dv::Wqe<'d>::rdma_read_empty(devlib_mlx5dv::Remote) -> Self
+pub const fn devlib_mlx5dv::Wqe<'d>::rdma_write(devlib_mlx5dv::Local<'d>, devlib_mlx5dv::Remote) -> Self
+pub const fn devlib_mlx5dv::Wqe<'d>::rdma_write_empty(devlib_mlx5dv::Remote) -> Self
+pub const fn devlib_mlx5dv::Wqe<'d>::rdma_write_imm(devlib_mlx5dv::Local<'d>, devlib_mlx5dv::Remote, u32) -> Self
+pub const fn devlib_mlx5dv::Wqe<'d>::rdma_write_imm_empty(devlib_mlx5dv::Remote, u32) -> Self
+pub const fn devlib_mlx5dv::Wqe<'d>::rdma_write_inline(&'d [u8], devlib_mlx5dv::Remote) -> Self
+pub const fn devlib_mlx5dv::Wqe<'d>::send(devlib_mlx5dv::Local<'d>) -> Self
+pub const fn devlib_mlx5dv::Wqe<'d>::send_empty() -> Self
+pub const fn devlib_mlx5dv::Wqe<'d>::send_imm(devlib_mlx5dv::Local<'d>, u32) -> Self
+pub const fn devlib_mlx5dv::Wqe<'d>::send_imm_empty(u32) -> Self
+pub const fn devlib_mlx5dv::Wqe<'d>::send_inline(&'d [u8]) -> Self
+pub const fn devlib_mlx5dv::Wqe<'d>::signalled(self) -> Self
+pub const fn devlib_mlx5dv::Wqe<'d>::solicited(self) -> Self
+pub fn devlib_mlx5dv::attach<W, L, V>(&devlib_mlx5dv::Bound<W, L>, &devlib_ibverbs::catalogue::Bound<W, V>, devlib_ibverbs::qp::Qp<W>, devlib_ibverbs::cq::Cq<W>) -> core::result::Result<(devlib_mlx5dv::Sq<W>, devlib_mlx5dv::Cq<W>), devlib_mlx5dv::NotAttached<W>> where W: worldports::world::World, L: devlib::catalogue::Binds<devlib_mlx5dv::mlx5dv_is_supported> + devlib::catalogue::Binds<devlib_mlx5dv::mlx5dv_init_obj>, V: devlib::catalogue::Binds<devlib_ibverbs::catalogue::ibv_query_qp> + devlib::catalogue::Binds<devlib_ibverbs::catalogue::ibv_query_port>
+pub fn devlib_mlx5dv::status(&impl worldports::world::World) -> devlib::report::Status

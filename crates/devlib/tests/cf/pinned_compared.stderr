@@ -1,0 +1,25 @@
+error[E0080]: evaluation panicked: a pinned version is named, not read: its comparison is `report`
+ --> tests/cf/pinned_compared.rs:2:1
+  |
+2 | / devlib::library! {
+3 | |     name: Block,
+4 | |     sonames: [{ soname: "libblock.so.4", witness: "block_init" }],
+5 | |     version: { pinned: "4.2" },
+6 | |     compare: minimum,
+7 | |     resolve: dlsym,
+8 | | }
+  | |_^ evaluation of `_` failed inside this call
+  |
+note: inside `check_declaration`
+ --> $RUST/core/src/panic.rs
+  |
+  |           $crate::panicking::panic_fmt($crate::const_format_args!($($t)+));
+  |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the failure occurred here
+  |
+ ::: src/decl/mod.rs
+  |
+  | /         assert!(
+  | |             matches!(d.compare, Comparison::Report),
+  | |             "a pinned version is named, not read: its comparison is `report`"
+  | |         );
+  | |_________- in this macro invocation

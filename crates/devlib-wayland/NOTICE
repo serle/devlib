@@ -1,0 +1,22 @@
+devlib-wayland
+
+This crate speaks the Wayland protocols below. It contains no code of libwayland or of any
+compositor: the declarations in src/wire/protocol.rs are transcribed from the protocols' XML
+files, which are kept in tests/protocols/ and which the tests compare the declarations with.
+
+Each XML file is under an MIT-style licence, whose full text and copyright lines are at its
+head:
+
+  wayland.xml                     2008-2011 Kristian Hoegsberg, 2010-2011 Intel Corporation,
+                                  2012-2013 Collabora, Ltd.
+  cursor-shape-v1.xml             2018 The Chromium Authors, 2023 Simon Ser
+  fractional-scale-v1.xml         2022 Kenny Levinsen
+  linux-dmabuf-v1.xml             2014, 2015 Collabora, Ltd.
+  linux-drm-syncobj-v1.xml        2016 The Chromium Authors, 2017 Intel Corporation,
+                                  2018 Collabora, Ltd, 2021 Simon Ser
+  presentation-time.xml           2013-2014 Collabora, Ltd.
+  viewporter.xml                  2013-2016 Collabora, Ltd.
+  xdg-decoration-unstable-v1.xml  2018 Simon Ser
+  xdg-shell.xml                   2008-2013 Kristian Hoegsberg, 2013 Rafael Antognolli,
+                                  2013 Jasper St. Pierre, 2010-2013 Intel Corporation,
+                                  2015-2017 Samsung Electronics Co., Ltd, 2015-2017 Red Hat Inc.

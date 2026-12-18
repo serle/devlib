@@ -1,0 +1,5 @@
+error: `acme_free` undoes on the handle of `Queue` and says `dispatches: Queue`: the owner's destroy runs its callbacks, which is `at_destroy: runs`
+ --> tests/cf_callbacks/destroy_dispatches_and_never_runs.rs:7:89
+  |
+7 |         Queue: { handle: abi::acme_queue, delivery: inline, thread: caller, at_destroy: never, inside: [] },
+  |                                                                                         ^^^^^

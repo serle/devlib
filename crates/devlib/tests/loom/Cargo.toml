@@ -1,0 +1,25 @@
+# The loom model of the shared lease table (`devlib::lease::SharedLeases`): a crate of its own,
+# outside the workspace, so that loom is in no build of the core. It compiles the lease module's
+# own source, which uses nothing of the rest of the core but worldports' `Booked` (the posting
+# seam), taken from the same repository as the core's.
+#
+#   RUSTFLAGS="--cfg loom" cargo test --release
+[package]
+name = "devlib-lease-loom"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+loom = "0.7"
+thiserror = "2"
+worldports = { git = "https://github.com/serle/worldports" }
+
+[lints.rust]
+unexpected_cfgs = { level = "allow", check-cfg = ["cfg(loom)"] }
+
+[workspace]

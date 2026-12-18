@@ -1,0 +1,5 @@
+error: `dispatches: Pair` names no entry of `dispatchers:`
+  --> tests/cf_callbacks/dispatches_unknown_owner.rs:28:25
+   |
+28 |             dispatches: Pair,
+   |                         ^^^^

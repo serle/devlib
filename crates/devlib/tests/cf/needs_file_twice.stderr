@@ -1,0 +1,5 @@
+error: this file is listed twice in `needs`
+ --> tests/cf/needs_file_twice.rs:5:40
+  |
+5 |     needs: ["libbase.so.26", { soname: "libbase.so.26", optional: true }],
+  |                                        ^^^^^^^^^^^^^^^

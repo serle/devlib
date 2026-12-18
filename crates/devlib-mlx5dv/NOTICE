@@ -1,0 +1,19 @@
+devlib-mlx5dv
+
+This crate declares libmlx5's direct interface (mlx5dv) for devlib, and drives a ConnectX's
+send queue and completion queue itself. It links no rdma-core code: the library is opened at
+run time.
+
+Parts of it are transcribed from rdma-core, whose files named below are offered under a choice
+of the GNU General Public License version 2 or the OpenIB.org BSD licence. This crate takes
+the OpenIB.org BSD licence (LICENSES/Linux-OpenIB.txt), for the C types and constants in
+src/abi/, and for the order of the stores and the fences in src/sq_ring.rs and
+src/cq_ring.rs. Each of those files carries the SPDX line and the copyright lines of what it
+follows:
+
+  infiniband/mlx5dv.h      Copyright (c) 2017 Mellanox Technologies, Inc.  All rights reserved.
+  providers/mlx5/mlx5.h    Copyright (c) 2012 Mellanox Technologies, Inc.  All rights reserved.
+                           Copyright (c) 2020 Intel Corporation.  All rights reserved.
+  providers/mlx5/qp.c      Copyright (c) 2012 Mellanox Technologies, Inc.  All rights reserved.
+  providers/mlx5/cq.c      Copyright (c) 2012 Mellanox Technologies, Inc.  All rights reserved.
+  util/udma_barrier.h      Copyright (c) 2005 Topspin Communications.  All rights reserved.

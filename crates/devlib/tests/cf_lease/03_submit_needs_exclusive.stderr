@@ -1,0 +1,9 @@
+error[E0502]: cannot borrow `pair` as mutable because it is also borrowed as immutable
+  --> tests/cf_lease/03_submit_needs_exclusive.rs:10:13
+   |
+ 9 |     let seen = &pair;
+   |                ----- immutable borrow occurs here
+10 |     let _ = pair.read(7, &mut h);  // a submit is a dispatch point too
+   |             ^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+11 |     let _ = seen.outstanding(); }
+   |             ---- immutable borrow later used here

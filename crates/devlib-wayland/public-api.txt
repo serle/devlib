@@ -1,0 +1,1729 @@
+pub mod devlib_wayland
+pub mod devlib_wayland::wire
+pub mod devlib_wayland::wire::wl_buffer
+pub enum devlib_wayland::wire::wl_buffer::Event
+pub devlib_wayland::wire::wl_buffer::Event::release
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_buffer::Event
+pub const devlib_wayland::wire::wl_buffer::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_buffer::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_buffer::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_buffer::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub enum devlib_wayland::wire::wl_buffer::Request
+pub devlib_wayland::wire::wl_buffer::Request::destroy
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_buffer::Request
+pub const devlib_wayland::wire::wl_buffer::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_buffer::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_buffer::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_buffer::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub const devlib_wayland::wire::wl_buffer::INTERFACE: devlib_wayland::wire::Interface
+pub mod devlib_wayland::wire::wl_callback
+pub enum devlib_wayland::wire::wl_callback::Event
+pub devlib_wayland::wire::wl_callback::Event::done
+pub devlib_wayland::wire::wl_callback::Event::done::callback_data: u32
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_callback::Event
+pub const devlib_wayland::wire::wl_callback::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_callback::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_callback::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_callback::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub enum devlib_wayland::wire::wl_callback::Request
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_callback::Request
+pub const devlib_wayland::wire::wl_callback::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_callback::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_callback::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_callback::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub const devlib_wayland::wire::wl_callback::INTERFACE: devlib_wayland::wire::Interface
+pub mod devlib_wayland::wire::wl_compositor
+pub enum devlib_wayland::wire::wl_compositor::Event
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_compositor::Event
+pub const devlib_wayland::wire::wl_compositor::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_compositor::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_compositor::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_compositor::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub enum devlib_wayland::wire::wl_compositor::Request
+pub devlib_wayland::wire::wl_compositor::Request::create_surface
+pub devlib_wayland::wire::wl_compositor::Request::create_surface::id: devlib_wayland::wire::NewId
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_compositor::Request
+pub const devlib_wayland::wire::wl_compositor::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_compositor::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_compositor::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_compositor::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub const devlib_wayland::wire::wl_compositor::INTERFACE: devlib_wayland::wire::Interface
+pub mod devlib_wayland::wire::wl_display
+pub mod devlib_wayland::wire::wl_display::error
+pub const devlib_wayland::wire::wl_display::error::IMPLEMENTATION: u32
+pub const devlib_wayland::wire::wl_display::error::INVALID_METHOD: u32
+pub const devlib_wayland::wire::wl_display::error::INVALID_OBJECT: u32
+pub const devlib_wayland::wire::wl_display::error::NO_MEMORY: u32
+pub enum devlib_wayland::wire::wl_display::Event
+pub devlib_wayland::wire::wl_display::Event::delete_id
+pub devlib_wayland::wire::wl_display::Event::delete_id::id: u32
+pub devlib_wayland::wire::wl_display::Event::error
+pub devlib_wayland::wire::wl_display::Event::error::code: u32
+pub devlib_wayland::wire::wl_display::Event::error::message: alloc::boxed::Box<str>
+pub devlib_wayland::wire::wl_display::Event::error::object_id: devlib_wayland::wire::ObjectId
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_display::Event
+pub const devlib_wayland::wire::wl_display::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_display::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_display::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_display::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub enum devlib_wayland::wire::wl_display::Request
+pub devlib_wayland::wire::wl_display::Request::get_registry
+pub devlib_wayland::wire::wl_display::Request::get_registry::registry: devlib_wayland::wire::NewId
+pub devlib_wayland::wire::wl_display::Request::sync
+pub devlib_wayland::wire::wl_display::Request::sync::callback: devlib_wayland::wire::NewId
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_display::Request
+pub const devlib_wayland::wire::wl_display::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_display::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_display::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_display::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub const devlib_wayland::wire::wl_display::INTERFACE: devlib_wayland::wire::Interface
+pub mod devlib_wayland::wire::wl_keyboard
+pub mod devlib_wayland::wire::wl_keyboard::key_state
+pub const devlib_wayland::wire::wl_keyboard::key_state::PRESSED: u32
+pub const devlib_wayland::wire::wl_keyboard::key_state::RELEASED: u32
+pub mod devlib_wayland::wire::wl_keyboard::keymap_format
+pub const devlib_wayland::wire::wl_keyboard::keymap_format::NO_KEYMAP: u32
+pub const devlib_wayland::wire::wl_keyboard::keymap_format::XKB_V1: u32
+pub enum devlib_wayland::wire::wl_keyboard::Event
+pub devlib_wayland::wire::wl_keyboard::Event::enter
+pub devlib_wayland::wire::wl_keyboard::Event::enter::keys: alloc::boxed::Box<[u8]>
+pub devlib_wayland::wire::wl_keyboard::Event::enter::serial: u32
+pub devlib_wayland::wire::wl_keyboard::Event::enter::surface: devlib_wayland::wire::ObjectId
+pub devlib_wayland::wire::wl_keyboard::Event::key
+pub devlib_wayland::wire::wl_keyboard::Event::key::key: u32
+pub devlib_wayland::wire::wl_keyboard::Event::key::serial: u32
+pub devlib_wayland::wire::wl_keyboard::Event::key::state: u32
+pub devlib_wayland::wire::wl_keyboard::Event::key::time: u32
+pub devlib_wayland::wire::wl_keyboard::Event::keymap
+pub devlib_wayland::wire::wl_keyboard::Event::keymap::fd: devlib_wayland::wire::Fd
+pub devlib_wayland::wire::wl_keyboard::Event::keymap::format: u32
+pub devlib_wayland::wire::wl_keyboard::Event::keymap::size: u32
+pub devlib_wayland::wire::wl_keyboard::Event::leave
+pub devlib_wayland::wire::wl_keyboard::Event::leave::serial: u32
+pub devlib_wayland::wire::wl_keyboard::Event::leave::surface: devlib_wayland::wire::ObjectId
+pub devlib_wayland::wire::wl_keyboard::Event::modifiers
+pub devlib_wayland::wire::wl_keyboard::Event::modifiers::group: u32
+pub devlib_wayland::wire::wl_keyboard::Event::modifiers::mods_depressed: u32
+pub devlib_wayland::wire::wl_keyboard::Event::modifiers::mods_latched: u32
+pub devlib_wayland::wire::wl_keyboard::Event::modifiers::mods_locked: u32
+pub devlib_wayland::wire::wl_keyboard::Event::modifiers::serial: u32
+pub devlib_wayland::wire::wl_keyboard::Event::repeat_info
+pub devlib_wayland::wire::wl_keyboard::Event::repeat_info::delay: i32
+pub devlib_wayland::wire::wl_keyboard::Event::repeat_info::rate: i32
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_keyboard::Event
+pub const devlib_wayland::wire::wl_keyboard::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_keyboard::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_keyboard::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_keyboard::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub enum devlib_wayland::wire::wl_keyboard::Request
+pub devlib_wayland::wire::wl_keyboard::Request::release
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_keyboard::Request
+pub const devlib_wayland::wire::wl_keyboard::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_keyboard::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_keyboard::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_keyboard::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub const devlib_wayland::wire::wl_keyboard::INTERFACE: devlib_wayland::wire::Interface
+pub mod devlib_wayland::wire::wl_pointer
+pub mod devlib_wayland::wire::wl_pointer::axis
+pub const devlib_wayland::wire::wl_pointer::axis::HORIZONTAL_SCROLL: u32
+pub const devlib_wayland::wire::wl_pointer::axis::VERTICAL_SCROLL: u32
+pub mod devlib_wayland::wire::wl_pointer::axis_source
+pub const devlib_wayland::wire::wl_pointer::axis_source::CONTINUOUS: u32
+pub const devlib_wayland::wire::wl_pointer::axis_source::FINGER: u32
+pub const devlib_wayland::wire::wl_pointer::axis_source::WHEEL: u32
+pub const devlib_wayland::wire::wl_pointer::axis_source::WHEEL_TILT: u32
+pub mod devlib_wayland::wire::wl_pointer::button_state
+pub const devlib_wayland::wire::wl_pointer::button_state::PRESSED: u32
+pub const devlib_wayland::wire::wl_pointer::button_state::RELEASED: u32
+pub enum devlib_wayland::wire::wl_pointer::Event
+pub devlib_wayland::wire::wl_pointer::Event::axis
+pub devlib_wayland::wire::wl_pointer::Event::axis::axis: u32
+pub devlib_wayland::wire::wl_pointer::Event::axis::time: u32
+pub devlib_wayland::wire::wl_pointer::Event::axis::value: devlib_wayland::wire::Fixed
+pub devlib_wayland::wire::wl_pointer::Event::axis_discrete
+pub devlib_wayland::wire::wl_pointer::Event::axis_discrete::axis: u32
+pub devlib_wayland::wire::wl_pointer::Event::axis_discrete::discrete: i32
+pub devlib_wayland::wire::wl_pointer::Event::axis_relative_direction
+pub devlib_wayland::wire::wl_pointer::Event::axis_relative_direction::axis: u32
+pub devlib_wayland::wire::wl_pointer::Event::axis_relative_direction::direction: u32
+pub devlib_wayland::wire::wl_pointer::Event::axis_source
+pub devlib_wayland::wire::wl_pointer::Event::axis_source::axis_source: u32
+pub devlib_wayland::wire::wl_pointer::Event::axis_stop
+pub devlib_wayland::wire::wl_pointer::Event::axis_stop::axis: u32
+pub devlib_wayland::wire::wl_pointer::Event::axis_stop::time: u32
+pub devlib_wayland::wire::wl_pointer::Event::axis_value120
+pub devlib_wayland::wire::wl_pointer::Event::axis_value120::axis: u32
+pub devlib_wayland::wire::wl_pointer::Event::axis_value120::value120: i32
+pub devlib_wayland::wire::wl_pointer::Event::button
+pub devlib_wayland::wire::wl_pointer::Event::button::button: u32
+pub devlib_wayland::wire::wl_pointer::Event::button::serial: u32
+pub devlib_wayland::wire::wl_pointer::Event::button::state: u32
+pub devlib_wayland::wire::wl_pointer::Event::button::time: u32
+pub devlib_wayland::wire::wl_pointer::Event::enter
+pub devlib_wayland::wire::wl_pointer::Event::enter::serial: u32
+pub devlib_wayland::wire::wl_pointer::Event::enter::surface: devlib_wayland::wire::ObjectId
+pub devlib_wayland::wire::wl_pointer::Event::enter::surface_x: devlib_wayland::wire::Fixed
+pub devlib_wayland::wire::wl_pointer::Event::enter::surface_y: devlib_wayland::wire::Fixed
+pub devlib_wayland::wire::wl_pointer::Event::frame
+pub devlib_wayland::wire::wl_pointer::Event::leave
+pub devlib_wayland::wire::wl_pointer::Event::leave::serial: u32
+pub devlib_wayland::wire::wl_pointer::Event::leave::surface: devlib_wayland::wire::ObjectId
+pub devlib_wayland::wire::wl_pointer::Event::motion
+pub devlib_wayland::wire::wl_pointer::Event::motion::surface_x: devlib_wayland::wire::Fixed
+pub devlib_wayland::wire::wl_pointer::Event::motion::surface_y: devlib_wayland::wire::Fixed
+pub devlib_wayland::wire::wl_pointer::Event::motion::time: u32
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_pointer::Event
+pub const devlib_wayland::wire::wl_pointer::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_pointer::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_pointer::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_pointer::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub enum devlib_wayland::wire::wl_pointer::Request
+pub devlib_wayland::wire::wl_pointer::Request::release
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_pointer::Request
+pub const devlib_wayland::wire::wl_pointer::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_pointer::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_pointer::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_pointer::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub const devlib_wayland::wire::wl_pointer::INTERFACE: devlib_wayland::wire::Interface
+pub mod devlib_wayland::wire::wl_registry
+pub enum devlib_wayland::wire::wl_registry::Event
+pub devlib_wayland::wire::wl_registry::Event::global
+pub devlib_wayland::wire::wl_registry::Event::global::interface: alloc::boxed::Box<str>
+pub devlib_wayland::wire::wl_registry::Event::global::name: u32
+pub devlib_wayland::wire::wl_registry::Event::global::version: u32
+pub devlib_wayland::wire::wl_registry::Event::global_remove
+pub devlib_wayland::wire::wl_registry::Event::global_remove::name: u32
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_registry::Event
+pub const devlib_wayland::wire::wl_registry::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_registry::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_registry::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_registry::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub enum devlib_wayland::wire::wl_registry::Request
+pub devlib_wayland::wire::wl_registry::Request::bind
+pub devlib_wayland::wire::wl_registry::Request::bind::id: devlib_wayland::wire::Bound
+pub devlib_wayland::wire::wl_registry::Request::bind::name: u32
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_registry::Request
+pub const devlib_wayland::wire::wl_registry::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_registry::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_registry::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_registry::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub const devlib_wayland::wire::wl_registry::INTERFACE: devlib_wayland::wire::Interface
+pub mod devlib_wayland::wire::wl_seat
+pub mod devlib_wayland::wire::wl_seat::capability
+pub const devlib_wayland::wire::wl_seat::capability::KEYBOARD: u32
+pub const devlib_wayland::wire::wl_seat::capability::POINTER: u32
+pub const devlib_wayland::wire::wl_seat::capability::TOUCH: u32
+pub enum devlib_wayland::wire::wl_seat::Event
+pub devlib_wayland::wire::wl_seat::Event::capabilities
+pub devlib_wayland::wire::wl_seat::Event::capabilities::capabilities: u32
+pub devlib_wayland::wire::wl_seat::Event::name
+pub devlib_wayland::wire::wl_seat::Event::name::name: alloc::boxed::Box<str>
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_seat::Event
+pub const devlib_wayland::wire::wl_seat::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_seat::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_seat::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_seat::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub enum devlib_wayland::wire::wl_seat::Request
+pub devlib_wayland::wire::wl_seat::Request::get_keyboard
+pub devlib_wayland::wire::wl_seat::Request::get_keyboard::id: devlib_wayland::wire::NewId
+pub devlib_wayland::wire::wl_seat::Request::get_pointer
+pub devlib_wayland::wire::wl_seat::Request::get_pointer::id: devlib_wayland::wire::NewId
+pub devlib_wayland::wire::wl_seat::Request::release
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_seat::Request
+pub const devlib_wayland::wire::wl_seat::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_seat::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_seat::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_seat::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub const devlib_wayland::wire::wl_seat::INTERFACE: devlib_wayland::wire::Interface
+pub mod devlib_wayland::wire::wl_surface
+pub enum devlib_wayland::wire::wl_surface::Event
+pub devlib_wayland::wire::wl_surface::Event::enter
+pub devlib_wayland::wire::wl_surface::Event::enter::output: devlib_wayland::wire::ObjectId
+pub devlib_wayland::wire::wl_surface::Event::leave
+pub devlib_wayland::wire::wl_surface::Event::leave::output: devlib_wayland::wire::ObjectId
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_surface::Event
+pub const devlib_wayland::wire::wl_surface::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_surface::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_surface::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_surface::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub enum devlib_wayland::wire::wl_surface::Request
+pub devlib_wayland::wire::wl_surface::Request::attach
+pub devlib_wayland::wire::wl_surface::Request::attach::buffer: core::option::Option<devlib_wayland::wire::ObjectId>
+pub devlib_wayland::wire::wl_surface::Request::attach::x: i32
+pub devlib_wayland::wire::wl_surface::Request::attach::y: i32
+pub devlib_wayland::wire::wl_surface::Request::commit
+pub devlib_wayland::wire::wl_surface::Request::damage_buffer
+pub devlib_wayland::wire::wl_surface::Request::damage_buffer::height: i32
+pub devlib_wayland::wire::wl_surface::Request::damage_buffer::width: i32
+pub devlib_wayland::wire::wl_surface::Request::damage_buffer::x: i32
+pub devlib_wayland::wire::wl_surface::Request::damage_buffer::y: i32
+pub devlib_wayland::wire::wl_surface::Request::destroy
+pub devlib_wayland::wire::wl_surface::Request::frame
+pub devlib_wayland::wire::wl_surface::Request::frame::callback: devlib_wayland::wire::NewId
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_surface::Request
+pub const devlib_wayland::wire::wl_surface::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_surface::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_surface::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_surface::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub const devlib_wayland::wire::wl_surface::INTERFACE: devlib_wayland::wire::Interface
+pub mod devlib_wayland::wire::wp_cursor_shape_device_v1
+pub mod devlib_wayland::wire::wp_cursor_shape_device_v1::shape
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::ALIAS: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::ALL_RESIZE: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::ALL_SCROLL: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::CELL: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::COL_RESIZE: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::CONTEXT_MENU: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::COPY: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::CROSSHAIR: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::DEFAULT: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::DND_ASK: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::EW_RESIZE: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::E_RESIZE: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::GRAB: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::GRABBING: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::HELP: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::MOVE: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::NESW_RESIZE: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::NE_RESIZE: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::NOT_ALLOWED: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::NO_DROP: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::NS_RESIZE: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::NWSE_RESIZE: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::NW_RESIZE: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::N_RESIZE: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::POINTER: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::PROGRESS: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::ROW_RESIZE: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::SE_RESIZE: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::SW_RESIZE: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::S_RESIZE: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::TEXT: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::VERTICAL_TEXT: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::WAIT: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::W_RESIZE: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::ZOOM_IN: u32
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::shape::ZOOM_OUT: u32
+pub enum devlib_wayland::wire::wp_cursor_shape_device_v1::Event
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_cursor_shape_device_v1::Event
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_cursor_shape_device_v1::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_cursor_shape_device_v1::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_cursor_shape_device_v1::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub enum devlib_wayland::wire::wp_cursor_shape_device_v1::Request
+pub devlib_wayland::wire::wp_cursor_shape_device_v1::Request::destroy
+pub devlib_wayland::wire::wp_cursor_shape_device_v1::Request::set_shape
+pub devlib_wayland::wire::wp_cursor_shape_device_v1::Request::set_shape::serial: u32
+pub devlib_wayland::wire::wp_cursor_shape_device_v1::Request::set_shape::shape: u32
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_cursor_shape_device_v1::Request
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_cursor_shape_device_v1::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_cursor_shape_device_v1::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_cursor_shape_device_v1::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::INTERFACE: devlib_wayland::wire::Interface
+pub mod devlib_wayland::wire::wp_cursor_shape_manager_v1
+pub enum devlib_wayland::wire::wp_cursor_shape_manager_v1::Event
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_cursor_shape_manager_v1::Event
+pub const devlib_wayland::wire::wp_cursor_shape_manager_v1::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_cursor_shape_manager_v1::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_cursor_shape_manager_v1::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_cursor_shape_manager_v1::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub enum devlib_wayland::wire::wp_cursor_shape_manager_v1::Request
+pub devlib_wayland::wire::wp_cursor_shape_manager_v1::Request::destroy
+pub devlib_wayland::wire::wp_cursor_shape_manager_v1::Request::get_pointer
+pub devlib_wayland::wire::wp_cursor_shape_manager_v1::Request::get_pointer::cursor_shape_device: devlib_wayland::wire::NewId
+pub devlib_wayland::wire::wp_cursor_shape_manager_v1::Request::get_pointer::pointer: devlib_wayland::wire::ObjectId
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_cursor_shape_manager_v1::Request
+pub const devlib_wayland::wire::wp_cursor_shape_manager_v1::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_cursor_shape_manager_v1::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_cursor_shape_manager_v1::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_cursor_shape_manager_v1::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub const devlib_wayland::wire::wp_cursor_shape_manager_v1::INTERFACE: devlib_wayland::wire::Interface
+pub mod devlib_wayland::wire::wp_fractional_scale_manager_v1
+pub enum devlib_wayland::wire::wp_fractional_scale_manager_v1::Event
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_fractional_scale_manager_v1::Event
+pub const devlib_wayland::wire::wp_fractional_scale_manager_v1::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_fractional_scale_manager_v1::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_fractional_scale_manager_v1::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_fractional_scale_manager_v1::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub enum devlib_wayland::wire::wp_fractional_scale_manager_v1::Request
+pub devlib_wayland::wire::wp_fractional_scale_manager_v1::Request::destroy
+pub devlib_wayland::wire::wp_fractional_scale_manager_v1::Request::get_fractional_scale
+pub devlib_wayland::wire::wp_fractional_scale_manager_v1::Request::get_fractional_scale::id: devlib_wayland::wire::NewId
+pub devlib_wayland::wire::wp_fractional_scale_manager_v1::Request::get_fractional_scale::surface: devlib_wayland::wire::ObjectId
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_fractional_scale_manager_v1::Request
+pub const devlib_wayland::wire::wp_fractional_scale_manager_v1::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_fractional_scale_manager_v1::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_fractional_scale_manager_v1::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_fractional_scale_manager_v1::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub const devlib_wayland::wire::wp_fractional_scale_manager_v1::INTERFACE: devlib_wayland::wire::Interface
+pub mod devlib_wayland::wire::wp_fractional_scale_v1
+pub enum devlib_wayland::wire::wp_fractional_scale_v1::Event
+pub devlib_wayland::wire::wp_fractional_scale_v1::Event::preferred_scale
+pub devlib_wayland::wire::wp_fractional_scale_v1::Event::preferred_scale::scale: u32
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_fractional_scale_v1::Event
+pub const devlib_wayland::wire::wp_fractional_scale_v1::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_fractional_scale_v1::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_fractional_scale_v1::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_fractional_scale_v1::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub enum devlib_wayland::wire::wp_fractional_scale_v1::Request
+pub devlib_wayland::wire::wp_fractional_scale_v1::Request::destroy
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_fractional_scale_v1::Request
+pub const devlib_wayland::wire::wp_fractional_scale_v1::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_fractional_scale_v1::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_fractional_scale_v1::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_fractional_scale_v1::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub const devlib_wayland::wire::wp_fractional_scale_v1::INTERFACE: devlib_wayland::wire::Interface
+pub mod devlib_wayland::wire::wp_linux_drm_syncobj_manager_v1
+pub enum devlib_wayland::wire::wp_linux_drm_syncobj_manager_v1::Event
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_linux_drm_syncobj_manager_v1::Event
+pub const devlib_wayland::wire::wp_linux_drm_syncobj_manager_v1::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_manager_v1::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_manager_v1::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_manager_v1::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub enum devlib_wayland::wire::wp_linux_drm_syncobj_manager_v1::Request
+pub devlib_wayland::wire::wp_linux_drm_syncobj_manager_v1::Request::destroy
+pub devlib_wayland::wire::wp_linux_drm_syncobj_manager_v1::Request::get_surface
+pub devlib_wayland::wire::wp_linux_drm_syncobj_manager_v1::Request::get_surface::id: devlib_wayland::wire::NewId
+pub devlib_wayland::wire::wp_linux_drm_syncobj_manager_v1::Request::get_surface::surface: devlib_wayland::wire::ObjectId
+pub devlib_wayland::wire::wp_linux_drm_syncobj_manager_v1::Request::import_timeline
+pub devlib_wayland::wire::wp_linux_drm_syncobj_manager_v1::Request::import_timeline::fd: devlib_wayland::wire::Fd
+pub devlib_wayland::wire::wp_linux_drm_syncobj_manager_v1::Request::import_timeline::id: devlib_wayland::wire::NewId
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_linux_drm_syncobj_manager_v1::Request
+pub const devlib_wayland::wire::wp_linux_drm_syncobj_manager_v1::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_manager_v1::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_manager_v1::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_manager_v1::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub const devlib_wayland::wire::wp_linux_drm_syncobj_manager_v1::INTERFACE: devlib_wayland::wire::Interface
+pub mod devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1
+pub mod devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::error
+pub const devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::error::CONFLICTING_POINTS: u32
+pub const devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::error::NO_ACQUIRE_POINT: u32
+pub const devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::error::NO_BUFFER: u32
+pub const devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::error::NO_RELEASE_POINT: u32
+pub const devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::error::NO_SURFACE: u32
+pub const devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::error::UNSUPPORTED_BUFFER: u32
+pub enum devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::Event
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::Event
+pub const devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub enum devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::Request
+pub devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::Request::destroy
+pub devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::Request::set_acquire_point
+pub devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::Request::set_acquire_point::point_hi: u32
+pub devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::Request::set_acquire_point::point_lo: u32
+pub devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::Request::set_acquire_point::timeline: devlib_wayland::wire::ObjectId
+pub devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::Request::set_release_point
+pub devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::Request::set_release_point::point_hi: u32
+pub devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::Request::set_release_point::point_lo: u32
+pub devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::Request::set_release_point::timeline: devlib_wayland::wire::ObjectId
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::Request
+pub const devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub const devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::INTERFACE: devlib_wayland::wire::Interface
+pub mod devlib_wayland::wire::wp_linux_drm_syncobj_timeline_v1
+pub enum devlib_wayland::wire::wp_linux_drm_syncobj_timeline_v1::Event
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_linux_drm_syncobj_timeline_v1::Event
+pub const devlib_wayland::wire::wp_linux_drm_syncobj_timeline_v1::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_timeline_v1::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_timeline_v1::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_timeline_v1::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub enum devlib_wayland::wire::wp_linux_drm_syncobj_timeline_v1::Request
+pub devlib_wayland::wire::wp_linux_drm_syncobj_timeline_v1::Request::destroy
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_linux_drm_syncobj_timeline_v1::Request
+pub const devlib_wayland::wire::wp_linux_drm_syncobj_timeline_v1::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_timeline_v1::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_timeline_v1::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_timeline_v1::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub const devlib_wayland::wire::wp_linux_drm_syncobj_timeline_v1::INTERFACE: devlib_wayland::wire::Interface
+pub mod devlib_wayland::wire::wp_presentation
+pub enum devlib_wayland::wire::wp_presentation::Event
+pub devlib_wayland::wire::wp_presentation::Event::clock_id
+pub devlib_wayland::wire::wp_presentation::Event::clock_id::clk_id: u32
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_presentation::Event
+pub const devlib_wayland::wire::wp_presentation::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_presentation::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_presentation::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_presentation::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub enum devlib_wayland::wire::wp_presentation::Request
+pub devlib_wayland::wire::wp_presentation::Request::destroy
+pub devlib_wayland::wire::wp_presentation::Request::feedback
+pub devlib_wayland::wire::wp_presentation::Request::feedback::callback: devlib_wayland::wire::NewId
+pub devlib_wayland::wire::wp_presentation::Request::feedback::surface: devlib_wayland::wire::ObjectId
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_presentation::Request
+pub const devlib_wayland::wire::wp_presentation::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_presentation::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_presentation::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_presentation::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub const devlib_wayland::wire::wp_presentation::INTERFACE: devlib_wayland::wire::Interface
+pub mod devlib_wayland::wire::wp_presentation_feedback
+pub mod devlib_wayland::wire::wp_presentation_feedback::kind
+pub const devlib_wayland::wire::wp_presentation_feedback::kind::HW_CLOCK: u32
+pub const devlib_wayland::wire::wp_presentation_feedback::kind::HW_COMPLETION: u32
+pub const devlib_wayland::wire::wp_presentation_feedback::kind::VSYNC: u32
+pub const devlib_wayland::wire::wp_presentation_feedback::kind::ZERO_COPY: u32
+pub enum devlib_wayland::wire::wp_presentation_feedback::Event
+pub devlib_wayland::wire::wp_presentation_feedback::Event::discarded
+pub devlib_wayland::wire::wp_presentation_feedback::Event::presented
+pub devlib_wayland::wire::wp_presentation_feedback::Event::presented::flags: u32
+pub devlib_wayland::wire::wp_presentation_feedback::Event::presented::refresh: u32
+pub devlib_wayland::wire::wp_presentation_feedback::Event::presented::seq_hi: u32
+pub devlib_wayland::wire::wp_presentation_feedback::Event::presented::seq_lo: u32
+pub devlib_wayland::wire::wp_presentation_feedback::Event::presented::tv_nsec: u32
+pub devlib_wayland::wire::wp_presentation_feedback::Event::presented::tv_sec_hi: u32
+pub devlib_wayland::wire::wp_presentation_feedback::Event::presented::tv_sec_lo: u32
+pub devlib_wayland::wire::wp_presentation_feedback::Event::sync_output
+pub devlib_wayland::wire::wp_presentation_feedback::Event::sync_output::output: devlib_wayland::wire::ObjectId
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_presentation_feedback::Event
+pub const devlib_wayland::wire::wp_presentation_feedback::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_presentation_feedback::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_presentation_feedback::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_presentation_feedback::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub enum devlib_wayland::wire::wp_presentation_feedback::Request
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_presentation_feedback::Request
+pub const devlib_wayland::wire::wp_presentation_feedback::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_presentation_feedback::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_presentation_feedback::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_presentation_feedback::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub const devlib_wayland::wire::wp_presentation_feedback::INTERFACE: devlib_wayland::wire::Interface
+pub mod devlib_wayland::wire::wp_viewport
+pub mod devlib_wayland::wire::wp_viewport::error
+pub const devlib_wayland::wire::wp_viewport::error::BAD_SIZE: u32
+pub const devlib_wayland::wire::wp_viewport::error::BAD_VALUE: u32
+pub const devlib_wayland::wire::wp_viewport::error::NO_SURFACE: u32
+pub const devlib_wayland::wire::wp_viewport::error::OUT_OF_BUFFER: u32
+pub enum devlib_wayland::wire::wp_viewport::Event
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_viewport::Event
+pub const devlib_wayland::wire::wp_viewport::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_viewport::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_viewport::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_viewport::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub enum devlib_wayland::wire::wp_viewport::Request
+pub devlib_wayland::wire::wp_viewport::Request::destroy
+pub devlib_wayland::wire::wp_viewport::Request::set_destination
+pub devlib_wayland::wire::wp_viewport::Request::set_destination::height: i32
+pub devlib_wayland::wire::wp_viewport::Request::set_destination::width: i32
+pub devlib_wayland::wire::wp_viewport::Request::set_source
+pub devlib_wayland::wire::wp_viewport::Request::set_source::height: devlib_wayland::wire::Fixed
+pub devlib_wayland::wire::wp_viewport::Request::set_source::width: devlib_wayland::wire::Fixed
+pub devlib_wayland::wire::wp_viewport::Request::set_source::x: devlib_wayland::wire::Fixed
+pub devlib_wayland::wire::wp_viewport::Request::set_source::y: devlib_wayland::wire::Fixed
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_viewport::Request
+pub const devlib_wayland::wire::wp_viewport::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_viewport::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_viewport::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_viewport::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub const devlib_wayland::wire::wp_viewport::INTERFACE: devlib_wayland::wire::Interface
+pub mod devlib_wayland::wire::wp_viewporter
+pub enum devlib_wayland::wire::wp_viewporter::Event
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_viewporter::Event
+pub const devlib_wayland::wire::wp_viewporter::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_viewporter::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_viewporter::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_viewporter::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub enum devlib_wayland::wire::wp_viewporter::Request
+pub devlib_wayland::wire::wp_viewporter::Request::destroy
+pub devlib_wayland::wire::wp_viewporter::Request::get_viewport
+pub devlib_wayland::wire::wp_viewporter::Request::get_viewport::id: devlib_wayland::wire::NewId
+pub devlib_wayland::wire::wp_viewporter::Request::get_viewport::surface: devlib_wayland::wire::ObjectId
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_viewporter::Request
+pub const devlib_wayland::wire::wp_viewporter::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_viewporter::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_viewporter::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_viewporter::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub const devlib_wayland::wire::wp_viewporter::INTERFACE: devlib_wayland::wire::Interface
+pub mod devlib_wayland::wire::xdg_surface
+pub mod devlib_wayland::wire::xdg_surface::error
+pub const devlib_wayland::wire::xdg_surface::error::ALREADY_CONSTRUCTED: u32
+pub const devlib_wayland::wire::xdg_surface::error::DEFUNCT_ROLE_OBJECT: u32
+pub const devlib_wayland::wire::xdg_surface::error::INVALID_SERIAL: u32
+pub const devlib_wayland::wire::xdg_surface::error::INVALID_SIZE: u32
+pub const devlib_wayland::wire::xdg_surface::error::NOT_CONSTRUCTED: u32
+pub const devlib_wayland::wire::xdg_surface::error::UNCONFIGURED_BUFFER: u32
+pub enum devlib_wayland::wire::xdg_surface::Event
+pub devlib_wayland::wire::xdg_surface::Event::configure
+pub devlib_wayland::wire::xdg_surface::Event::configure::serial: u32
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::xdg_surface::Event
+pub const devlib_wayland::wire::xdg_surface::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::xdg_surface::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::xdg_surface::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::xdg_surface::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub enum devlib_wayland::wire::xdg_surface::Request
+pub devlib_wayland::wire::xdg_surface::Request::ack_configure
+pub devlib_wayland::wire::xdg_surface::Request::ack_configure::serial: u32
+pub devlib_wayland::wire::xdg_surface::Request::destroy
+pub devlib_wayland::wire::xdg_surface::Request::get_toplevel
+pub devlib_wayland::wire::xdg_surface::Request::get_toplevel::id: devlib_wayland::wire::NewId
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::xdg_surface::Request
+pub const devlib_wayland::wire::xdg_surface::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::xdg_surface::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::xdg_surface::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::xdg_surface::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub const devlib_wayland::wire::xdg_surface::INTERFACE: devlib_wayland::wire::Interface
+pub mod devlib_wayland::wire::xdg_toplevel
+pub mod devlib_wayland::wire::xdg_toplevel::error
+pub const devlib_wayland::wire::xdg_toplevel::error::INVALID_PARENT: u32
+pub const devlib_wayland::wire::xdg_toplevel::error::INVALID_RESIZE_EDGE: u32
+pub const devlib_wayland::wire::xdg_toplevel::error::INVALID_SIZE: u32
+pub mod devlib_wayland::wire::xdg_toplevel::resize_edge
+pub const devlib_wayland::wire::xdg_toplevel::resize_edge::BOTTOM: u32
+pub const devlib_wayland::wire::xdg_toplevel::resize_edge::BOTTOM_LEFT: u32
+pub const devlib_wayland::wire::xdg_toplevel::resize_edge::BOTTOM_RIGHT: u32
+pub const devlib_wayland::wire::xdg_toplevel::resize_edge::LEFT: u32
+pub const devlib_wayland::wire::xdg_toplevel::resize_edge::NONE: u32
+pub const devlib_wayland::wire::xdg_toplevel::resize_edge::RIGHT: u32
+pub const devlib_wayland::wire::xdg_toplevel::resize_edge::TOP: u32
+pub const devlib_wayland::wire::xdg_toplevel::resize_edge::TOP_LEFT: u32
+pub const devlib_wayland::wire::xdg_toplevel::resize_edge::TOP_RIGHT: u32
+pub mod devlib_wayland::wire::xdg_toplevel::state
+pub const devlib_wayland::wire::xdg_toplevel::state::ACTIVATED: u32
+pub const devlib_wayland::wire::xdg_toplevel::state::CONSTRAINED_BOTTOM: u32
+pub const devlib_wayland::wire::xdg_toplevel::state::CONSTRAINED_LEFT: u32
+pub const devlib_wayland::wire::xdg_toplevel::state::CONSTRAINED_RIGHT: u32
+pub const devlib_wayland::wire::xdg_toplevel::state::CONSTRAINED_TOP: u32
+pub const devlib_wayland::wire::xdg_toplevel::state::FULLSCREEN: u32
+pub const devlib_wayland::wire::xdg_toplevel::state::MAXIMIZED: u32
+pub const devlib_wayland::wire::xdg_toplevel::state::RESIZING: u32
+pub const devlib_wayland::wire::xdg_toplevel::state::SUSPENDED: u32
+pub const devlib_wayland::wire::xdg_toplevel::state::TILED_BOTTOM: u32
+pub const devlib_wayland::wire::xdg_toplevel::state::TILED_LEFT: u32
+pub const devlib_wayland::wire::xdg_toplevel::state::TILED_RIGHT: u32
+pub const devlib_wayland::wire::xdg_toplevel::state::TILED_TOP: u32
+pub enum devlib_wayland::wire::xdg_toplevel::Event
+pub devlib_wayland::wire::xdg_toplevel::Event::close
+pub devlib_wayland::wire::xdg_toplevel::Event::configure
+pub devlib_wayland::wire::xdg_toplevel::Event::configure::height: i32
+pub devlib_wayland::wire::xdg_toplevel::Event::configure::states: alloc::boxed::Box<[u8]>
+pub devlib_wayland::wire::xdg_toplevel::Event::configure::width: i32
+pub devlib_wayland::wire::xdg_toplevel::Event::configure_bounds
+pub devlib_wayland::wire::xdg_toplevel::Event::configure_bounds::height: i32
+pub devlib_wayland::wire::xdg_toplevel::Event::configure_bounds::width: i32
+pub devlib_wayland::wire::xdg_toplevel::Event::wm_capabilities
+pub devlib_wayland::wire::xdg_toplevel::Event::wm_capabilities::capabilities: alloc::boxed::Box<[u8]>
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::xdg_toplevel::Event
+pub const devlib_wayland::wire::xdg_toplevel::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::xdg_toplevel::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::xdg_toplevel::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::xdg_toplevel::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub enum devlib_wayland::wire::xdg_toplevel::Request
+pub devlib_wayland::wire::xdg_toplevel::Request::destroy
+pub devlib_wayland::wire::xdg_toplevel::Request::move
+pub devlib_wayland::wire::xdg_toplevel::Request::move::seat: devlib_wayland::wire::ObjectId
+pub devlib_wayland::wire::xdg_toplevel::Request::move::serial: u32
+pub devlib_wayland::wire::xdg_toplevel::Request::resize
+pub devlib_wayland::wire::xdg_toplevel::Request::resize::edges: u32
+pub devlib_wayland::wire::xdg_toplevel::Request::resize::seat: devlib_wayland::wire::ObjectId
+pub devlib_wayland::wire::xdg_toplevel::Request::resize::serial: u32
+pub devlib_wayland::wire::xdg_toplevel::Request::set_app_id
+pub devlib_wayland::wire::xdg_toplevel::Request::set_app_id::app_id: alloc::boxed::Box<str>
+pub devlib_wayland::wire::xdg_toplevel::Request::set_fullscreen
+pub devlib_wayland::wire::xdg_toplevel::Request::set_fullscreen::output: core::option::Option<devlib_wayland::wire::ObjectId>
+pub devlib_wayland::wire::xdg_toplevel::Request::set_max_size
+pub devlib_wayland::wire::xdg_toplevel::Request::set_max_size::height: i32
+pub devlib_wayland::wire::xdg_toplevel::Request::set_max_size::width: i32
+pub devlib_wayland::wire::xdg_toplevel::Request::set_maximized
+pub devlib_wayland::wire::xdg_toplevel::Request::set_min_size
+pub devlib_wayland::wire::xdg_toplevel::Request::set_min_size::height: i32
+pub devlib_wayland::wire::xdg_toplevel::Request::set_min_size::width: i32
+pub devlib_wayland::wire::xdg_toplevel::Request::set_minimized
+pub devlib_wayland::wire::xdg_toplevel::Request::set_title
+pub devlib_wayland::wire::xdg_toplevel::Request::set_title::title: alloc::boxed::Box<str>
+pub devlib_wayland::wire::xdg_toplevel::Request::unset_fullscreen
+pub devlib_wayland::wire::xdg_toplevel::Request::unset_maximized
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::xdg_toplevel::Request
+pub const devlib_wayland::wire::xdg_toplevel::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::xdg_toplevel::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::xdg_toplevel::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::xdg_toplevel::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub const devlib_wayland::wire::xdg_toplevel::INTERFACE: devlib_wayland::wire::Interface
+pub mod devlib_wayland::wire::xdg_wm_base
+pub mod devlib_wayland::wire::xdg_wm_base::error
+pub const devlib_wayland::wire::xdg_wm_base::error::DEFUNCT_SURFACES: u32
+pub const devlib_wayland::wire::xdg_wm_base::error::INVALID_POPUP_PARENT: u32
+pub const devlib_wayland::wire::xdg_wm_base::error::INVALID_POSITIONER: u32
+pub const devlib_wayland::wire::xdg_wm_base::error::INVALID_SURFACE_STATE: u32
+pub const devlib_wayland::wire::xdg_wm_base::error::NOT_THE_TOPMOST_POPUP: u32
+pub const devlib_wayland::wire::xdg_wm_base::error::ROLE: u32
+pub const devlib_wayland::wire::xdg_wm_base::error::UNRESPONSIVE: u32
+pub enum devlib_wayland::wire::xdg_wm_base::Event
+pub devlib_wayland::wire::xdg_wm_base::Event::ping
+pub devlib_wayland::wire::xdg_wm_base::Event::ping::serial: u32
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::xdg_wm_base::Event
+pub const devlib_wayland::wire::xdg_wm_base::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::xdg_wm_base::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::xdg_wm_base::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::xdg_wm_base::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub enum devlib_wayland::wire::xdg_wm_base::Request
+pub devlib_wayland::wire::xdg_wm_base::Request::destroy
+pub devlib_wayland::wire::xdg_wm_base::Request::get_xdg_surface
+pub devlib_wayland::wire::xdg_wm_base::Request::get_xdg_surface::id: devlib_wayland::wire::NewId
+pub devlib_wayland::wire::xdg_wm_base::Request::get_xdg_surface::surface: devlib_wayland::wire::ObjectId
+pub devlib_wayland::wire::xdg_wm_base::Request::pong
+pub devlib_wayland::wire::xdg_wm_base::Request::pong::serial: u32
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::xdg_wm_base::Request
+pub const devlib_wayland::wire::xdg_wm_base::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::xdg_wm_base::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::xdg_wm_base::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::xdg_wm_base::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub const devlib_wayland::wire::xdg_wm_base::INTERFACE: devlib_wayland::wire::Interface
+pub mod devlib_wayland::wire::zwp_linux_buffer_params_v1
+pub mod devlib_wayland::wire::zwp_linux_buffer_params_v1::error
+pub const devlib_wayland::wire::zwp_linux_buffer_params_v1::error::ALREADY_USED: u32
+pub const devlib_wayland::wire::zwp_linux_buffer_params_v1::error::INCOMPLETE: u32
+pub const devlib_wayland::wire::zwp_linux_buffer_params_v1::error::INVALID_DEV_T_SIZE: u32
+pub const devlib_wayland::wire::zwp_linux_buffer_params_v1::error::INVALID_DIMENSIONS: u32
+pub const devlib_wayland::wire::zwp_linux_buffer_params_v1::error::INVALID_FORMAT: u32
+pub const devlib_wayland::wire::zwp_linux_buffer_params_v1::error::INVALID_WL_BUFFER: u32
+pub const devlib_wayland::wire::zwp_linux_buffer_params_v1::error::OUT_OF_BOUNDS: u32
+pub const devlib_wayland::wire::zwp_linux_buffer_params_v1::error::PLANE_IDX: u32
+pub const devlib_wayland::wire::zwp_linux_buffer_params_v1::error::PLANE_SET: u32
+pub enum devlib_wayland::wire::zwp_linux_buffer_params_v1::Event
+pub devlib_wayland::wire::zwp_linux_buffer_params_v1::Event::created
+pub devlib_wayland::wire::zwp_linux_buffer_params_v1::Event::created::buffer: devlib_wayland::wire::NewId
+pub devlib_wayland::wire::zwp_linux_buffer_params_v1::Event::failed
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::zwp_linux_buffer_params_v1::Event
+pub const devlib_wayland::wire::zwp_linux_buffer_params_v1::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::zwp_linux_buffer_params_v1::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::zwp_linux_buffer_params_v1::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::zwp_linux_buffer_params_v1::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub enum devlib_wayland::wire::zwp_linux_buffer_params_v1::Request
+pub devlib_wayland::wire::zwp_linux_buffer_params_v1::Request::add
+pub devlib_wayland::wire::zwp_linux_buffer_params_v1::Request::add::fd: devlib_wayland::wire::Fd
+pub devlib_wayland::wire::zwp_linux_buffer_params_v1::Request::add::modifier_hi: u32
+pub devlib_wayland::wire::zwp_linux_buffer_params_v1::Request::add::modifier_lo: u32
+pub devlib_wayland::wire::zwp_linux_buffer_params_v1::Request::add::offset: u32
+pub devlib_wayland::wire::zwp_linux_buffer_params_v1::Request::add::plane_idx: u32
+pub devlib_wayland::wire::zwp_linux_buffer_params_v1::Request::add::stride: u32
+pub devlib_wayland::wire::zwp_linux_buffer_params_v1::Request::create
+pub devlib_wayland::wire::zwp_linux_buffer_params_v1::Request::create::flags: u32
+pub devlib_wayland::wire::zwp_linux_buffer_params_v1::Request::create::format: u32
+pub devlib_wayland::wire::zwp_linux_buffer_params_v1::Request::create::height: i32
+pub devlib_wayland::wire::zwp_linux_buffer_params_v1::Request::create::width: i32
+pub devlib_wayland::wire::zwp_linux_buffer_params_v1::Request::destroy
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::zwp_linux_buffer_params_v1::Request
+pub const devlib_wayland::wire::zwp_linux_buffer_params_v1::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::zwp_linux_buffer_params_v1::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::zwp_linux_buffer_params_v1::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::zwp_linux_buffer_params_v1::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub const devlib_wayland::wire::zwp_linux_buffer_params_v1::INTERFACE: devlib_wayland::wire::Interface
+pub mod devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1
+pub mod devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::tranche_flags
+pub const devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::tranche_flags::SAMPLING: u32
+pub const devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::tranche_flags::SCANOUT: u32
+pub enum devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Event
+pub devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Event::done
+pub devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Event::format_table
+pub devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Event::format_table::fd: devlib_wayland::wire::Fd
+pub devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Event::format_table::size: u32
+pub devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Event::main_device
+pub devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Event::main_device::device: alloc::boxed::Box<[u8]>
+pub devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Event::tranche_done
+pub devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Event::tranche_flags
+pub devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Event::tranche_flags::flags: u32
+pub devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Event::tranche_formats
+pub devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Event::tranche_formats::indices: alloc::boxed::Box<[u8]>
+pub devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Event::tranche_target_device
+pub devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Event::tranche_target_device::device: alloc::boxed::Box<[u8]>
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Event
+pub const devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub enum devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Request
+pub devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Request::destroy
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Request
+pub const devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub const devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::INTERFACE: devlib_wayland::wire::Interface
+pub mod devlib_wayland::wire::zwp_linux_dmabuf_v1
+pub enum devlib_wayland::wire::zwp_linux_dmabuf_v1::Event
+pub devlib_wayland::wire::zwp_linux_dmabuf_v1::Event::format
+pub devlib_wayland::wire::zwp_linux_dmabuf_v1::Event::format::format: u32
+pub devlib_wayland::wire::zwp_linux_dmabuf_v1::Event::modifier
+pub devlib_wayland::wire::zwp_linux_dmabuf_v1::Event::modifier::format: u32
+pub devlib_wayland::wire::zwp_linux_dmabuf_v1::Event::modifier::modifier_hi: u32
+pub devlib_wayland::wire::zwp_linux_dmabuf_v1::Event::modifier::modifier_lo: u32
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::zwp_linux_dmabuf_v1::Event
+pub const devlib_wayland::wire::zwp_linux_dmabuf_v1::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::zwp_linux_dmabuf_v1::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::zwp_linux_dmabuf_v1::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::zwp_linux_dmabuf_v1::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub enum devlib_wayland::wire::zwp_linux_dmabuf_v1::Request
+pub devlib_wayland::wire::zwp_linux_dmabuf_v1::Request::create_params
+pub devlib_wayland::wire::zwp_linux_dmabuf_v1::Request::create_params::params_id: devlib_wayland::wire::NewId
+pub devlib_wayland::wire::zwp_linux_dmabuf_v1::Request::destroy
+pub devlib_wayland::wire::zwp_linux_dmabuf_v1::Request::get_default_feedback
+pub devlib_wayland::wire::zwp_linux_dmabuf_v1::Request::get_default_feedback::id: devlib_wayland::wire::NewId
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::zwp_linux_dmabuf_v1::Request
+pub const devlib_wayland::wire::zwp_linux_dmabuf_v1::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::zwp_linux_dmabuf_v1::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::zwp_linux_dmabuf_v1::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::zwp_linux_dmabuf_v1::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub const devlib_wayland::wire::zwp_linux_dmabuf_v1::INTERFACE: devlib_wayland::wire::Interface
+pub mod devlib_wayland::wire::zxdg_decoration_manager_v1
+pub enum devlib_wayland::wire::zxdg_decoration_manager_v1::Event
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::zxdg_decoration_manager_v1::Event
+pub const devlib_wayland::wire::zxdg_decoration_manager_v1::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::zxdg_decoration_manager_v1::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::zxdg_decoration_manager_v1::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::zxdg_decoration_manager_v1::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub enum devlib_wayland::wire::zxdg_decoration_manager_v1::Request
+pub devlib_wayland::wire::zxdg_decoration_manager_v1::Request::destroy
+pub devlib_wayland::wire::zxdg_decoration_manager_v1::Request::get_toplevel_decoration
+pub devlib_wayland::wire::zxdg_decoration_manager_v1::Request::get_toplevel_decoration::id: devlib_wayland::wire::NewId
+pub devlib_wayland::wire::zxdg_decoration_manager_v1::Request::get_toplevel_decoration::toplevel: devlib_wayland::wire::ObjectId
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::zxdg_decoration_manager_v1::Request
+pub const devlib_wayland::wire::zxdg_decoration_manager_v1::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::zxdg_decoration_manager_v1::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::zxdg_decoration_manager_v1::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::zxdg_decoration_manager_v1::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub const devlib_wayland::wire::zxdg_decoration_manager_v1::INTERFACE: devlib_wayland::wire::Interface
+pub mod devlib_wayland::wire::zxdg_toplevel_decoration_v1
+pub mod devlib_wayland::wire::zxdg_toplevel_decoration_v1::mode
+pub const devlib_wayland::wire::zxdg_toplevel_decoration_v1::mode::CLIENT_SIDE: u32
+pub const devlib_wayland::wire::zxdg_toplevel_decoration_v1::mode::SERVER_SIDE: u32
+pub enum devlib_wayland::wire::zxdg_toplevel_decoration_v1::Event
+pub devlib_wayland::wire::zxdg_toplevel_decoration_v1::Event::configure
+pub devlib_wayland::wire::zxdg_toplevel_decoration_v1::Event::configure::mode: u32
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::zxdg_toplevel_decoration_v1::Event
+pub const devlib_wayland::wire::zxdg_toplevel_decoration_v1::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::zxdg_toplevel_decoration_v1::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::zxdg_toplevel_decoration_v1::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::zxdg_toplevel_decoration_v1::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub enum devlib_wayland::wire::zxdg_toplevel_decoration_v1::Request
+pub devlib_wayland::wire::zxdg_toplevel_decoration_v1::Request::destroy
+pub devlib_wayland::wire::zxdg_toplevel_decoration_v1::Request::set_mode
+pub devlib_wayland::wire::zxdg_toplevel_decoration_v1::Request::set_mode::mode: u32
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::zxdg_toplevel_decoration_v1::Request
+pub const devlib_wayland::wire::zxdg_toplevel_decoration_v1::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::zxdg_toplevel_decoration_v1::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::zxdg_toplevel_decoration_v1::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::zxdg_toplevel_decoration_v1::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub const devlib_wayland::wire::zxdg_toplevel_decoration_v1::INTERFACE: devlib_wayland::wire::Interface
+pub enum devlib_wayland::wire::ArgKind
+pub devlib_wayland::wire::ArgKind::Array
+pub devlib_wayland::wire::ArgKind::Bound
+pub devlib_wayland::wire::ArgKind::Fd
+pub devlib_wayland::wire::ArgKind::Fixed
+pub devlib_wayland::wire::ArgKind::Int
+pub devlib_wayland::wire::ArgKind::NewId
+pub devlib_wayland::wire::ArgKind::Object
+pub devlib_wayland::wire::ArgKind::ObjectOrNull
+pub devlib_wayland::wire::ArgKind::String
+pub devlib_wayland::wire::ArgKind::Uint
+pub enum devlib_wayland::wire::Kind
+pub devlib_wayland::wire::Kind::wl_buffer
+pub devlib_wayland::wire::Kind::wl_callback
+pub devlib_wayland::wire::Kind::wl_compositor
+pub devlib_wayland::wire::Kind::wl_display
+pub devlib_wayland::wire::Kind::wl_keyboard
+pub devlib_wayland::wire::Kind::wl_pointer
+pub devlib_wayland::wire::Kind::wl_registry
+pub devlib_wayland::wire::Kind::wl_seat
+pub devlib_wayland::wire::Kind::wl_surface
+pub devlib_wayland::wire::Kind::wp_cursor_shape_device_v1
+pub devlib_wayland::wire::Kind::wp_cursor_shape_manager_v1
+pub devlib_wayland::wire::Kind::wp_fractional_scale_manager_v1
+pub devlib_wayland::wire::Kind::wp_fractional_scale_v1
+pub devlib_wayland::wire::Kind::wp_linux_drm_syncobj_manager_v1
+pub devlib_wayland::wire::Kind::wp_linux_drm_syncobj_surface_v1
+pub devlib_wayland::wire::Kind::wp_linux_drm_syncobj_timeline_v1
+pub devlib_wayland::wire::Kind::wp_presentation
+pub devlib_wayland::wire::Kind::wp_presentation_feedback
+pub devlib_wayland::wire::Kind::wp_viewport
+pub devlib_wayland::wire::Kind::wp_viewporter
+pub devlib_wayland::wire::Kind::xdg_surface
+pub devlib_wayland::wire::Kind::xdg_toplevel
+pub devlib_wayland::wire::Kind::xdg_wm_base
+pub devlib_wayland::wire::Kind::zwp_linux_buffer_params_v1
+pub devlib_wayland::wire::Kind::zwp_linux_dmabuf_feedback_v1
+pub devlib_wayland::wire::Kind::zwp_linux_dmabuf_v1
+pub devlib_wayland::wire::Kind::zxdg_decoration_manager_v1
+pub devlib_wayland::wire::Kind::zxdg_toplevel_decoration_v1
+impl devlib_wayland::wire::Kind
+pub const devlib_wayland::wire::Kind::ALL: &'static [Self]
+pub const fn devlib_wayland::wire::Kind::interface(self) -> &'static devlib_wayland::wire::Interface
+pub struct devlib_wayland::wire::Arg
+pub devlib_wayland::wire::Arg::kind: devlib_wayland::wire::ArgKind
+pub devlib_wayland::wire::Arg::name: &'static str
+pub struct devlib_wayland::wire::Bound
+pub devlib_wayland::wire::Bound::id: devlib_wayland::wire::ObjectId
+pub devlib_wayland::wire::Bound::interface: alloc::boxed::Box<str>
+pub devlib_wayland::wire::Bound::version: u32
+impl devlib_wayland::wire::Argument for devlib_wayland::wire::Bound
+pub const devlib_wayland::wire::Bound::KIND: devlib_wayland::wire::ArgKind
+pub fn devlib_wayland::wire::Bound::read(&mut devlib_wayland::wire::Reader<'_>) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::Bound::size(&self) -> usize
+pub fn devlib_wayland::wire::Bound::write(&self, &mut alloc::vec::Vec<u8>)
+pub struct devlib_wayland::wire::Constants
+pub devlib_wayland::wire::Constants::name: &'static str
+pub devlib_wayland::wire::Constants::values: &'static [(&'static str, u32)]
+pub struct devlib_wayland::wire::Fd
+impl devlib_wayland::wire::Argument for devlib_wayland::wire::Fd
+pub const devlib_wayland::wire::Fd::KIND: devlib_wayland::wire::ArgKind
+pub fn devlib_wayland::wire::Fd::read(&mut devlib_wayland::wire::Reader<'_>) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::Fd::size(&self) -> usize
+pub fn devlib_wayland::wire::Fd::write(&self, &mut alloc::vec::Vec<u8>)
+pub struct devlib_wayland::wire::Fixed(pub i32)
+impl devlib_wayland::wire::Fixed
+pub const devlib_wayland::wire::Fixed::MINUS_ONE: Self
+pub fn devlib_wayland::wire::Fixed::whole(u32) -> core::option::Option<Self>
+impl devlib_wayland::wire::Argument for devlib_wayland::wire::Fixed
+pub const devlib_wayland::wire::Fixed::KIND: devlib_wayland::wire::ArgKind
+pub fn devlib_wayland::wire::Fixed::read(&mut devlib_wayland::wire::Reader<'_>) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::Fixed::size(&self) -> usize
+pub fn devlib_wayland::wire::Fixed::write(&self, &mut alloc::vec::Vec<u8>)
+pub struct devlib_wayland::wire::Header
+pub devlib_wayland::wire::Header::len: usize
+pub devlib_wayland::wire::Header::object: devlib_wayland::wire::ObjectId
+pub devlib_wayland::wire::Header::opcode: u16
+impl devlib_wayland::wire::Header
+pub fn devlib_wayland::wire::Header::read(&[u8]) -> core::result::Result<core::option::Option<Self>, devlib_wayland::wire::Malformed>
+pub struct devlib_wayland::wire::Interface
+pub devlib_wayland::wire::Interface::constants: &'static [devlib_wayland::wire::Constants]
+pub devlib_wayland::wire::Interface::events: &'static [devlib_wayland::wire::Message]
+pub devlib_wayland::wire::Interface::file: &'static str
+pub devlib_wayland::wire::Interface::name: &'static str
+pub devlib_wayland::wire::Interface::requests: &'static [devlib_wayland::wire::Message]
+pub devlib_wayland::wire::Interface::version: u32
+pub struct devlib_wayland::wire::Malformed(pub &'static str)
+impl core::convert::From<devlib_wayland::wire::Malformed> for devlib_wayland::PollError
+pub fn devlib_wayland::PollError::from(devlib_wayland::wire::Malformed) -> Self
+pub struct devlib_wayland::wire::Message
+pub devlib_wayland::wire::Message::args: &'static [devlib_wayland::wire::Arg]
+pub devlib_wayland::wire::Message::opcode: u16
+impl devlib_wayland::wire::Message
+pub fn devlib_wayland::wire::Message::fds(&self) -> usize
+pub fn devlib_wayland::wire::Message::name(&self) -> &'static str
+pub struct devlib_wayland::wire::NewId(pub devlib_wayland::wire::ObjectId)
+impl devlib_wayland::wire::Argument for devlib_wayland::wire::NewId
+pub const devlib_wayland::wire::NewId::KIND: devlib_wayland::wire::ArgKind
+pub fn devlib_wayland::wire::NewId::read(&mut devlib_wayland::wire::Reader<'_>) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::NewId::size(&self) -> usize
+pub fn devlib_wayland::wire::NewId::write(&self, &mut alloc::vec::Vec<u8>)
+pub struct devlib_wayland::wire::ObjectId(_)
+impl devlib_wayland::wire::ObjectId
+pub const devlib_wayland::wire::ObjectId::DISPLAY: Self
+pub const devlib_wayland::wire::ObjectId::SERVER: u32
+pub const fn devlib_wayland::wire::ObjectId::get(self) -> u32
+pub const fn devlib_wayland::wire::ObjectId::new(u32) -> core::option::Option<Self>
+impl devlib_wayland::wire::Argument for devlib_wayland::wire::ObjectId
+pub const devlib_wayland::wire::ObjectId::KIND: devlib_wayland::wire::ArgKind
+pub fn devlib_wayland::wire::ObjectId::read(&mut devlib_wayland::wire::Reader<'_>) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::ObjectId::size(&self) -> usize
+pub fn devlib_wayland::wire::ObjectId::write(&self, &mut alloc::vec::Vec<u8>)
+pub struct devlib_wayland::wire::Reader<'a>
+impl<'a> devlib_wayland::wire::Reader<'a>
+pub fn devlib_wayland::wire::Reader<'a>::finish(&self) -> core::result::Result<(), devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::Reader<'a>::new(&'a [u8]) -> Self
+pub const devlib_wayland::wire::HEADER: usize
+pub trait devlib_wayland::wire::Argument: core::marker::Sized
+pub const devlib_wayland::wire::Argument::KIND: devlib_wayland::wire::ArgKind
+pub fn devlib_wayland::wire::Argument::read(&mut devlib_wayland::wire::Reader<'_>) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::Argument::size(&self) -> usize
+pub fn devlib_wayland::wire::Argument::write(&self, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Argument for alloc::boxed::Box<[u8]>
+pub const alloc::boxed::Box<[u8]>::KIND: devlib_wayland::wire::ArgKind
+pub fn alloc::boxed::Box<[u8]>::read(&mut devlib_wayland::wire::Reader<'_>) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn alloc::boxed::Box<[u8]>::size(&self) -> usize
+pub fn alloc::boxed::Box<[u8]>::write(&self, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Argument for alloc::boxed::Box<str>
+pub const alloc::boxed::Box<str>::KIND: devlib_wayland::wire::ArgKind
+pub fn alloc::boxed::Box<str>::read(&mut devlib_wayland::wire::Reader<'_>) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn alloc::boxed::Box<str>::size(&self) -> usize
+pub fn alloc::boxed::Box<str>::write(&self, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Argument for core::option::Option<devlib_wayland::wire::ObjectId>
+pub const core::option::Option<devlib_wayland::wire::ObjectId>::KIND: devlib_wayland::wire::ArgKind
+pub fn core::option::Option<devlib_wayland::wire::ObjectId>::read(&mut devlib_wayland::wire::Reader<'_>) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn core::option::Option<devlib_wayland::wire::ObjectId>::size(&self) -> usize
+pub fn core::option::Option<devlib_wayland::wire::ObjectId>::write(&self, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Argument for devlib_wayland::wire::Bound
+pub const devlib_wayland::wire::Bound::KIND: devlib_wayland::wire::ArgKind
+pub fn devlib_wayland::wire::Bound::read(&mut devlib_wayland::wire::Reader<'_>) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::Bound::size(&self) -> usize
+pub fn devlib_wayland::wire::Bound::write(&self, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Argument for devlib_wayland::wire::Fd
+pub const devlib_wayland::wire::Fd::KIND: devlib_wayland::wire::ArgKind
+pub fn devlib_wayland::wire::Fd::read(&mut devlib_wayland::wire::Reader<'_>) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::Fd::size(&self) -> usize
+pub fn devlib_wayland::wire::Fd::write(&self, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Argument for devlib_wayland::wire::Fixed
+pub const devlib_wayland::wire::Fixed::KIND: devlib_wayland::wire::ArgKind
+pub fn devlib_wayland::wire::Fixed::read(&mut devlib_wayland::wire::Reader<'_>) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::Fixed::size(&self) -> usize
+pub fn devlib_wayland::wire::Fixed::write(&self, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Argument for devlib_wayland::wire::NewId
+pub const devlib_wayland::wire::NewId::KIND: devlib_wayland::wire::ArgKind
+pub fn devlib_wayland::wire::NewId::read(&mut devlib_wayland::wire::Reader<'_>) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::NewId::size(&self) -> usize
+pub fn devlib_wayland::wire::NewId::write(&self, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Argument for devlib_wayland::wire::ObjectId
+pub const devlib_wayland::wire::ObjectId::KIND: devlib_wayland::wire::ArgKind
+pub fn devlib_wayland::wire::ObjectId::read(&mut devlib_wayland::wire::Reader<'_>) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::ObjectId::size(&self) -> usize
+pub fn devlib_wayland::wire::ObjectId::write(&self, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Argument for i32
+pub const i32::KIND: devlib_wayland::wire::ArgKind
+pub fn i32::read(&mut devlib_wayland::wire::Reader<'_>) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn i32::size(&self) -> usize
+pub fn i32::write(&self, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Argument for u32
+pub const u32::KIND: devlib_wayland::wire::ArgKind
+pub fn u32::read(&mut devlib_wayland::wire::Reader<'_>) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn u32::size(&self) -> usize
+pub fn u32::write(&self, &mut alloc::vec::Vec<u8>)
+pub trait devlib_wayland::wire::Wire: core::marker::Sized
+pub const devlib_wayland::wire::Wire::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::Wire::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::Wire::size(&self) -> usize
+pub fn devlib_wayland::wire::Wire::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_buffer::Event
+pub const devlib_wayland::wire::wl_buffer::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_buffer::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_buffer::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_buffer::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_buffer::Request
+pub const devlib_wayland::wire::wl_buffer::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_buffer::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_buffer::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_buffer::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_callback::Event
+pub const devlib_wayland::wire::wl_callback::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_callback::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_callback::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_callback::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_callback::Request
+pub const devlib_wayland::wire::wl_callback::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_callback::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_callback::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_callback::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_compositor::Event
+pub const devlib_wayland::wire::wl_compositor::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_compositor::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_compositor::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_compositor::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_compositor::Request
+pub const devlib_wayland::wire::wl_compositor::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_compositor::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_compositor::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_compositor::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_display::Event
+pub const devlib_wayland::wire::wl_display::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_display::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_display::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_display::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_display::Request
+pub const devlib_wayland::wire::wl_display::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_display::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_display::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_display::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_keyboard::Event
+pub const devlib_wayland::wire::wl_keyboard::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_keyboard::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_keyboard::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_keyboard::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_keyboard::Request
+pub const devlib_wayland::wire::wl_keyboard::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_keyboard::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_keyboard::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_keyboard::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_pointer::Event
+pub const devlib_wayland::wire::wl_pointer::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_pointer::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_pointer::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_pointer::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_pointer::Request
+pub const devlib_wayland::wire::wl_pointer::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_pointer::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_pointer::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_pointer::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_registry::Event
+pub const devlib_wayland::wire::wl_registry::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_registry::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_registry::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_registry::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_registry::Request
+pub const devlib_wayland::wire::wl_registry::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_registry::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_registry::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_registry::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_seat::Event
+pub const devlib_wayland::wire::wl_seat::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_seat::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_seat::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_seat::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_seat::Request
+pub const devlib_wayland::wire::wl_seat::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_seat::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_seat::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_seat::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_surface::Event
+pub const devlib_wayland::wire::wl_surface::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_surface::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_surface::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_surface::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wl_surface::Request
+pub const devlib_wayland::wire::wl_surface::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wl_surface::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wl_surface::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wl_surface::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_cursor_shape_device_v1::Event
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_cursor_shape_device_v1::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_cursor_shape_device_v1::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_cursor_shape_device_v1::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_cursor_shape_device_v1::Request
+pub const devlib_wayland::wire::wp_cursor_shape_device_v1::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_cursor_shape_device_v1::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_cursor_shape_device_v1::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_cursor_shape_device_v1::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_cursor_shape_manager_v1::Event
+pub const devlib_wayland::wire::wp_cursor_shape_manager_v1::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_cursor_shape_manager_v1::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_cursor_shape_manager_v1::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_cursor_shape_manager_v1::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_cursor_shape_manager_v1::Request
+pub const devlib_wayland::wire::wp_cursor_shape_manager_v1::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_cursor_shape_manager_v1::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_cursor_shape_manager_v1::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_cursor_shape_manager_v1::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_fractional_scale_manager_v1::Event
+pub const devlib_wayland::wire::wp_fractional_scale_manager_v1::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_fractional_scale_manager_v1::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_fractional_scale_manager_v1::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_fractional_scale_manager_v1::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_fractional_scale_manager_v1::Request
+pub const devlib_wayland::wire::wp_fractional_scale_manager_v1::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_fractional_scale_manager_v1::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_fractional_scale_manager_v1::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_fractional_scale_manager_v1::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_fractional_scale_v1::Event
+pub const devlib_wayland::wire::wp_fractional_scale_v1::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_fractional_scale_v1::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_fractional_scale_v1::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_fractional_scale_v1::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_fractional_scale_v1::Request
+pub const devlib_wayland::wire::wp_fractional_scale_v1::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_fractional_scale_v1::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_fractional_scale_v1::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_fractional_scale_v1::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_linux_drm_syncobj_manager_v1::Event
+pub const devlib_wayland::wire::wp_linux_drm_syncobj_manager_v1::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_manager_v1::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_manager_v1::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_manager_v1::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_linux_drm_syncobj_manager_v1::Request
+pub const devlib_wayland::wire::wp_linux_drm_syncobj_manager_v1::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_manager_v1::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_manager_v1::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_manager_v1::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::Event
+pub const devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::Request
+pub const devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_surface_v1::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_linux_drm_syncobj_timeline_v1::Event
+pub const devlib_wayland::wire::wp_linux_drm_syncobj_timeline_v1::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_timeline_v1::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_timeline_v1::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_timeline_v1::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_linux_drm_syncobj_timeline_v1::Request
+pub const devlib_wayland::wire::wp_linux_drm_syncobj_timeline_v1::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_timeline_v1::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_timeline_v1::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_linux_drm_syncobj_timeline_v1::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_presentation::Event
+pub const devlib_wayland::wire::wp_presentation::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_presentation::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_presentation::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_presentation::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_presentation::Request
+pub const devlib_wayland::wire::wp_presentation::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_presentation::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_presentation::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_presentation::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_presentation_feedback::Event
+pub const devlib_wayland::wire::wp_presentation_feedback::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_presentation_feedback::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_presentation_feedback::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_presentation_feedback::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_presentation_feedback::Request
+pub const devlib_wayland::wire::wp_presentation_feedback::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_presentation_feedback::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_presentation_feedback::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_presentation_feedback::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_viewport::Event
+pub const devlib_wayland::wire::wp_viewport::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_viewport::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_viewport::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_viewport::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_viewport::Request
+pub const devlib_wayland::wire::wp_viewport::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_viewport::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_viewport::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_viewport::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_viewporter::Event
+pub const devlib_wayland::wire::wp_viewporter::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_viewporter::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_viewporter::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_viewporter::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::wp_viewporter::Request
+pub const devlib_wayland::wire::wp_viewporter::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::wp_viewporter::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::wp_viewporter::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::wp_viewporter::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::xdg_surface::Event
+pub const devlib_wayland::wire::xdg_surface::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::xdg_surface::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::xdg_surface::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::xdg_surface::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::xdg_surface::Request
+pub const devlib_wayland::wire::xdg_surface::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::xdg_surface::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::xdg_surface::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::xdg_surface::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::xdg_toplevel::Event
+pub const devlib_wayland::wire::xdg_toplevel::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::xdg_toplevel::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::xdg_toplevel::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::xdg_toplevel::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::xdg_toplevel::Request
+pub const devlib_wayland::wire::xdg_toplevel::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::xdg_toplevel::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::xdg_toplevel::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::xdg_toplevel::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::xdg_wm_base::Event
+pub const devlib_wayland::wire::xdg_wm_base::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::xdg_wm_base::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::xdg_wm_base::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::xdg_wm_base::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::xdg_wm_base::Request
+pub const devlib_wayland::wire::xdg_wm_base::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::xdg_wm_base::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::xdg_wm_base::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::xdg_wm_base::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::zwp_linux_buffer_params_v1::Event
+pub const devlib_wayland::wire::zwp_linux_buffer_params_v1::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::zwp_linux_buffer_params_v1::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::zwp_linux_buffer_params_v1::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::zwp_linux_buffer_params_v1::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::zwp_linux_buffer_params_v1::Request
+pub const devlib_wayland::wire::zwp_linux_buffer_params_v1::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::zwp_linux_buffer_params_v1::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::zwp_linux_buffer_params_v1::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::zwp_linux_buffer_params_v1::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Event
+pub const devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Request
+pub const devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::zwp_linux_dmabuf_feedback_v1::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::zwp_linux_dmabuf_v1::Event
+pub const devlib_wayland::wire::zwp_linux_dmabuf_v1::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::zwp_linux_dmabuf_v1::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::zwp_linux_dmabuf_v1::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::zwp_linux_dmabuf_v1::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::zwp_linux_dmabuf_v1::Request
+pub const devlib_wayland::wire::zwp_linux_dmabuf_v1::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::zwp_linux_dmabuf_v1::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::zwp_linux_dmabuf_v1::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::zwp_linux_dmabuf_v1::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::zxdg_decoration_manager_v1::Event
+pub const devlib_wayland::wire::zxdg_decoration_manager_v1::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::zxdg_decoration_manager_v1::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::zxdg_decoration_manager_v1::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::zxdg_decoration_manager_v1::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::zxdg_decoration_manager_v1::Request
+pub const devlib_wayland::wire::zxdg_decoration_manager_v1::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::zxdg_decoration_manager_v1::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::zxdg_decoration_manager_v1::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::zxdg_decoration_manager_v1::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::zxdg_toplevel_decoration_v1::Event
+pub const devlib_wayland::wire::zxdg_toplevel_decoration_v1::Event::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::zxdg_toplevel_decoration_v1::Event::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::zxdg_toplevel_decoration_v1::Event::size(&self) -> usize
+pub fn devlib_wayland::wire::zxdg_toplevel_decoration_v1::Event::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+impl devlib_wayland::wire::Wire for devlib_wayland::wire::zxdg_toplevel_decoration_v1::Request
+pub const devlib_wayland::wire::zxdg_toplevel_decoration_v1::Request::INTERFACE: &'static devlib_wayland::wire::Interface
+pub fn devlib_wayland::wire::zxdg_toplevel_decoration_v1::Request::read(u16, &[u8]) -> core::result::Result<Self, devlib_wayland::wire::Malformed>
+pub fn devlib_wayland::wire::zxdg_toplevel_decoration_v1::Request::size(&self) -> usize
+pub fn devlib_wayland::wire::zxdg_toplevel_decoration_v1::Request::write(&self, devlib_wayland::wire::ObjectId, &mut alloc::vec::Vec<u8>)
+pub enum devlib_wayland::Bar
+pub devlib_wayland::Bar::Theirs
+pub devlib_wayland::Bar::Yours
+pub enum devlib_wayland::Cursor
+pub devlib_wayland::Cursor::Alias = 11
+pub devlib_wayland::Cursor::AllResize = 36
+pub devlib_wayland::Cursor::AllScroll = 32
+pub devlib_wayland::Cursor::Cell = 7
+pub devlib_wayland::Cursor::ColResize = 30
+pub devlib_wayland::Cursor::ContextMenu = 2
+pub devlib_wayland::Cursor::Copy = 12
+pub devlib_wayland::Cursor::Crosshair = 8
+pub devlib_wayland::Cursor::Default = 1
+pub devlib_wayland::Cursor::DndAsk = 35
+pub devlib_wayland::Cursor::EResize = 18
+pub devlib_wayland::Cursor::EwResize = 26
+pub devlib_wayland::Cursor::Grab = 16
+pub devlib_wayland::Cursor::Grabbing = 17
+pub devlib_wayland::Cursor::Help = 3
+pub devlib_wayland::Cursor::Move = 13
+pub devlib_wayland::Cursor::NResize = 19
+pub devlib_wayland::Cursor::NeResize = 20
+pub devlib_wayland::Cursor::NeswResize = 28
+pub devlib_wayland::Cursor::NoDrop = 14
+pub devlib_wayland::Cursor::NotAllowed = 15
+pub devlib_wayland::Cursor::NsResize = 27
+pub devlib_wayland::Cursor::NwResize = 21
+pub devlib_wayland::Cursor::NwseResize = 29
+pub devlib_wayland::Cursor::Pointer = 4
+pub devlib_wayland::Cursor::Progress = 5
+pub devlib_wayland::Cursor::RowResize = 31
+pub devlib_wayland::Cursor::SResize = 22
+pub devlib_wayland::Cursor::SeResize = 23
+pub devlib_wayland::Cursor::SwResize = 24
+pub devlib_wayland::Cursor::Text = 9
+pub devlib_wayland::Cursor::VerticalText = 10
+pub devlib_wayland::Cursor::WResize = 25
+pub devlib_wayland::Cursor::Wait = 6
+pub devlib_wayland::Cursor::ZoomIn = 33
+pub devlib_wayland::Cursor::ZoomOut = 34
+pub enum devlib_wayland::Edge
+pub devlib_wayland::Edge::Bottom = 2
+pub devlib_wayland::Edge::BottomLeft = 6
+pub devlib_wayland::Edge::BottomRight = 10
+pub devlib_wayland::Edge::Left = 4
+pub devlib_wayland::Edge::Right = 8
+pub devlib_wayland::Edge::Top = 1
+pub devlib_wayland::Edge::TopLeft = 5
+pub devlib_wayland::Edge::TopRight = 9
+#[non_exhaustive] pub enum devlib_wayland::Event
+pub devlib_wayland::Event::CloseAsked
+pub devlib_wayland::Event::CloseAsked::surface: devlib_wayland::SurfaceId
+pub devlib_wayland::Event::Closed
+pub devlib_wayland::Event::Closed::surface: devlib_wayland::SurfaceId
+pub devlib_wayland::Event::DrawNow
+pub devlib_wayland::Event::DrawNow::surface: devlib_wayland::SurfaceId
+pub devlib_wayland::Event::Focus
+pub devlib_wayland::Event::Focus::keys: devlib_wayland::Keys
+pub devlib_wayland::Event::Focus::surface: devlib_wayland::SurfaceId
+pub devlib_wayland::Event::FormatsChanged
+pub devlib_wayland::Event::ImportRefused
+pub devlib_wayland::Event::ImportRefused::image: devlib_wayland::ImageId
+pub devlib_wayland::Event::Imported
+pub devlib_wayland::Event::Imported::image: devlib_wayland::ImageId
+pub devlib_wayland::Event::InputLost
+pub devlib_wayland::Event::InputLost::keyboard: core::option::Option<devlib_wayland::SurfaceId>
+pub devlib_wayland::Event::InputLost::pointer: core::option::Option<devlib_wayland::SurfaceId>
+pub devlib_wayland::Event::Key(devlib_wayland::Key)
+pub devlib_wayland::Event::Pointer(devlib_wayland::Pointer)
+pub devlib_wayland::Event::Presented
+pub devlib_wayland::Event::Presented::at: core::option::Option<worldports::clock::timestamp::Timestamp>
+pub devlib_wayland::Event::Presented::at_raw: u64
+pub devlib_wayland::Event::Presented::frame: devlib_wayland::FrameId
+pub devlib_wayland::Event::Presented::refresh: core::option::Option<core::time::Duration>
+pub devlib_wayland::Event::Presented::surface: devlib_wayland::SurfaceId
+pub devlib_wayland::Event::Presented::zero_copy: bool
+pub devlib_wayland::Event::Released
+pub devlib_wayland::Event::Released::frame: devlib_wayland::FrameId
+pub devlib_wayland::Event::Released::image: devlib_wayland::ImageId
+pub devlib_wayland::Event::Released::surface: devlib_wayland::SurfaceId
+pub devlib_wayland::Event::Resized
+pub devlib_wayland::Event::Resized::bar: devlib_wayland::Bar
+pub devlib_wayland::Event::Resized::pixels: devlib_wayland::Size
+pub devlib_wayland::Event::Resized::size: devlib_wayland::Size
+pub devlib_wayland::Event::Resized::states: devlib_wayland::States
+pub devlib_wayland::Event::Resized::surface: devlib_wayland::SurfaceId
+pub devlib_wayland::Event::Room
+pub devlib_wayland::Event::Skipped
+pub devlib_wayland::Event::Skipped::frame: devlib_wayland::FrameId
+pub devlib_wayland::Event::Skipped::surface: devlib_wayland::SurfaceId
+pub devlib_wayland::Event::Unfocus
+pub devlib_wayland::Event::Unfocus::surface: devlib_wayland::SurfaceId
+pub enum devlib_wayland::Limits
+pub devlib_wayland::Limits::Between(devlib_wayland::Size, devlib_wayland::Size)
+pub devlib_wayland::Limits::Fixed
+pub devlib_wayland::Limits::Free
+pub enum devlib_wayland::Mode
+pub devlib_wayland::Mode::Fullscreen
+pub devlib_wayland::Mode::Maximised
+pub devlib_wayland::Mode::Minimised
+pub devlib_wayland::Mode::Normal
+#[non_exhaustive] pub enum devlib_wayland::NotEnded
+pub devlib_wayland::NotEnded::Forked
+pub devlib_wayland::NotEnded::Shared
+pub devlib_wayland::NotEnded::StillHeld
+#[non_exhaustive] pub enum devlib_wayland::PollError
+pub devlib_wayland::PollError::Closed
+pub devlib_wayland::PollError::Forked
+pub devlib_wayland::PollError::Malformed(&'static str)
+pub devlib_wayland::PollError::Protocol
+pub devlib_wayland::PollError::Protocol::code: u32
+pub devlib_wayland::PollError::Protocol::interface: &'static str
+pub devlib_wayland::PollError::Protocol::message: alloc::rcs::arc::Arc<str>
+pub devlib_wayland::PollError::Withdrawn
+pub devlib_wayland::PollError::Withdrawn::what: &'static str
+pub devlib_wayland::PollError::World(devlib_wayland::WorldError)
+impl core::convert::From<devlib_wayland::wire::Malformed> for devlib_wayland::PollError
+pub fn devlib_wayland::PollError::from(devlib_wayland::wire::Malformed) -> Self
+#[non_exhaustive] pub enum devlib_wayland::Refusal
+pub devlib_wayland::Refusal::BadPlanes
+pub devlib_wayland::Refusal::BadSize
+pub devlib_wayland::Refusal::Broken
+pub devlib_wayland::Refusal::Ended(devlib_wayland::PollError)
+pub devlib_wayland::Refusal::Forked
+pub devlib_wayland::Refusal::FormatNotOffered
+pub devlib_wayland::Refusal::FormatNotOffered::format: devlib_wayland::Fourcc
+pub devlib_wayland::Refusal::FormatNotOffered::modifier: devlib_wayland::Modifier
+pub devlib_wayland::Refusal::Full
+pub devlib_wayland::Refusal::ImageRefused
+pub devlib_wayland::Refusal::NoAddress
+pub devlib_wayland::Refusal::NoRenderNode
+pub devlib_wayland::Refusal::NoRenderNode::device: u64
+pub devlib_wayland::Refusal::NotOffered(devlib_wayland::NotOffered)
+pub devlib_wayland::Refusal::World(devlib_wayland::WorldError)
+#[non_exhaustive] pub enum devlib_wayland::RequestError
+pub devlib_wayland::RequestError::BadPart
+pub devlib_wayland::RequestError::BadSize
+pub devlib_wayland::RequestError::Broken
+pub devlib_wayland::RequestError::Closed
+pub devlib_wayland::RequestError::Forked
+pub devlib_wayland::RequestError::Full
+pub devlib_wayland::RequestError::NoSize
+pub devlib_wayland::RequestError::NotImported
+pub devlib_wayland::RequestError::OtherConnection
+pub devlib_wayland::RequestError::SizeHeld
+pub devlib_wayland::RequestError::StillHeld
+pub devlib_wayland::RequestError::World(devlib_wayland::WorldError)
+pub enum devlib_wayland::Seat
+pub devlib_wayland::Seat::Keyboard
+pub devlib_wayland::Seat::KeyboardAndPointer
+pub devlib_wayland::Seat::None
+pub devlib_wayland::Seat::Pointer
+pub enum devlib_wayland::Step<I>
+pub devlib_wayland::Step::Idle
+pub devlib_wayland::Step::Keymap
+pub devlib_wayland::Step::Keymap::fd: I
+pub devlib_wayland::Step::Keymap::size: u32
+pub devlib_wayland::Step::Table
+pub devlib_wayland::Step::Table::fd: I
+pub devlib_wayland::Step::Table::size: u32
+pub struct devlib_wayland::Button(pub u16)
+impl devlib_wayland::Button
+pub const devlib_wayland::Button::LEFT: Self
+pub const devlib_wayland::Button::MIDDLE: Self
+pub const devlib_wayland::Button::RIGHT: Self
+pub struct devlib_wayland::ButtonChange
+pub devlib_wayland::ButtonChange::button: devlib_wayland::Button
+pub devlib_wayland::ButtonChange::press: core::option::Option<devlib_wayland::Press>
+impl devlib_wayland::ButtonChange
+pub const fn devlib_wayland::ButtonChange::is_down(self) -> bool
+pub struct devlib_wayland::Compositor<W: worldports::world::World>
+impl<W: worldports::world::World> devlib_wayland::Compositor<W>
+pub fn devlib_wayland::Compositor<W>::close(self) -> core::result::Result<(), devlib_wayland::DestroyError<Self>>
+pub fn devlib_wayland::Compositor<W>::connect_by(&W, devlib_wayland::CompositorSpec, worldports::clock::timestamp::Timestamp) -> core::result::Result<core::option::Option<Self>, devlib_wayland::CreateError<devlib_wayland::CompositorSpec>>
+pub fn devlib_wayland::Compositor<W>::facts(&self) -> devlib_wayland::Facts
+pub fn devlib_wayland::Compositor<W>::formats(&self) -> devlib_wayland::Formats
+pub unsafe fn devlib_wayland::Compositor<W>::import<F, K>(&self, &worldports::world::os::dma_buf::DmaBuf<F, K>, devlib_wayland::ImageSpec) -> core::result::Result<devlib_wayland::Image<W>, devlib_wayland::CreateError<devlib_wayland::ImageSpec>> where F: worldports::world::descriptor::AsDescriptor<<W as worldports::world::World>::Os>
+pub unsafe fn devlib_wayland::Compositor<W>::import_by<F, K>(&self, &worldports::world::os::dma_buf::DmaBuf<F, K>, devlib_wayland::ImageSpec, worldports::clock::timestamp::Timestamp) -> core::result::Result<core::option::Option<devlib_wayland::Image<W>>, devlib_wayland::CreateError<devlib_wayland::ImageSpec>> where F: worldports::world::descriptor::AsDescriptor<<W as worldports::world::World>::Os>
+pub fn devlib_wayland::Compositor<W>::keymap(&self) -> core::option::Option<alloc::rcs::arc::Arc<str>>
+pub fn devlib_wayland::Compositor<W>::look(&self) -> core::result::Result<(), devlib_wayland::PollError>
+pub fn devlib_wayland::Compositor<W>::poll(&self) -> core::result::Result<core::option::Option<devlib_wayland::Event>, devlib_wayland::PollError>
+pub fn devlib_wayland::Compositor<W>::poll_by(&self, worldports::clock::timestamp::Timestamp) -> core::result::Result<core::option::Option<devlib_wayland::Event>, devlib_wayland::PollError>
+pub fn devlib_wayland::Compositor<W>::set_cursor(&self, devlib_wayland::Cursor) -> core::result::Result<(), devlib_wayland::RequestError>
+impl<W: worldports::world::World> core::clone::Clone for devlib_wayland::Compositor<W>
+pub fn devlib_wayland::Compositor<W>::clone(&self) -> Self
+impl<W: worldports::world::World> core::fmt::Debug for devlib_wayland::Compositor<W>
+pub fn devlib_wayland::Compositor<W>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct devlib_wayland::CompositorSpec
+pub devlib_wayland::CompositorSpec::node: core::option::Option<std::path::PathBuf>
+pub devlib_wayland::CompositorSpec::seat: devlib_wayland::Seat
+pub struct devlib_wayland::CreateError<S>
+impl<S> devlib_wayland::CreateError<S>
+pub fn devlib_wayland::CreateError<S>::error(&self) -> &devlib_wayland::Refusal
+pub fn devlib_wayland::CreateError<S>::into_parts(self) -> (S, devlib_wayland::Refusal)
+pub fn devlib_wayland::CreateError<S>::into_spec(self) -> S
+impl<S> core::fmt::Debug for devlib_wayland::CreateError<S>
+pub fn devlib_wayland::CreateError<S>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct devlib_wayland::DestroyError<O>
+impl<O> devlib_wayland::DestroyError<O>
+pub fn devlib_wayland::DestroyError<O>::error(&self) -> &devlib_wayland::NotEnded
+pub fn devlib_wayland::DestroyError<O>::into_owner(self) -> O
+pub fn devlib_wayland::DestroyError<O>::into_parts(self) -> (O, devlib_wayland::NotEnded)
+impl<O> core::fmt::Debug for devlib_wayland::DestroyError<O>
+pub fn devlib_wayland::DestroyError<O>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct devlib_wayland::Facts
+pub devlib_wayland::Facts::clock: core::option::Option<u32>
+pub devlib_wayland::Facts::globals: alloc::vec::Vec<devlib_wayland::Global>
+pub devlib_wayland::Facts::node: std::path::PathBuf
+pub struct devlib_wayland::Formats(_)
+impl devlib_wayland::Formats
+pub fn devlib_wayland::Formats::device(&self) -> u64
+pub fn devlib_wayland::Formats::modifiers(&self, devlib_wayland::Fourcc) -> impl core::iter::traits::iterator::Iterator<Item = devlib_wayland::Modifier>
+pub fn devlib_wayland::Formats::pairs(&self) -> &[(devlib_wayland::Fourcc, devlib_wayland::Modifier)]
+pub struct devlib_wayland::Fourcc(pub u32)
+impl devlib_wayland::Fourcc
+pub const devlib_wayland::Fourcc::ABGR8888: Self
+pub const devlib_wayland::Fourcc::ARGB8888: Self
+pub const devlib_wayland::Fourcc::XBGR8888: Self
+pub const devlib_wayland::Fourcc::XRGB8888: Self
+impl core::fmt::Debug for devlib_wayland::Fourcc
+pub fn devlib_wayland::Fourcc::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for devlib_wayland::Fourcc
+pub fn devlib_wayland::Fourcc::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct devlib_wayland::Frame<'a, W: worldports::world::World>
+impl<'a, W: worldports::world::World> devlib_wayland::Frame<'a, W>
+pub const fn devlib_wayland::Frame<'a, W>::ask_draw(self) -> Self
+pub const fn devlib_wayland::Frame<'a, W>::changed(self, &'a [devlib_wayland::Rect]) -> Self
+pub const fn devlib_wayland::Frame<'a, W>::part(self, devlib_wayland::Rect) -> Self
+pub const fn devlib_wayland::Frame<'a, W>::ready() -> Self
+pub const fn devlib_wayland::Frame<'a, W>::ready_at(&'a worldports::world::os::sync_file::SyncFile<worldports::world::FdOf<W>>) -> Self
+impl<W: worldports::world::World> core::fmt::Debug for devlib_wayland::Frame<'_, W>
+pub fn devlib_wayland::Frame<'_, W>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct devlib_wayland::FrameId(_)
+impl devlib_wayland::FrameId
+pub const fn devlib_wayland::FrameId::get(self) -> u64
+pub struct devlib_wayland::FrameSpec<'a>
+pub devlib_wayland::FrameSpec::ask_draw: bool
+pub devlib_wayland::FrameSpec::changed: core::option::Option<&'a [devlib_wayland::Rect]>
+pub devlib_wayland::FrameSpec::part: core::option::Option<devlib_wayland::Rect>
+pub struct devlib_wayland::Global
+pub devlib_wayland::Global::interface: alloc::boxed::Box<str>
+pub devlib_wayland::Global::version: u32
+pub struct devlib_wayland::Held
+pub devlib_wayland::Held::acquire: u64
+pub devlib_wayland::Held::frame: devlib_wayland::FrameId
+pub devlib_wayland::Held::image: devlib_wayland::ImageId
+pub devlib_wayland::Held::release: u64
+pub devlib_wayland::Held::surface: devlib_wayland::SurfaceId
+pub struct devlib_wayland::Image<W: worldports::world::World>
+impl<W: worldports::world::World> devlib_wayland::Image<W>
+pub fn devlib_wayland::Image<W>::destroy(self) -> core::result::Result<(), devlib_wayland::DestroyError<Self>>
+pub fn devlib_wayland::Image<W>::id(&self) -> devlib_wayland::ImageId
+pub fn devlib_wayland::Image<W>::is_free(&self) -> bool
+pub fn devlib_wayland::Image<W>::size(&self) -> devlib_wayland::Size
+impl<W: worldports::world::World> core::fmt::Debug for devlib_wayland::Image<W>
+pub fn devlib_wayland::Image<W>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<W: worldports::world::World> core::ops::drop::Drop for devlib_wayland::Image<W>
+pub fn devlib_wayland::Image<W>::drop(&mut self)
+pub struct devlib_wayland::ImageId(_)
+pub struct devlib_wayland::ImageSpec
+pub devlib_wayland::ImageSpec::format: devlib_wayland::Fourcc
+pub devlib_wayland::ImageSpec::modifier: devlib_wayland::Modifier
+pub devlib_wayland::ImageSpec::planes: [core::option::Option<devlib_wayland::Plane>; 4]
+pub devlib_wayland::ImageSpec::size: devlib_wayland::Size
+pub struct devlib_wayland::Key
+pub devlib_wayland::Key::code: devlib_wayland::KeyCode
+pub devlib_wayland::Key::down: bool
+pub devlib_wayland::Key::modifiers: devlib_wayland::Modifiers
+pub devlib_wayland::Key::repeat: bool
+pub devlib_wayland::Key::surface: devlib_wayland::SurfaceId
+pub struct devlib_wayland::KeyCode(pub u16)
+impl devlib_wayland::KeyCode
+pub const devlib_wayland::KeyCode::BACKSPACE: Self
+pub const devlib_wayland::KeyCode::DOWN: Self
+pub const devlib_wayland::KeyCode::ENTER: Self
+pub const devlib_wayland::KeyCode::ESC: Self
+pub const devlib_wayland::KeyCode::LEFT: Self
+pub const devlib_wayland::KeyCode::PAGE_DOWN: Self
+pub const devlib_wayland::KeyCode::PAGE_UP: Self
+pub const devlib_wayland::KeyCode::RIGHT: Self
+pub const devlib_wayland::KeyCode::SPACE: Self
+pub const devlib_wayland::KeyCode::TAB: Self
+pub const devlib_wayland::KeyCode::UP: Self
+pub struct devlib_wayland::Keys
+impl devlib_wayland::Keys
+pub fn devlib_wayland::Keys::as_slice(&self) -> &[devlib_wayland::KeyCode]
+pub struct devlib_wayland::Modifier(pub u64)
+impl devlib_wayland::Modifier
+pub const devlib_wayland::Modifier::LINEAR: Self
+impl core::fmt::Debug for devlib_wayland::Modifier
+pub fn devlib_wayland::Modifier::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct devlib_wayland::Modifiers
+pub devlib_wayland::Modifiers::depressed: u32
+pub devlib_wayland::Modifiers::latched: u32
+pub devlib_wayland::Modifiers::layout: u32
+pub devlib_wayland::Modifiers::locked: u32
+impl devlib_wayland::Modifiers
+pub const fn devlib_wayland::Modifiers::alt(self) -> bool
+pub const fn devlib_wayland::Modifiers::caps_lock(self) -> bool
+pub const fn devlib_wayland::Modifiers::control(self) -> bool
+pub const fn devlib_wayland::Modifiers::logo(self) -> bool
+pub const fn devlib_wayland::Modifiers::shift(self) -> bool
+pub struct devlib_wayland::NotHeld
+pub struct devlib_wayland::NotOffered
+pub devlib_wayland::NotOffered::needs: u32
+pub devlib_wayland::NotOffered::offered: core::option::Option<u32>
+pub devlib_wayland::NotOffered::what: &'static str
+pub struct devlib_wayland::Offer<'a, O>
+pub devlib_wayland::Offer::bytes: &'a [u8]
+impl<O> devlib_wayland::Offer<'_, O>
+pub fn devlib_wayland::Offer<'_, O>::fds(&self) -> impl core::iter::traits::exact_size::ExactSizeIterator<Item = &O>
+pub struct devlib_wayland::Plane
+pub devlib_wayland::Plane::offset: u32
+pub devlib_wayland::Plane::pitch: u32
+pub struct devlib_wayland::Point
+pub devlib_wayland::Point::x: f32
+pub devlib_wayland::Point::y: f32
+pub struct devlib_wayland::Pointer
+pub devlib_wayland::Pointer::at: devlib_wayland::Point
+pub devlib_wayland::Pointer::entered: bool
+pub devlib_wayland::Pointer::exited: bool
+pub devlib_wayland::Pointer::scroll: devlib_wayland::Scroll
+pub devlib_wayland::Pointer::surface: devlib_wayland::SurfaceId
+impl devlib_wayland::Pointer
+pub fn devlib_wayland::Pointer::buttons(&self) -> impl core::iter::traits::iterator::Iterator<Item = devlib_wayland::ButtonChange> + use<>
+pub struct devlib_wayland::PreparedFrame<'a, I, O>
+impl<I, O> devlib_wayland::PreparedFrame<'_, I, O>
+pub fn devlib_wayland::PreparedFrame<'_, I, O>::acquire(&self) -> u64
+pub fn devlib_wayland::PreparedFrame<'_, I, O>::commit(self) -> devlib_wayland::FrameId
+pub fn devlib_wayland::PreparedFrame<'_, I, O>::release(&self) -> u64
+pub struct devlib_wayland::Press
+pub struct devlib_wayland::Rect
+pub devlib_wayland::Rect::height: u32
+pub devlib_wayland::Rect::width: u32
+pub devlib_wayland::Rect::x: u32
+pub devlib_wayland::Rect::y: u32
+pub struct devlib_wayland::Scroll
+pub devlib_wayland::Scroll::distance: [f32; 2]
+pub devlib_wayland::Scroll::ended: [bool; 2]
+pub devlib_wayland::Scroll::finger: bool
+pub devlib_wayland::Scroll::steps120: [i32; 2]
+pub struct devlib_wayland::Session<I, O>
+impl<I, O> devlib_wayland::Session<I, O>
+pub fn devlib_wayland::Session<I, O>::ask_draw(&mut self, devlib_wayland::SurfaceId) -> core::result::Result<(), devlib_wayland::RequestError>
+pub fn devlib_wayland::Session<I, O>::bar(&self, devlib_wayland::SurfaceId) -> devlib_wayland::Bar
+pub fn devlib_wayland::Session<I, O>::close(&mut self, devlib_wayland::SurfaceId)
+pub fn devlib_wayland::Session<I, O>::is_closed(&self, devlib_wayland::SurfaceId) -> bool
+pub fn devlib_wayland::Session<I, O>::most_pixels(&self, devlib_wayland::SurfaceId) -> core::option::Option<devlib_wayland::Size>
+pub fn devlib_wayland::Session<I, O>::open(&mut self, &devlib_wayland::WindowSpec, O) -> core::result::Result<devlib_wayland::SurfaceId, devlib_wayland::Refusal>
+pub fn devlib_wayland::Session<I, O>::pixels(&self, devlib_wayland::SurfaceId) -> devlib_wayland::Size
+pub fn devlib_wayland::Session<I, O>::scale(&self, devlib_wayland::SurfaceId) -> f64
+pub fn devlib_wayland::Session<I, O>::set_limits(&mut self, devlib_wayland::SurfaceId, devlib_wayland::Limits) -> core::result::Result<(), devlib_wayland::RequestError>
+pub fn devlib_wayland::Session<I, O>::set_mode(&mut self, devlib_wayland::SurfaceId, devlib_wayland::Mode) -> core::result::Result<(), devlib_wayland::RequestError>
+pub fn devlib_wayland::Session<I, O>::set_size(&mut self, devlib_wayland::SurfaceId, devlib_wayland::Size) -> core::result::Result<(), devlib_wayland::RequestError>
+pub fn devlib_wayland::Session<I, O>::set_title(&mut self, devlib_wayland::SurfaceId, &str) -> core::result::Result<(), devlib_wayland::RequestError>
+pub fn devlib_wayland::Session<I, O>::size(&self, devlib_wayland::SurfaceId) -> devlib_wayland::Size
+pub fn devlib_wayland::Session<I, O>::states(&self, devlib_wayland::SurfaceId) -> devlib_wayland::States
+pub fn devlib_wayland::Session<I, O>::take_size(&mut self, devlib_wayland::SurfaceId) -> bool
+pub fn devlib_wayland::Session<I, O>::to_pixels(&self, devlib_wayland::SurfaceId, devlib_wayland::Point) -> devlib_wayland::Point
+impl<I, O> devlib_wayland::Session<I, O>
+pub fn devlib_wayland::Session<I, O>::clock(&self) -> core::option::Option<u32>
+pub fn devlib_wayland::Session<I, O>::ended(&mut self, devlib_wayland::PollError)
+pub fn devlib_wayland::Session<I, O>::formats(&self) -> core::option::Option<&devlib_wayland::Formats>
+pub fn devlib_wayland::Session<I, O>::globals(&self) -> &[devlib_wayland::Global]
+pub fn devlib_wayland::Session<I, O>::is_over(&self) -> bool
+pub fn devlib_wayland::Session<I, O>::is_ready(&self) -> bool
+pub fn devlib_wayland::Session<I, O>::new(devlib_wayland::Seat) -> Self
+pub fn devlib_wayland::Session<I, O>::next_event(&mut self) -> core::option::Option<devlib_wayland::Event>
+pub fn devlib_wayland::Session<I, O>::offer(&mut self) -> core::option::Option<devlib_wayland::Offer<'_, O>>
+pub fn devlib_wayland::Session<I, O>::received(&mut self, usize, impl core::iter::traits::collect::IntoIterator<Item = I>)
+pub fn devlib_wayland::Session<I, O>::refusal(&self) -> core::option::Option<devlib_wayland::NotOffered>
+pub fn devlib_wayland::Session<I, O>::sent(&mut self, usize)
+pub fn devlib_wayland::Session<I, O>::space(&mut self) -> &mut [u8]
+pub fn devlib_wayland::Session<I, O>::step(&mut self) -> core::result::Result<devlib_wayland::Step<I>, devlib_wayland::PollError>
+pub fn devlib_wayland::Session<I, O>::table(&mut self, &[u8])
+impl<I, O> devlib_wayland::Session<I, O>
+pub fn devlib_wayland::Session<I, O>::drop_image(&mut self, devlib_wayland::ImageId)
+pub fn devlib_wayland::Session<I, O>::has_image(&self, devlib_wayland::ImageId) -> bool
+pub fn devlib_wayland::Session<I, O>::held(&self) -> impl core::iter::traits::iterator::Iterator<Item = &devlib_wayland::Held>
+pub fn devlib_wayland::Session<I, O>::held_of(&self, devlib_wayland::ImageId) -> core::option::Option<devlib_wayland::Held>
+pub fn devlib_wayland::Session<I, O>::import(&mut self, &devlib_wayland::ImageSpec, impl core::iter::traits::exact_size::ExactSizeIterator<Item = O>, O) -> core::result::Result<devlib_wayland::ImageId, devlib_wayland::Refusal>
+pub fn devlib_wayland::Session<I, O>::is_imported(&self, devlib_wayland::ImageId) -> core::option::Option<bool>
+pub fn devlib_wayland::Session<I, O>::released(&mut self, devlib_wayland::ImageId) -> core::result::Result<(), devlib_wayland::NotHeld>
+pub fn devlib_wayland::Session<I, O>::take_answer(&mut self, devlib_wayland::ImageId)
+pub fn devlib_wayland::Session<I, O>::take_released(&mut self, devlib_wayland::SurfaceId) -> core::option::Option<(devlib_wayland::ImageId, devlib_wayland::FrameId)>
+impl<I, O> devlib_wayland::Session<I, O>
+pub fn devlib_wayland::Session<I, O>::frame<'a>(&'a mut self, devlib_wayland::SurfaceId, devlib_wayland::ImageId, devlib_wayland::FrameSpec<'a>) -> core::result::Result<devlib_wayland::PreparedFrame<'a, I, O>, devlib_wayland::RequestError>
+impl<I, O> devlib_wayland::Session<I, O>
+pub fn devlib_wayland::Session<I, O>::holds_key(&self) -> bool
+pub fn devlib_wayland::Session<I, O>::keymap(&self) -> core::option::Option<&alloc::rcs::arc::Arc<str>>
+pub fn devlib_wayland::Session<I, O>::next_input(&mut self) -> core::option::Option<devlib_wayland::Event>
+pub fn devlib_wayland::Session<I, O>::next_repeat(&self) -> core::option::Option<worldports::clock::timestamp::Timestamp>
+pub fn devlib_wayland::Session<I, O>::set_cursor(&mut self, devlib_wayland::Cursor)
+pub fn devlib_wayland::Session<I, O>::set_keymap(&mut self, &[u8])
+pub fn devlib_wayland::Session<I, O>::start_move(&mut self, devlib_wayland::SurfaceId, devlib_wayland::Press) -> core::result::Result<(), devlib_wayland::RequestError>
+pub fn devlib_wayland::Session<I, O>::start_resize(&mut self, devlib_wayland::SurfaceId, devlib_wayland::Press, devlib_wayland::Edge) -> core::result::Result<(), devlib_wayland::RequestError>
+pub fn devlib_wayland::Session<I, O>::tick(&mut self, worldports::clock::timestamp::Timestamp)
+impl<I, O> core::default::Default for devlib_wayland::Session<I, O>
+pub fn devlib_wayland::Session<I, O>::default() -> Self
+pub struct devlib_wayland::Size
+pub devlib_wayland::Size::height: u32
+pub devlib_wayland::Size::width: u32
+impl devlib_wayland::Size
+pub const fn devlib_wayland::Size::new(u32, u32) -> Self
+pub struct devlib_wayland::States
+pub devlib_wayland::States::active: bool
+pub devlib_wayland::States::fullscreen: bool
+pub devlib_wayland::States::maximised: bool
+pub devlib_wayland::States::resizing: bool
+pub devlib_wayland::States::suspended: bool
+pub devlib_wayland::States::tiled: bool
+pub struct devlib_wayland::Surface<W: worldports::world::World>
+impl<W: worldports::world::World> devlib_wayland::Surface<W>
+pub fn devlib_wayland::Surface<W>::ask_draw(&self) -> core::result::Result<(), devlib_wayland::RequestError>
+pub fn devlib_wayland::Surface<W>::id(&self) -> devlib_wayland::SurfaceId
+pub fn devlib_wayland::Surface<W>::show(&self, &devlib_wayland::Image<W>, devlib_wayland::Frame<'_, W>) -> core::result::Result<devlib_wayland::FrameId, devlib_wayland::RequestError>
+pub fn devlib_wayland::Surface<W>::take_released(&self) -> core::option::Option<(devlib_wayland::ImageId, devlib_wayland::FrameId)>
+impl<W: worldports::world::World> core::fmt::Debug for devlib_wayland::Surface<W>
+pub fn devlib_wayland::Surface<W>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct devlib_wayland::SurfaceId(_)
+pub struct devlib_wayland::Window<W: worldports::world::World>
+impl<W: worldports::world::World> devlib_wayland::Window<W>
+pub fn devlib_wayland::Window<W>::bar(&self) -> devlib_wayland::Bar
+pub fn devlib_wayland::Window<W>::begin_close(&self)
+pub fn devlib_wayland::Window<W>::close(self)
+pub fn devlib_wayland::Window<W>::close_by(self, worldports::clock::timestamp::Timestamp) -> core::result::Result<core::option::Option<()>, devlib_wayland::PollError>
+pub fn devlib_wayland::Window<W>::is_closed(&self) -> bool
+pub fn devlib_wayland::Window<W>::most_pixels(&self) -> core::option::Option<devlib_wayland::Size>
+pub fn devlib_wayland::Window<W>::open(&devlib_wayland::Compositor<W>, devlib_wayland::WindowSpec) -> core::result::Result<Self, devlib_wayland::CreateError<devlib_wayland::WindowSpec>>
+pub fn devlib_wayland::Window<W>::open_by(&devlib_wayland::Compositor<W>, devlib_wayland::WindowSpec, worldports::clock::timestamp::Timestamp) -> core::result::Result<core::option::Option<Self>, devlib_wayland::CreateError<devlib_wayland::WindowSpec>>
+pub fn devlib_wayland::Window<W>::pixels(&self) -> devlib_wayland::Size
+pub fn devlib_wayland::Window<W>::scale(&self) -> f64
+pub fn devlib_wayland::Window<W>::set_limits(&self, devlib_wayland::Limits) -> core::result::Result<(), devlib_wayland::RequestError>
+pub fn devlib_wayland::Window<W>::set_mode(&self, devlib_wayland::Mode) -> core::result::Result<(), devlib_wayland::RequestError>
+pub fn devlib_wayland::Window<W>::set_size(&self, devlib_wayland::Size) -> core::result::Result<(), devlib_wayland::RequestError>
+pub fn devlib_wayland::Window<W>::set_title(&self, &str) -> core::result::Result<(), devlib_wayland::RequestError>
+pub fn devlib_wayland::Window<W>::size(&self) -> devlib_wayland::Size
+pub fn devlib_wayland::Window<W>::start_move(&self, devlib_wayland::Press) -> core::result::Result<(), devlib_wayland::RequestError>
+pub fn devlib_wayland::Window<W>::start_resize(&self, devlib_wayland::Press, devlib_wayland::Edge) -> core::result::Result<(), devlib_wayland::RequestError>
+pub fn devlib_wayland::Window<W>::states(&self) -> devlib_wayland::States
+pub fn devlib_wayland::Window<W>::to_pixels(&self, devlib_wayland::Point) -> devlib_wayland::Point
+impl<W: worldports::world::World> core::fmt::Debug for devlib_wayland::Window<W>
+pub fn devlib_wayland::Window<W>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<W: worldports::world::World> core::ops::deref::Deref for devlib_wayland::Window<W>
+pub type devlib_wayland::Window<W>::Target = devlib_wayland::Surface<W>
+pub fn devlib_wayland::Window<W>::deref(&self) -> &devlib_wayland::Surface<W>
+impl<W: worldports::world::World> core::ops::drop::Drop for devlib_wayland::Window<W>
+pub fn devlib_wayland::Window<W>::drop(&mut self)
+pub struct devlib_wayland::WindowSpec
+pub devlib_wayland::WindowSpec::app: alloc::string::String
+pub devlib_wayland::WindowSpec::bar: devlib_wayland::Bar
+pub devlib_wayland::WindowSpec::limits: devlib_wayland::Limits
+pub devlib_wayland::WindowSpec::size: devlib_wayland::Size
+pub devlib_wayland::WindowSpec::title: alloc::string::String
+impl devlib_wayland::WindowSpec
+pub fn devlib_wayland::WindowSpec::bar(self, devlib_wayland::Bar) -> Self
+pub fn devlib_wayland::WindowSpec::limits(self, devlib_wayland::Limits) -> Self
+pub fn devlib_wayland::WindowSpec::new(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>, devlib_wayland::Size) -> Self
+pub struct devlib_wayland::WorldError
+impl devlib_wayland::WorldError
+pub fn devlib_wayland::WorldError::call(&self) -> &'static str
+pub fn devlib_wayland::WorldError::error(&self) -> &core::io::error::Error
+pub const devlib_wayland::FDS_PER_CALL: usize
+pub fn devlib_wayland::status<W: worldports::world::World>(&W) -> core::option::Option<std::path::PathBuf>

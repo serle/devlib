@@ -1,0 +1,11 @@
+error: unknown key `floor`; expected one of library, requires, per_handle
+ --> tests/cf/errors_together.rs:2:46
+  |
+2 | #[devlib::table(library = devlib_dpdk::Dpdk, floor = 2511)]
+  |                                              ^^^^^
+
+error: #[devlib::table] goes on a struct with named entries, each named as its C symbol
+ --> tests/cf/errors_together.rs:3:8
+  |
+3 | struct T(unsafe extern "C" fn() -> *const u8);
+  |        ^

@@ -1,0 +1,22 @@
+# The loom model of a controller's reset epoch (`devlib_spdk`'s `resets.rs`): a crate of its own,
+# outside the workspace, so that loom is in no build of the family. It compiles the module's own
+# source, which uses nothing but atomics.
+#
+#   RUSTFLAGS="--cfg loom" cargo test --release
+[package]
+name = "devlib-spdk-resets-loom"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+loom = "0.7"
+
+[lints.rust]
+unexpected_cfgs = { level = "allow", check-cfg = ["cfg(loom)"] }
+
+[workspace]

@@ -1,0 +1,19 @@
+error[E0277]: `Mine` is not a library devlib declares
+ --> tests/cf/not_a_library.rs:4:27
+  |
+4 | #[devlib::table(library = Mine)]
+  |                           ^^^^ not a devlib library
+  |
+help: the trait `Library` is not implemented for `Mine`
+ --> tests/cf/not_a_library.rs:3:1
+  |
+3 | struct Mine;
+  | ^^^^^^^^^^^
+  = note: a table's `library = …` names a library type a family's crate declares (`devlib_cuda::Cuda`, `devlib_ibverbs::Ibverbs`, …)
+note: required by a bound in `devlib::__private::Table::Library`
+ --> src/table.rs
+  |
+  | pub trait Table {
+  |     /// The library the table resolves against.
+  |     type Library: Library;
+  |                   ^^^^^^^ required by this bound in `Table::Library`

@@ -1,0 +1,5 @@
+error: a table takes no generic parameters: its entries are one library's C symbols
+ --> tests/cf/generic_table.rs:3:9
+  |
+3 | struct T<F: Copy> { rte_version: F }
+  |         ^^^^^^^^^

@@ -1,0 +1,19 @@
+error[E0080]: evaluation panicked: only an entry asked of a getter that takes a version takes #[devlib(since = …)]
+ --> tests/cf/since_on_named_library.rs:5:22
+  |
+5 |     #[devlib(since = Version::release("25.11"))]
+  |                      ^^^^^^^ evaluation of `_` failed inside this call
+  |
+note: inside `check_since`
+ --> $RUST/core/src/panic.rs
+  |
+  |           $crate::panicking::panic_fmt($crate::const_format_args!($($t)+));
+  |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the failure occurred here
+  |
+ ::: src/decl/mod.rs
+  |
+  | /     assert!(
+  | |         asked || since.is_none(),
+  | |         "only an entry asked of a getter that takes a version takes #[devlib(since = …)]"
+  | |     );
+  | |_____- in this macro invocation

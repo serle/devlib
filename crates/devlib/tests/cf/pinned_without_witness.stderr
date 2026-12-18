@@ -1,0 +1,24 @@
+error[E0080]: evaluation panicked: a pinned version gives no probe: the first soname names a witness of its own
+ --> tests/cf/pinned_without_witness.rs:2:1
+  |
+2 | / devlib::library! {
+3 | |     name: Block,
+4 | |     sonames: ["libblock.so.4"],
+5 | |     version: { pinned: "4.2" },
+6 | |     compare: report,
+7 | | }
+  | |_^ evaluation of `_` failed inside this call
+  |
+note: inside `check_declaration`
+ --> $RUST/core/src/panic.rs
+  |
+  |           $crate::panicking::panic_fmt($crate::const_format_args!($($t)+));
+  |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the failure occurred here
+  |
+ ::: src/decl/mod.rs
+  |
+  | /         assert!(
+  | |             d.sonames[0].witness.is_some() && d.sonames[0].version.is_none(),
+  | |             "a pinned version gives no probe: the first soname names a witness of its own"
+  | |         );
+  | |_________- in this macro invocation

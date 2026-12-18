@@ -1,0 +1,6 @@
+# One dated nightly: the committed objects are the bytes this compiler writes, and
+# `../build.sh --check` compares a rebuild with them.
+[toolchain]
+channel = "nightly-2026-11-24"
+profile = "minimal"
+components = ["rust-src", "llvm-tools"]

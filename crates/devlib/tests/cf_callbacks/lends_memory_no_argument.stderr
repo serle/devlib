@@ -1,0 +1,5 @@
+error: `memory` names `payload`, which is no argument of `acme_submit`
+  --> tests/cf_callbacks/lends_memory_no_argument.rs:15:31
+   |
+15 |             lends: { memory: [payload], until: calls_back, refused: handed_back },
+   |                               ^^^^^^^

@@ -1,0 +1,5 @@
+error: key `library` is given twice; each key is given once
+ --> tests/cf/duplicate_key.rs:2:46
+  |
+2 | #[devlib::table(library = devlib_dpdk::Dpdk, library = devlib_doca::Doca)]
+  |                                              ^^^^^^^

@@ -1,0 +1,8 @@
+pub mod devlib_doca
+pub enum devlib_doca::Doca
+impl devlib_doca::Doca
+pub fn devlib_doca::Doca::open(&impl worldports::world::World) -> core::result::Result<&'static devlib::binding::Binding<Self>, devlib::error::LoadError>
+pub fn devlib_doca::Doca::open_by(&impl worldports::world::World, worldports::clock::timestamp::Timestamp) -> core::result::Result<&'static devlib::binding::Binding<Self>, devlib::error::LoadError>
+impl devlib::binding::Library for devlib_doca::Doca
+impl devlib::binding::sealed::Sealed for devlib_doca::Doca
+pub fn devlib_doca::status(&impl worldports::world::World) -> devlib::report::Status

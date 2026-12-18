@@ -1,0 +1,5 @@
+error: `delivery: deferred`: `delivery` is `inline` or `polled` or `concurrent`
+ --> tests/cf_callbacks/delivery_made_up.rs:7:53
+  |
+7 |         Queue: { handle: abi::acme_queue, delivery: deferred, thread: caller, at_destroy: runs, inside: [acme_submit] },
+  |                                                     ^^^^^^^^

@@ -1,0 +1,20 @@
+error[E0277]: the trait bound `devlib::__private::fixtures::lease::Pair<'_, u32, devlib::lease::Inline<for<'a, 'b> fn(u32, devlib::lease::Status, &'a mut devlib::__private::fixtures::lease::Within<'b, u32, 8>)>, 8>: devlib::lease::Yields<()>` is not satisfied
+ --> tests/cf_lease/17_polled_code_given_inline.rs:9:11
+  |
+9 |     drain(&mut pair); }
+  |     ----- ^^^^^^^^^ unsatisfied trait bound
+  |     |
+  |     required by a bound introduced by this call
+  |
+help: the trait `devlib::lease::Yields<()>` is not implemented for `Pair<'_, u32, devlib::lease::Inline<for<'a, 'b> fn(u32, devlib::lease::Status, &'a mut devlib::__private::fixtures::lease::Within<'b, u32, 8>)>, 8>`
+      but it is implemented for `Pair<'_, u32, Polled, _>`
+ --> src/fixtures/lease/pair.rs
+  |
+  | impl<T, const N: usize> Yields<()> for Pair<'_, T, Polled, N> {
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  = help: for that trait implementation, expected `Polled`, found `devlib::lease::Inline<for<'a, 'b> fn(u32, devlib::lease::Status, &'a mut devlib::__private::fixtures::lease::Within<'b, u32, 8>)>`
+note: required by a bound in `drain`
+ --> tests/cf_lease/17_polled_code_given_inline.rs:6:13
+  |
+6 | fn drain<P: Yields<()>>(p: &mut P) { while p.next().is_some() {} }
+  |             ^^^^^^^^^^ required by this bound in `drain`

@@ -1,0 +1,15 @@
+[package]
+name = "app"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[features]
+# Links beta for a function that never touches its table: its rows count all the same.
+beta = ["dep:beta"]
+
+[dependencies]
+alpha = { path = "../alpha" }
+beta = { path = "../beta", optional = true }
+devlib.workspace = true
+worldports-host.workspace = true

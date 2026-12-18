@@ -1,0 +1,5 @@
+error: `with: buf` is the callback, an argument whose type is one of the family's `abi!` function types (`cb_fn: abi::acme_done`, or `Option<..>` of one); this argument is written as another kind of type
+  --> tests/cf_callbacks/with_no_function_type.rs:12:75
+   |
+12 | ...   signature: unsafe extern "C" fn(q: *mut abi::acme_queue, buf: *mut c_void, cb_fn: abi::acme_done, cb_arg: *mut c_void) -> c_int,
+   |                                                                     ^

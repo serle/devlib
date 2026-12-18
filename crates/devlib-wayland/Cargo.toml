@@ -1,0 +1,43 @@
+[package]
+name = "devlib-wayland"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "A Wayland client for devlib: windows that show images held in device memory, with explicit sync and the time each was shown"
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+documentation = "https://docs.rs/devlib-wayland"
+keywords = ["wayland", "dma-buf", "gpu", "window", "linux"]
+categories = ["gui", "os::linux-apis"]
+include = ["src/**", "tests/protocols/**", "README.md", "LICENSE-*", "NOTICE"]
+
+# No `links` key and no build script: a protocol is spoken here, and no library is opened.
+
+[target.'cfg(target_os = "linux")'.dependencies]
+devlib = { path = "../devlib", version = "0.1.0" }
+worldports = { git = "https://github.com/serle/worldports" }
+
+# The error types' `Display` and `Error`.
+[dependencies]
+thiserror = "2"
+
+[features]
+# The tests that talk to the running compositor.
+test_hw = []
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+# By path for the same reason as above; `test_util` is what gives a test's world its observer.
+worldports-host = { git = "https://github.com/serle/worldports", features = ["test_util"] }
+devlib = { path = "../devlib", features = ["test_util"] }
+# Reads the protocols' own XML, which the declarations are compared with.
+libc = "0.2.191"
+roxmltree = "0.21"
+
+[[test]]
+name = "session_quiet"
+required-features = ["test_hw"]

@@ -1,0 +1,13 @@
+devlib-vulkan
+
+This crate declares the Vulkan loader's commands and C types for devlib. It links no Vulkan
+code: the loader is opened at run time.
+
+Its rows and C types are transcribed from the Vulkan registry, vk.xml 1.4.341, which is
+offered under Apache-2.0 OR MIT. The transcribed files (src/abi/*.rs and src/catalogue.rs)
+carry the SPDX line `Apache-2.0 OR MIT` and the registry's copyright line:
+
+  vk.xml               Copyright 2015-2026 The Khronos Group Inc.
+
+The licence texts are in LICENSES/Apache-2.0.txt and LICENSES/MIT.txt. The installed headers
+(vulkan_core.h, Apache-2.0 only) are not transcribed: the tests only compare against them.

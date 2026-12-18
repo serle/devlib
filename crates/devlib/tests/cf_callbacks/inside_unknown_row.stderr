@@ -1,0 +1,5 @@
+error: `inside` names `acme_cancel`, which is no row of this catalogue
+ --> tests/cf_callbacks/inside_unknown_row.rs:7:104
+  |
+7 |         Queue: { handle: abi::acme_queue, delivery: inline, thread: caller, at_destroy: runs, inside: [acme_cancel] },
+  |                                                                                                        ^^^^^^^^^^^

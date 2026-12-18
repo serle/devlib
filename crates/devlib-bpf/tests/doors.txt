@@ -1,0 +1,36 @@
+# Where libbpf 1.6.3 calls the program's callbacks, read from its source: the list behind each
+# row's `dispatches:` in the catalogue. `tests/doors.rs` compares it with the installed source.
+#
+# door  <owner> | <row> | <file>:<line> | <text on that line>
+#   The row can run the owner's callbacks, because its code reaches this line.
+# calls <callback type> | <pattern> [| <pattern> ..]
+#   Every spelling by which the library calls a function of this type.
+# sites <pattern> | <file> | <every line of the file that holds the pattern>
+#   Every place a pattern appears, in every file under `scope`. A line that moves, comes or
+#   goes, in a listed file or in one that had none, fails the lane: read the new place, and
+#   say which rows reach it.
+# scope <directory> ..
+#   The directories of the source that are searched, every .c and .h file under them.
+
+# A record's callback (ring_buffer_sample_fn) is called in one place, ringbuf_process_ring.
+sites ->sample_cb( | src/libbpf.c | 13641
+sites ->sample_cb( | src/ringbuf.c | 261
+# Who calls that: the two rows of the catalogue, and three functions it does not declare
+# (ring_buffer__consume_n at 296, ring__consume_n at 411, which ring__consume calls). The
+# first line is the function's own definition, and 376 a comment that names it.
+sites ringbuf_process_ring( | src/ringbuf.c | 235 296 321 350 376 411
+
+door RingBuffer | ring_buffer__consume | src/ringbuf.c:321 | ringbuf_process_ring(ring, INT_MAX)
+door RingBuffer | ring_buffer__poll | src/ringbuf.c:350 | ringbuf_process_ring(ring, INT_MAX)
+
+# The free unmaps each ring and calls nothing of the program's: `dispatches: none`.
+sites ringbuf_free_ring( | src/ringbuf.c | 61 169 181
+
+# The printer (libbpf_print_fn_t) is called in one place, libbpf_print, which any function of
+# the library may reach: it belongs to no owner, and its row says `runs_in: call`.
+sites print_fn(level, format, args) | src/libbpf.c | 289
+
+# The directories searched, and how each callback type the catalogue declares is called.
+scope src
+calls libbpf_print_fn_t | print_fn(level, format, args)
+calls ring_buffer_sample_fn | ->sample_cb(

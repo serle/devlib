@@ -1,0 +1,5 @@
+error: #[devlib::table] goes on a struct with named entries, each named as its C symbol
+ --> tests/cf/tuple_table.rs:3:8
+  |
+3 | struct T(unsafe extern "C" fn() -> *const u8);
+  |        ^

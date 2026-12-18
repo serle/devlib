@@ -1,0 +1,7 @@
+error[E0599]: no method named `next` found for struct `devlib::__private::fixtures::lease::Blocks<devlib::__private::fixtures::lease::Pair<'_, u32, devlib::lease::Inline<for<'a, 'b> fn(u32, devlib::lease::Status, &'a mut devlib::__private::fixtures::lease::Within<'b, u32, 8>)>, 8>, devlib::lease::Inline<for<'a, 'b> fn(u32, devlib::lease::Status, &'a mut devlib::__private::fixtures::lease::Within<'b, u32, 8>)>>` in the current scope
+ --> tests/cf_lease/19_polled_stage_op_on_inline_stage.rs:8:20
+  |
+8 |     let _ = blocks.next(); }
+  |                    ^^^^ method not found in `devlib::__private::fixtures::lease::Blocks<devlib::__private::fixtures::lease::Pair<'_, u32, devlib::lease::Inline<for<'a, 'b> fn(u32, devlib::lease::Status, &'a mut devlib::__private::fixtures::lease::Within<'b, u32, 8>)>, 8>, devlib::lease::Inline<for<'a, 'b> fn(u32, devlib::lease::Status, &'a mut devlib::__private::fixtures::lease::Within<'b, u32, 8>)>>`
+  |
+  = note: the method was found for `devlib::__private::fixtures::lease::Blocks<P, Polled>`

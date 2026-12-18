@@ -1,0 +1,5 @@
+error: `per_handle` names the handle's type: `per_handle(handle = *mut abi::ibv_context)`
+ --> tests/cf/per_handle_without_handle.rs:2:63
+  |
+2 | #[devlib::table(library = devlib_ibverbs::Ibverbs, per_handle(context = u32))]
+  |                                                               ^^^^^^^

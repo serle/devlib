@@ -1,0 +1,12 @@
+error[E0505]: cannot move out of `c` because it is borrowed
+  --> tests/cf_lease/12_parent_detached_first.rs:9:5
+   |
+ 6 | fn main() { let c = Controller::attach(); let s = Leases::<u32, 8>::new();
+   |                 - binding `c` declared here
+ 7 |     let mut h = |_: u32, _: Status, _: &mut W8| {};
+ 8 |     let mut pair = Pair::new(&c, s, 64);
+   |                              -- borrow of `c` occurs here
+ 9 |     c.detach();                 // the parent, while the pair lives
+   |     ^ move out of `c` occurs here
+10 |     pair.poll(0, &mut h); }
+   |     ---- borrow later used here

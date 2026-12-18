@@ -1,0 +1,704 @@
+pub mod devlib
+pub use devlib::abi
+pub use devlib::catalogue
+pub use devlib::library
+pub use devlib::table
+pub mod devlib::abi
+pub enum devlib::abi::AtDestroy
+pub devlib::abi::AtDestroy::Later
+pub devlib::abi::AtDestroy::Never
+pub devlib::abi::AtDestroy::Runs
+pub enum devlib::abi::RunsIn
+pub devlib::abi::RunsIn::AnyCall
+pub devlib::abi::RunsIn::Call
+pub devlib::abi::RunsIn::LibraryThread
+pub devlib::abi::RunsIn::Owner(&'static str)
+pub enum devlib::abi::Shape
+pub devlib::abi::Shape::CallerThread
+pub devlib::abi::Shape::LibraryThread
+pub devlib::abi::Shape::Queue
+pub enum devlib::abi::Taken
+pub devlib::abi::Taken::Always
+pub devlib::abi::Taken::Never
+pub devlib::abi::Taken::Success
+pub devlib::abi::Taken::Varies
+pub enum devlib::abi::Times
+pub devlib::abi::Times::AtMostOnce
+pub devlib::abi::Times::Many
+pub devlib::abi::Times::Once
+pub enum devlib::abi::Until
+pub devlib::abi::Until::CallsBack
+pub devlib::abi::Until::Row
+pub devlib::abi::Until::Row::place: &'static str
+pub devlib::abi::Until::Row::row: &'static str
+pub struct devlib::abi::Callback
+pub devlib::abi::Callback::args: &'static [&'static str]
+pub devlib::abi::Callback::name: &'static str
+pub devlib::abi::Callback::returned: &'static str
+pub struct devlib::abi::CallsBack
+pub devlib::abi::CallsBack::context: core::option::Option<&'static str>
+pub devlib::abi::CallsBack::runs_in: devlib::abi::RunsIn
+pub devlib::abi::CallsBack::times: devlib::abi::Times
+pub devlib::abi::CallsBack::with: &'static str
+pub struct devlib::abi::Dispatcher
+pub devlib::abi::Dispatcher::at_destroy: devlib::abi::AtDestroy
+pub devlib::abi::Dispatcher::delivery: devlib::abi::Shape
+pub devlib::abi::Dispatcher::handles: &'static [&'static str]
+pub devlib::abi::Dispatcher::inside: &'static [&'static str]
+pub devlib::abi::Dispatcher::name: &'static str
+pub struct devlib::abi::Lends
+pub devlib::abi::Lends::context: core::option::Option<&'static str>
+pub devlib::abi::Lends::handed_back: bool
+pub devlib::abi::Lends::memory: &'static [&'static str]
+pub devlib::abi::Lends::until: devlib::abi::Until
+pub struct devlib::abi::Prototype
+pub devlib::abi::Prototype::args: &'static [&'static str]
+pub devlib::abi::Prototype::calls_back: core::option::Option<devlib::abi::CallsBack>
+pub devlib::abi::Prototype::dispatches: core::option::Option<&'static [&'static str]>
+pub devlib::abi::Prototype::documented: bool
+pub devlib::abi::Prototype::lends: core::option::Option<devlib::abi::Lends>
+pub devlib::abi::Prototype::moves_ownership: bool
+pub devlib::abi::Prototype::name: &'static str
+pub devlib::abi::Prototype::returned: &'static str
+pub devlib::abi::Prototype::slot: core::option::Option<(&'static str, &'static str)>
+pub devlib::abi::Prototype::takes: core::option::Option<devlib::abi::Takes>
+pub devlib::abi::Prototype::undoes: bool
+pub struct devlib::abi::Takes
+pub devlib::abi::Takes::arg: usize
+pub devlib::abi::Takes::place: &'static str
+pub devlib::abi::Takes::when: devlib::abi::Taken
+pub struct devlib::abi::Type
+pub devlib::abi::Type::c: &'static str
+pub devlib::abi::Type::constants: &'static [(&'static str, i128)]
+pub devlib::abi::Type::fields: &'static [(&'static str, usize, core::option::Option<usize>)]
+pub devlib::abi::Type::layout: core::option::Option<(usize, usize)>
+pub devlib::abi::Type::rust: &'static str
+pub fn devlib::abi::callbacks(&[&str], &[devlib::abi::Type], &[(&str, &str)], &[devlib::abi::Callback]) -> alloc::string::String
+pub fn devlib::abi::facts(&[devlib::abi::Type]) -> alloc::string::String
+pub fn devlib::abi::probe(&[&str], &[devlib::abi::Type]) -> alloc::string::String
+pub fn devlib::abi::prototypes(&[&str], &[devlib::abi::Type], &[(&str, &str)], &[devlib::abi::Prototype]) -> alloc::string::String
+pub mod devlib::decl
+pub mod devlib::decl::call
+pub trait devlib::decl::call::Ask
+pub type devlib::decl::call::Ask::Handle: worldports::world::library::Handle
+pub type devlib::decl::call::Ask::Returned
+pub unsafe fn devlib::decl::call::Ask::ask<C, W>(&W, core::ptr::non_null::NonNull<core::ffi::c_void>, *mut core::ffi::c_void, &core::ffi::c_str::CStr, devlib::Version) -> core::result::Result<core::option::Option<core::ptr::non_null::NonNull<core::ffi::c_void>>, devlib::LoadError> where C: worldports::world::library::LibraryCall<Handle = Self::Handle, Returned = Self::Returned, Failsworldports::world::library::Stateless>, W: worldports::world::World
+pub fn devlib::decl::call::failed<C>(&<C as worldports::world::library::LibraryCall>::Returned) -> core::result::Result<(), devlib::LoadError> where C: worldports::world::library::LibraryCall<Failsworldports::world::library::Stateless>
+pub mod devlib::decl::read
+pub enum devlib::decl::read::dotted
+impl devlib::decl::read::Reader for devlib::decl::read::dotted
+pub type devlib::decl::read::dotted::Returned = *const i8
+pub const devlib::decl::read::dotted::SHAPE: devlib::Version
+pub unsafe fn devlib::decl::read::dotted::read<C, W>(&W, core::ptr::non_null::NonNull<core::ffi::c_void>) -> core::result::Result<devlib::Version, devlib::LoadError> where C: worldports::world::library::LibraryCall<Handle = (), Returned = *const core::ffi::primitives::c_char, Failsworldports::world::library::Stateless>, W: worldports::world::World
+pub enum devlib::decl::read::major_minor
+impl devlib::decl::read::PairReader for devlib::decl::read::major_minor
+pub type devlib::decl::read::major_minor::Returned = u32
+pub const devlib::decl::read::major_minor::SHAPE: devlib::Version
+pub unsafe fn devlib::decl::read::major_minor::read<C0, C1, W>(&W, core::ptr::non_null::NonNull<core::ffi::c_void>, core::ptr::non_null::NonNull<core::ffi::c_void>) -> core::result::Result<devlib::Version, devlib::LoadError> where C0: worldports::world::library::LibraryCall<Handle = (), Returned = core::ffi::primitives::c_uint, Failsworldports::world::library::Stateless>, C1: worldports::world::library::LibraryCall<Handle = (), Returned = core::ffi::primitives::c_uint, Failsworldports::world::library::Stateless>, W: worldports::world::World
+pub enum devlib::decl::read::out_int
+impl devlib::decl::read::Reader for devlib::decl::read::out_int
+pub type devlib::decl::read::out_int::Returned = i32
+pub const devlib::decl::read::out_int::SHAPE: devlib::Version
+pub unsafe fn devlib::decl::read::out_int::read<C, W>(&W, core::ptr::non_null::NonNull<core::ffi::c_void>) -> core::result::Result<devlib::Version, devlib::LoadError> where C: worldports::world::library::LibraryCall<Handle = (), Returned = core::ffi::primitives::c_int, Failsworldports::world::library::Stateless>, W: worldports::world::World
+pub enum devlib::decl::read::out_triple
+impl devlib::decl::read::Reader for devlib::decl::read::out_triple
+pub type devlib::decl::read::out_triple::Returned = ()
+pub const devlib::decl::read::out_triple::SHAPE: devlib::Version
+pub unsafe fn devlib::decl::read::out_triple::read<C, W>(&W, core::ptr::non_null::NonNull<core::ffi::c_void>) -> core::result::Result<devlib::Version, devlib::LoadError> where C: worldports::world::library::LibraryCall<Handle = (), Returned = (), Failsworldports::world::library::Stateless>, W: worldports::world::World
+pub const devlib::decl::read::UNREAD: devlib::LoadError
+pub trait devlib::decl::read::PairReader
+pub type devlib::decl::read::PairReader::Returned
+pub const devlib::decl::read::PairReader::SHAPE: devlib::Version
+pub unsafe fn devlib::decl::read::PairReader::read<C0, C1, W>(&W, core::ptr::non_null::NonNull<core::ffi::c_void>, core::ptr::non_null::NonNull<core::ffi::c_void>) -> core::result::Result<devlib::Version, devlib::LoadError> where C0: worldports::world::library::LibraryCall<Handle = (), Returned = Self::Returned, Failsworldports::world::library::Stateless>, C1: worldports::world::library::LibraryCall<Handle = (), Returned = Self::Returned, Failsworldports::world::library::Stateless>, W: worldports::world::World
+impl devlib::decl::read::PairReader for devlib::decl::read::major_minor
+pub type devlib::decl::read::major_minor::Returned = u32
+pub const devlib::decl::read::major_minor::SHAPE: devlib::Version
+pub unsafe fn devlib::decl::read::major_minor::read<C0, C1, W>(&W, core::ptr::non_null::NonNull<core::ffi::c_void>, core::ptr::non_null::NonNull<core::ffi::c_void>) -> core::result::Result<devlib::Version, devlib::LoadError> where C0: worldports::world::library::LibraryCall<Handle = (), Returned = core::ffi::primitives::c_uint, Failsworldports::world::library::Stateless>, C1: worldports::world::library::LibraryCall<Handle = (), Returned = core::ffi::primitives::c_uint, Failsworldports::world::library::Stateless>, W: worldports::world::World
+pub trait devlib::decl::read::Reader
+pub type devlib::decl::read::Reader::Returned
+pub const devlib::decl::read::Reader::SHAPE: devlib::Version
+pub unsafe fn devlib::decl::read::Reader::read<C, W>(&W, core::ptr::non_null::NonNull<core::ffi::c_void>) -> core::result::Result<devlib::Version, devlib::LoadError> where C: worldports::world::library::LibraryCall<Handle = (), Returned = Self::Returned, Failsworldports::world::library::Stateless>, W: worldports::world::World
+impl devlib::decl::read::Reader for devlib::decl::read::dotted
+pub type devlib::decl::read::dotted::Returned = *const i8
+pub const devlib::decl::read::dotted::SHAPE: devlib::Version
+pub unsafe fn devlib::decl::read::dotted::read<C, W>(&W, core::ptr::non_null::NonNull<core::ffi::c_void>) -> core::result::Result<devlib::Version, devlib::LoadError> where C: worldports::world::library::LibraryCall<Handle = (), Returned = *const core::ffi::primitives::c_char, Failsworldports::world::library::Stateless>, W: worldports::world::World
+impl devlib::decl::read::Reader for devlib::decl::read::out_int
+pub type devlib::decl::read::out_int::Returned = i32
+pub const devlib::decl::read::out_int::SHAPE: devlib::Version
+pub unsafe fn devlib::decl::read::out_int::read<C, W>(&W, core::ptr::non_null::NonNull<core::ffi::c_void>) -> core::result::Result<devlib::Version, devlib::LoadError> where C: worldports::world::library::LibraryCall<Handle = (), Returned = core::ffi::primitives::c_int, Failsworldports::world::library::Stateless>, W: worldports::world::World
+impl devlib::decl::read::Reader for devlib::decl::read::out_triple
+pub type devlib::decl::read::out_triple::Returned = ()
+pub const devlib::decl::read::out_triple::SHAPE: devlib::Version
+pub unsafe fn devlib::decl::read::out_triple::read<C, W>(&W, core::ptr::non_null::NonNull<core::ffi::c_void>) -> core::result::Result<devlib::Version, devlib::LoadError> where C: worldports::world::library::LibraryCall<Handle = (), Returned = (), Failsworldports::world::library::Stateless>, W: worldports::world::World
+pub enum devlib::decl::Comparison
+pub devlib::decl::Comparison::Line
+pub devlib::decl::Comparison::Line::major: u32
+pub devlib::decl::Comparison::Line::minor: u32
+pub devlib::decl::Comparison::Match
+pub devlib::decl::Comparison::Match::expected: fn() -> core::result::Result<devlib::Version, devlib::LoadError>
+pub devlib::decl::Comparison::Minimum
+pub devlib::decl::Comparison::Report
+pub enum devlib::decl::Resolution
+pub devlib::decl::Resolution::Dlsym
+pub devlib::decl::Resolution::Dlvsym
+pub devlib::decl::Resolution::Getter
+pub devlib::decl::Resolution::Getter::symbol: &'static core::ffi::c_str::CStr
+pub devlib::decl::Resolution::Getter::takes_version: bool
+pub enum devlib::decl::Source
+pub devlib::decl::Source::Function
+pub devlib::decl::Source::Function::shape: devlib::Version
+pub devlib::decl::Source::Function::symbol: &'static core::ffi::c_str::CStr
+pub devlib::decl::Source::Node
+pub devlib::decl::Source::Node::nodes: &'static [devlib::decl::Node]
+pub devlib::decl::Source::Node::release: core::option::Option<devlib::decl::FileName>
+pub devlib::decl::Source::Pair
+pub devlib::decl::Source::Pair::shape: devlib::Version
+pub devlib::decl::Source::Pair::symbols: [&'static core::ffi::c_str::CStr; 2]
+pub devlib::decl::Source::Pinned
+pub devlib::decl::Source::Pinned::release: devlib::Version
+pub struct devlib::decl::Declaration
+pub struct devlib::decl::FileName
+pub devlib::decl::FileName::part: usize
+pub struct devlib::decl::Need
+pub devlib::decl::Need::name: &'static core::ffi::c_str::CStr
+pub devlib::decl::Need::optional: bool
+impl devlib::decl::Need
+pub const fn devlib::decl::Need::named(&'static core::ffi::c_str::CStr) -> Self
+pub const fn devlib::decl::Need::optional(self) -> Self
+pub struct devlib::decl::Node
+pub devlib::decl::Node::node: &'static str
+pub devlib::decl::Node::witness: &'static core::ffi::c_str::CStr
+pub struct devlib::decl::Soname
+pub devlib::decl::Soname::name: &'static core::ffi::c_str::CStr
+pub devlib::decl::Soname::version: core::option::Option<&'static core::ffi::c_str::CStr>
+pub devlib::decl::Soname::witness: core::option::Option<&'static core::ffi::c_str::CStr>
+impl devlib::decl::Soname
+pub const fn devlib::decl::Soname::named(&'static core::ffi::c_str::CStr) -> Self
+pub const fn devlib::decl::Soname::version(self, &'static core::ffi::c_str::CStr) -> Self
+pub const fn devlib::decl::Soname::witness(self, &'static core::ffi::c_str::CStr) -> Self
+pub const fn devlib::decl::check_declaration(&devlib::decl::Declaration)
+pub const fn devlib::decl::check_entry(&devlib::decl::Declaration, &[&'static str], core::option::Option<devlib::Version>)
+pub const fn devlib::decl::check_getter_version(&devlib::decl::Declaration, core::option::Option<devlib::Version>, usize)
+pub const fn devlib::decl::check_row(&devlib::decl::Declaration, devlib::Version)
+pub const fn devlib::decl::check_since(&devlib::decl::Declaration, core::option::Option<devlib::Version>, core::option::Option<devlib::Version>)
+pub const fn devlib::decl::check_table(&devlib::decl::Declaration)
+pub const fn devlib::decl::name<L: devlib::Library>() -> &'static str
+pub const fn devlib::decl::table_version(&devlib::decl::Declaration, &[devlib::Version]) -> core::option::Option<devlib::Version>
+pub mod devlib::errno
+pub const devlib::errno::ALL: &[(&str, core::num::nonzero::NonZeroI32)]
+pub const devlib::errno::E2BIG: core::num::nonzero::NonZeroI32
+pub const devlib::errno::EACCES: core::num::nonzero::NonZeroI32
+pub const devlib::errno::EADDRINUSE: core::num::nonzero::NonZeroI32
+pub const devlib::errno::EADDRNOTAVAIL: core::num::nonzero::NonZeroI32
+pub const devlib::errno::EAFNOSUPPORT: core::num::nonzero::NonZeroI32
+pub const devlib::errno::EAGAIN: core::num::nonzero::NonZeroI32
+pub const devlib::errno::EALREADY: core::num::nonzero::NonZeroI32
+pub const devlib::errno::EBADF: core::num::nonzero::NonZeroI32
+pub const devlib::errno::EBUSY: core::num::nonzero::NonZeroI32
+pub const devlib::errno::ECANCELED: core::num::nonzero::NonZeroI32
+pub const devlib::errno::ECHILD: core::num::nonzero::NonZeroI32
+pub const devlib::errno::ECONNABORTED: core::num::nonzero::NonZeroI32
+pub const devlib::errno::ECONNREFUSED: core::num::nonzero::NonZeroI32
+pub const devlib::errno::ECONNRESET: core::num::nonzero::NonZeroI32
+pub const devlib::errno::EDEADLK: core::num::nonzero::NonZeroI32
+pub const devlib::errno::EDOM: core::num::nonzero::NonZeroI32
+pub const devlib::errno::EEXIST: core::num::nonzero::NonZeroI32
+pub const devlib::errno::EFAULT: core::num::nonzero::NonZeroI32
+pub const devlib::errno::EFBIG: core::num::nonzero::NonZeroI32
+pub const devlib::errno::EHOSTUNREACH: core::num::nonzero::NonZeroI32
+pub const devlib::errno::EINPROGRESS: core::num::nonzero::NonZeroI32
+pub const devlib::errno::EINTR: core::num::nonzero::NonZeroI32
+pub const devlib::errno::EINVAL: core::num::nonzero::NonZeroI32
+pub const devlib::errno::EIO: core::num::nonzero::NonZeroI32
+pub const devlib::errno::EISCONN: core::num::nonzero::NonZeroI32
+pub const devlib::errno::EISDIR: core::num::nonzero::NonZeroI32
+pub const devlib::errno::EMFILE: core::num::nonzero::NonZeroI32
+pub const devlib::errno::EMSGSIZE: core::num::nonzero::NonZeroI32
+pub const devlib::errno::ENAMETOOLONG: core::num::nonzero::NonZeroI32
+pub const devlib::errno::ENETDOWN: core::num::nonzero::NonZeroI32
+pub const devlib::errno::ENETUNREACH: core::num::nonzero::NonZeroI32
+pub const devlib::errno::ENFILE: core::num::nonzero::NonZeroI32
+pub const devlib::errno::ENOBUFS: core::num::nonzero::NonZeroI32
+pub const devlib::errno::ENODATA: core::num::nonzero::NonZeroI32
+pub const devlib::errno::ENODEV: core::num::nonzero::NonZeroI32
+pub const devlib::errno::ENOENT: core::num::nonzero::NonZeroI32
+pub const devlib::errno::ENOEXEC: core::num::nonzero::NonZeroI32
+pub const devlib::errno::ENOMEM: core::num::nonzero::NonZeroI32
+pub const devlib::errno::ENOSPC: core::num::nonzero::NonZeroI32
+pub const devlib::errno::ENOSYS: core::num::nonzero::NonZeroI32
+pub const devlib::errno::ENOTCONN: core::num::nonzero::NonZeroI32
+pub const devlib::errno::ENOTDIR: core::num::nonzero::NonZeroI32
+pub const devlib::errno::ENOTEMPTY: core::num::nonzero::NonZeroI32
+pub const devlib::errno::ENOTTY: core::num::nonzero::NonZeroI32
+pub const devlib::errno::ENXIO: core::num::nonzero::NonZeroI32
+pub const devlib::errno::EOPNOTSUPP: core::num::nonzero::NonZeroI32
+pub const devlib::errno::EOVERFLOW: core::num::nonzero::NonZeroI32
+pub const devlib::errno::EPERM: core::num::nonzero::NonZeroI32
+pub const devlib::errno::EPIPE: core::num::nonzero::NonZeroI32
+pub const devlib::errno::EPROTO: core::num::nonzero::NonZeroI32
+pub const devlib::errno::EPROTONOSUPPORT: core::num::nonzero::NonZeroI32
+pub const devlib::errno::ERANGE: core::num::nonzero::NonZeroI32
+pub const devlib::errno::EROFS: core::num::nonzero::NonZeroI32
+pub const devlib::errno::ESPIPE: core::num::nonzero::NonZeroI32
+pub const devlib::errno::ESRCH: core::num::nonzero::NonZeroI32
+pub const devlib::errno::ESTALE: core::num::nonzero::NonZeroI32
+pub const devlib::errno::ETIME: core::num::nonzero::NonZeroI32
+pub const devlib::errno::ETIMEDOUT: core::num::nonzero::NonZeroI32
+pub const devlib::errno::EXDEV: core::num::nonzero::NonZeroI32
+pub mod devlib::fails
+pub struct devlib::fails::NegatedErrnoExcept<E>(_)
+impl<E: devlib::fails::Judged> worldports::world::library::Convention<i32> for devlib::fails::NegatedErrnoExcept<E>
+pub fn devlib::fails::NegatedErrnoExcept<E>::code(&self, &i32) -> core::option::Option<core::num::nonzero::NonZeroI32>
+pub fn devlib::fails::NegatedErrnoExcept<E>::fail(&self, core::num::nonzero::NonZeroI32) -> i32
+impl<E: devlib::fails::Judged> worldports::world::library::Convention<i64> for devlib::fails::NegatedErrnoExcept<E>
+pub fn devlib::fails::NegatedErrnoExcept<E>::code(&self, &i64) -> core::option::Option<core::num::nonzero::NonZeroI32>
+pub fn devlib::fails::NegatedErrnoExcept<E>::fail(&self, core::num::nonzero::NonZeroI32) -> i64
+impl<E> core::clone::Clone for devlib::fails::NegatedErrnoExcept<E>
+pub fn devlib::fails::NegatedErrnoExcept<E>::clone(&self) -> Self
+impl<E> core::default::Default for devlib::fails::NegatedErrnoExcept<E>
+pub fn devlib::fails::NegatedErrnoExcept<E>::default() -> Self
+impl<E> core::fmt::Debug for devlib::fails::NegatedErrnoExcept<E>
+pub fn devlib::fails::NegatedErrnoExcept<E>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<E> core::marker::Copy for devlib::fails::NegatedErrnoExcept<E>
+impl<E> worldports::world::library::Stateless for devlib::fails::NegatedErrnoExcept<E>
+pub struct devlib::fails::NegatedOrBare
+impl worldports::world::library::Convention<i32> for devlib::fails::NegatedOrBare
+pub fn devlib::fails::NegatedOrBare::code(&self, &i32) -> core::option::Option<core::num::nonzero::NonZeroI32>
+pub fn devlib::fails::NegatedOrBare::fail(&self, core::num::nonzero::NonZeroI32) -> i32
+impl worldports::world::library::Convention<i64> for devlib::fails::NegatedOrBare
+pub fn devlib::fails::NegatedOrBare::code(&self, &i64) -> core::option::Option<core::num::nonzero::NonZeroI32>
+pub fn devlib::fails::NegatedOrBare::fail(&self, core::num::nonzero::NonZeroI32) -> i64
+impl worldports::world::library::Stateless for devlib::fails::NegatedOrBare
+pub struct devlib::fails::Negative
+impl worldports::world::library::Stateless for devlib::fails::Negative
+impl<R: devlib::AsCode> worldports::world::library::Convention<R> for devlib::fails::Negative
+pub fn devlib::fails::Negative::code(&self, &R) -> core::option::Option<core::num::nonzero::NonZeroI32>
+pub fn devlib::fails::Negative::fail(&self, core::num::nonzero::NonZeroI32) -> R
+pub struct devlib::fails::Returned
+impl worldports::world::library::Stateless for devlib::fails::Returned
+impl<R: devlib::AsCode> worldports::world::library::Convention<R> for devlib::fails::Returned
+pub fn devlib::fails::Returned::code(&self, &R) -> core::option::Option<core::num::nonzero::NonZeroI32>
+pub fn devlib::fails::Returned::fail(&self, core::num::nonzero::NonZeroI32) -> R
+pub struct devlib::fails::ReturnedExcept<E>(_)
+impl<E: devlib::fails::Judged, R: devlib::AsCode> worldports::world::library::Convention<R> for devlib::fails::ReturnedExcept<E>
+pub fn devlib::fails::ReturnedExcept<E>::code(&self, &R) -> core::option::Option<core::num::nonzero::NonZeroI32>
+pub fn devlib::fails::ReturnedExcept<E>::fail(&self, core::num::nonzero::NonZeroI32) -> R
+impl<E> core::clone::Clone for devlib::fails::ReturnedExcept<E>
+pub fn devlib::fails::ReturnedExcept<E>::clone(&self) -> Self
+impl<E> core::default::Default for devlib::fails::ReturnedExcept<E>
+pub fn devlib::fails::ReturnedExcept<E>::default() -> Self
+impl<E> core::fmt::Debug for devlib::fails::ReturnedExcept<E>
+pub fn devlib::fails::ReturnedExcept<E>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<E> core::marker::Copy for devlib::fails::ReturnedExcept<E>
+impl<E> worldports::world::library::Stateless for devlib::fails::ReturnedExcept<E>
+pub trait devlib::fails::Judged
+pub const devlib::fails::Judged::NEWS: &'static [core::num::nonzero::NonZeroI32]
+pub mod devlib::handover
+#[non_exhaustive] pub enum devlib::handover::Refused
+pub devlib::handover::Refused::Forked
+pub devlib::handover::Refused::Limit
+pub devlib::handover::Refused::Limit::soft: u64
+pub devlib::handover::Refused::Os(core::io::error::Error)
+pub devlib::handover::Refused::Reserve
+pub devlib::handover::Refused::Unsupported
+pub struct devlib::handover::GivenUp<F>
+impl<F> devlib::handover::GivenUp<F>
+pub const fn devlib::handover::GivenUp<F>::number(&self) -> std::os::fd::raw::RawFd
+pub unsafe fn devlib::handover::GivenUp<F>::settle_failed<W: worldports::world::World<Osworldports::world::os::Os<Fd = F>>>(self, &W) -> F where F: worldports::world::descriptor::AsDescriptor<<W as worldports::world::World>::Os>
+pub fn devlib::handover::GivenUp<F>::succeeded<W: worldports::world::World<Osworldports::world::os::Os<Fd = F>>>(self, &W) where F: worldports::world::descriptor::AsDescriptor<<W as worldports::world::World>::Os>
+pub const devlib::handover::LOWEST_FLOOR: std::os::fd::raw::RawFd
+pub const devlib::handover::RESERVE: std::os::fd::raw::RawFd
+pub fn devlib::handover::give_up<W, D>(&W, D) -> core::result::Result<devlib::handover::GivenUp<worldports::world::FdOf<W>>, (D, devlib::handover::Refused)> where W: worldports::world::crossing::ShareFds, D: worldports::world::descriptor::AsDescriptor<<W as worldports::world::World>::Os> + worldports::world::crossing::IntoOwnedFd
+pub fn devlib::handover::kept() -> u64
+pub mod devlib::lease
+pub enum devlib::lease::Ended
+pub devlib::lease::Ended::DestroyAcked
+pub devlib::lease::Ended::Device
+pub devlib::lease::Ended::Flushed
+pub devlib::lease::Ended::Reset
+pub devlib::lease::Ended::Synthesized
+impl devlib::lease::Ended
+pub const fn devlib::lease::Ended::is_device_word(self) -> bool
+pub enum devlib::lease::SubmitError<T>
+pub devlib::lease::SubmitError::Full(T)
+pub devlib::lease::SubmitError::InHandler(T)
+pub devlib::lease::SubmitError::Poisoned(T)
+pub devlib::lease::SubmitError::Refused
+pub devlib::lease::SubmitError::Refused::code: i32
+pub devlib::lease::SubmitError::Refused::lent: T
+pub devlib::lease::SubmitError::Spent
+pub devlib::lease::SubmitError::Spent::code: i32
+impl<T> devlib::lease::SubmitError<T>
+pub const fn devlib::lease::SubmitError<T>::code(&self) -> core::option::Option<i32>
+pub fn devlib::lease::SubmitError<T>::into_lent(self) -> core::option::Option<T>
+impl<T> core::fmt::Debug for devlib::lease::SubmitError<T>
+pub fn devlib::lease::SubmitError<T>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct devlib::lease::Anchor<V>
+impl<V> devlib::lease::Anchor<V>
+pub const fn devlib::lease::Anchor<V>::as_ptr(&self) -> *mut V
+pub unsafe fn devlib::lease::Anchor<V>::free(&mut self)
+pub fn devlib::lease::Anchor<V>::new(V) -> Self
+impl<V> core::fmt::Debug for devlib::lease::Anchor<V>
+pub fn devlib::lease::Anchor<V>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<V> core::ops::deref::Deref for devlib::lease::Anchor<V>
+pub type devlib::lease::Anchor<V>::Target = V
+pub fn devlib::lease::Anchor<V>::deref(&self) -> &V
+pub struct devlib::lease::Concurrent<H>(_)
+impl<H> core::fmt::Debug for devlib::lease::Concurrent<H>
+pub fn devlib::lease::Concurrent<H>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<H> devlib::lease::Delivery for devlib::lease::Concurrent<H>
+pub struct devlib::lease::Door<T, const N: usize, S: core::marker::Copy>
+impl<T, S: core::marker::Copy, const N: usize> devlib::lease::Door<T, N, S>
+pub fn devlib::lease::Door<T, N, S>::arrive_key(&self, u64, S) -> bool
+pub fn devlib::lease::Door<T, N, S>::close<D>(&mut self, &mut <D as devlib::lease::Delivers>::Handler, impl core::ops::function::FnOnce(&Self), impl core::ops::function::FnMut(T, core::option::Option<S>)) -> devlib::lease::Ledger where D: devlib::lease::Delivers<T, S, N>
+pub fn devlib::lease::Door<T, N, S>::context(&self, &devlib::lease::Lease) -> *mut core::ffi::c_void
+pub fn devlib::lease::Door<T, N, S>::dispatch<D, R>(&mut self, &mut <D as devlib::lease::Delivers>::Handler, impl core::ops::function::FnOnce(&Self) -> R) -> R where D: devlib::lease::Delivers<T, S, N>
+pub fn devlib::lease::Door<T, N, S>::end(&self, impl core::ops::function::FnOnce(), impl core::ops::function::FnMut(T, core::option::Option<S>)) -> bool
+pub fn devlib::lease::Door<T, N, S>::flush(&self, impl core::ops::function::FnMut(usize) -> bool, impl core::ops::function::FnMut(u64) -> S) -> u32
+pub fn devlib::lease::Door<T, N, S>::is_dispatching(&self) -> bool
+pub fn devlib::lease::Door<T, N, S>::is_poisoned(&self) -> bool
+pub fn devlib::lease::Door<T, N, S>::keep(&self)
+pub fn devlib::lease::Door<T, N, S>::key(&self, &devlib::lease::Lease) -> u64
+pub fn devlib::lease::Door<T, N, S>::ledger(&self) -> devlib::lease::Ledger
+pub fn devlib::lease::Door<T, N, S>::lend(&self, T) -> core::result::Result<devlib::lease::Lease, devlib::lease::SubmitError<T>>
+pub fn devlib::lease::Door<T, N, S>::lend_booked(&self, T) -> core::result::Result<devlib::lease::Lease, devlib::lease::SubmitError<T>> where T: worldports::world::booked::Booked
+pub fn devlib::lease::Door<T, N, S>::new(devlib::lease::Leases<T, N, S>) -> Self
+pub fn devlib::lease::Door<T, N, S>::next(&mut self) -> core::option::Option<(T, S)>
+pub fn devlib::lease::Door<T, N, S>::outstanding(&self) -> u32
+pub fn devlib::lease::Door<T, N, S>::set_handle(&self, *mut ())
+pub fn devlib::lease::Door<T, N, S>::settle(&self, devlib::lease::Lease, i32) -> core::result::Result<(), devlib::lease::SubmitError<T>>
+pub fn devlib::lease::Door<T, N, S>::settle_booked(&self, devlib::lease::Lease, i32) -> core::result::Result<(), devlib::lease::SubmitError<T>> where T: worldports::world::booked::Booked
+pub fn devlib::lease::Door<T, N, S>::turn<R>(&mut self, impl core::ops::function::FnOnce(&Self) -> R) -> R
+impl<T, S: core::marker::Copy, const N: usize> core::fmt::Debug for devlib::lease::Door<T, N, S>
+pub fn devlib::lease::Door<T, N, S>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct devlib::lease::Inline<H>(_)
+impl<H> core::fmt::Debug for devlib::lease::Inline<H>
+pub fn devlib::lease::Inline<H>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<H> devlib::lease::Delivery for devlib::lease::Inline<H>
+pub struct devlib::lease::Inside<'a, T, const N: usize, S: core::marker::Copy>
+impl<T, S: core::marker::Copy, const N: usize> devlib::lease::Inside<'_, T, N, S>
+pub fn devlib::lease::Inside<'_, T, N, S>::context(&self, &devlib::lease::Lease) -> *mut core::ffi::c_void
+pub fn devlib::lease::Inside<'_, T, N, S>::handle(&self) -> *mut ()
+pub fn devlib::lease::Inside<'_, T, N, S>::lend(&self, T) -> core::result::Result<devlib::lease::Lease, devlib::lease::SubmitError<T>>
+pub fn devlib::lease::Inside<'_, T, N, S>::lend_booked(&self, T) -> core::result::Result<devlib::lease::Lease, devlib::lease::SubmitError<T>> where T: worldports::world::booked::Booked
+pub fn devlib::lease::Inside<'_, T, N, S>::outstanding(&self) -> u32
+pub fn devlib::lease::Inside<'_, T, N, S>::settle(&self, devlib::lease::Lease, i32) -> core::result::Result<(), devlib::lease::SubmitError<T>>
+pub fn devlib::lease::Inside<'_, T, N, S>::settle_booked(&self, devlib::lease::Lease, i32) -> core::result::Result<(), devlib::lease::SubmitError<T>> where T: worldports::world::booked::Booked
+impl<T, S: core::marker::Copy, const N: usize> core::clone::Clone for devlib::lease::Inside<'_, T, N, S>
+pub fn devlib::lease::Inside<'_, T, N, S>::clone(&self) -> Self
+impl<T, S: core::marker::Copy, const N: usize> core::fmt::Debug for devlib::lease::Inside<'_, T, N, S>
+pub fn devlib::lease::Inside<'_, T, N, S>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<T, S: core::marker::Copy, const N: usize> core::marker::Copy for devlib::lease::Inside<'_, T, N, S>
+pub struct devlib::lease::Lease(_)
+impl devlib::lease::Lease
+pub const fn devlib::lease::Lease::slot(&self) -> usize
+pub struct devlib::lease::Leases<T, const N: usize, S: core::marker::Copy>
+impl<T, S: core::marker::Copy, const N: usize> devlib::lease::Leases<T, N, S>
+pub fn devlib::lease::Leases<T, N, S>::ledger(&self) -> devlib::lease::Ledger
+pub fn devlib::lease::Leases<T, N, S>::new() -> Self
+pub fn devlib::lease::Leases<T, N, S>::take_panic(&mut self) -> core::option::Option<alloc::boxed::Box<(dyn core::any::Any + core::marker::Send)>>
+impl<T, S: core::marker::Copy, const N: usize> core::default::Default for devlib::lease::Leases<T, N, S>
+pub fn devlib::lease::Leases<T, N, S>::default() -> Self
+impl<T, S: core::marker::Copy, const N: usize> core::fmt::Debug for devlib::lease::Leases<T, N, S>
+pub fn devlib::lease::Leases<T, N, S>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<T, const N: usize, S: core::marker::Copy> core::ops::drop::Drop for devlib::lease::Leases<T, N, S>
+pub fn devlib::lease::Leases<T, N, S>::drop(&mut self)
+pub struct devlib::lease::Ledger
+pub devlib::lease::Ledger::abandoned: u64
+pub devlib::lease::Ledger::lent: u64
+pub devlib::lease::Ledger::out: u32
+pub devlib::lease::Ledger::refused_back: u64
+pub devlib::lease::Ledger::refused_drops: u64
+pub devlib::lease::Ledger::returned: u64
+pub devlib::lease::Ledger::stray: u64
+pub devlib::lease::Ledger::undeclared: u64
+impl devlib::lease::Ledger
+pub const devlib::lease::Ledger::COUNTED: bool
+pub const fn devlib::lease::Ledger::is_clean(&self) -> bool
+pub struct devlib::lease::Polled(_)
+impl core::fmt::Debug for devlib::lease::Polled
+pub fn devlib::lease::Polled::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl devlib::lease::Delivery for devlib::lease::Polled
+pub struct devlib::lease::SharedDoor<T: 'static, const N: usize, S: core::marker::Copy + 'static>
+impl<T, S: core::marker::Copy, const N: usize> devlib::lease::SharedDoor<T, N, S>
+pub fn devlib::lease::SharedDoor<T, N, S>::context(&self, &devlib::lease::Lease) -> *mut core::ffi::c_void
+pub fn devlib::lease::SharedDoor<T, N, S>::ledger(&self) -> devlib::lease::Ledger
+pub fn devlib::lease::SharedDoor<T, N, S>::lend(&mut self, T) -> core::result::Result<devlib::lease::Lease, devlib::lease::SubmitError<T>>
+pub fn devlib::lease::SharedDoor<T, N, S>::new<H>(&'static devlib::lease::SharedLeases<T, N, S>, &'static H) -> core::option::Option<Self> where T: core::marker::Send, S: core::marker::Send, H: core::ops::function::Fn(T, S) + core::marker::Sync
+pub fn devlib::lease::SharedDoor<T, N, S>::next(&mut self) -> core::option::Option<(T, S)>
+pub fn devlib::lease::SharedDoor<T, N, S>::outstanding(&self) -> u32
+pub fn devlib::lease::SharedDoor<T, N, S>::polled(&'static devlib::lease::SharedLeases<T, N, S>) -> core::option::Option<Self> where T: core::marker::Send, S: core::marker::Send
+pub fn devlib::lease::SharedDoor<T, N, S>::resurface(&mut self)
+pub fn devlib::lease::SharedDoor<T, N, S>::settle(&mut self, devlib::lease::Lease, i32) -> core::result::Result<(), devlib::lease::SubmitError<T>>
+pub fn devlib::lease::SharedDoor<T, N, S>::stop_handler(&mut self)
+pub unsafe fn devlib::lease::SharedDoor<T, N, S>::sweep(&mut self, impl core::ops::function::FnMut(T))
+impl<T, S: core::marker::Copy, const N: usize> core::fmt::Debug for devlib::lease::SharedDoor<T, N, S>
+pub fn devlib::lease::SharedDoor<T, N, S>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct devlib::lease::SharedLeases<T, const N: usize, S: core::marker::Copy>
+impl<T, S: core::marker::Copy, const N: usize> devlib::lease::SharedLeases<T, N, S>
+pub fn devlib::lease::SharedLeases<T, N, S>::ledger(&self) -> devlib::lease::Ledger
+pub fn devlib::lease::SharedLeases<T, N, S>::new() -> Self
+impl<T, S: core::marker::Copy, const N: usize> core::default::Default for devlib::lease::SharedLeases<T, N, S>
+pub fn devlib::lease::SharedLeases<T, N, S>::default() -> Self
+impl<T, S: core::marker::Copy, const N: usize> core::fmt::Debug for devlib::lease::SharedLeases<T, N, S>
+pub fn devlib::lease::SharedLeases<T, N, S>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<T: core::marker::Send, S: core::marker::Copy + core::marker::Send, const N: usize> core::marker::Send for devlib::lease::SharedLeases<T, N, S>
+impl<T: core::marker::Send, S: core::marker::Copy + core::marker::Send, const N: usize> core::marker::Sync for devlib::lease::SharedLeases<T, N, S>
+pub struct devlib::lease::Status(pub i32)
+impl devlib::lease::Status
+pub const fn devlib::lease::Status::is_ok(self) -> bool
+pub trait devlib::lease::Completes
+pub type devlib::lease::Completes::Delivery: devlib::lease::Delivery
+pub type devlib::lease::Completes::Lent
+pub type devlib::lease::Completes::Status
+pub fn devlib::lease::Completes::outstanding(&self) -> u32
+pub trait devlib::lease::Delivers<T, S: core::marker::Copy, const N: usize>
+pub type devlib::lease::Delivers::Handler
+pub fn devlib::lease::Delivers::deliver(&mut Self::Handler, T, S, &devlib::lease::Inside<'_, T, N, S>)
+pub trait devlib::lease::Delivery: devlib::lease::delivery::sealed::Sealed
+impl devlib::lease::Delivery for devlib::lease::Polled
+impl<H> devlib::lease::Delivery for devlib::lease::Concurrent<H>
+impl<H> devlib::lease::Delivery for devlib::lease::Inline<H>
+pub trait devlib::lease::Dispatches<L, H>: devlib::lease::Completes<Delivery = devlib::lease::Inline<H>>
+pub unsafe fn devlib::lease::Dispatches::dispatch(&mut self, &L, &mut H) -> i32
+pub trait devlib::lease::Turns<L, K>: devlib::lease::Completes
+pub unsafe fn devlib::lease::Turns::turn(&mut self, &L, &mut K) -> i32
+pub trait devlib::lease::Yields<L>: devlib::lease::Completes<Delivery = devlib::lease::Polled>
+pub fn devlib::lease::Yields::next(&mut self) -> core::option::Option<(Self::Lent, Self::Status)>
+pub unsafe fn devlib::lease::Yields::poll(&mut self, &L) -> i32
+pub unsafe fn devlib::lease::arrived<D, T, S: core::marker::Copy, const N: usize>(*mut core::ffi::c_void, S) where D: devlib::lease::Delivers<T, S, N>
+pub unsafe fn devlib::lease::arrived_concurrent<H, T, S: core::marker::Copy, const N: usize>(*mut core::ffi::c_void, S) where H: core::ops::function::Fn(T, S) + core::marker::Sync
+pub unsafe fn devlib::lease::handle_of<T, S: core::marker::Copy, const N: usize>(*mut core::ffi::c_void) -> *mut core::ffi::c_void
+pub unsafe fn devlib::lease::queued<T, S: core::marker::Copy, const N: usize>(*mut core::ffi::c_void, S)
+pub unsafe fn devlib::lease::queued_concurrent<T, S: core::marker::Copy, const N: usize>(*mut core::ffi::c_void, S)
+pub unsafe fn devlib::lease::slot_of<T, S: core::marker::Copy, const N: usize>(*mut core::ffi::c_void) -> usize
+pub mod devlib::word
+pub struct devlib::word::BelowZero
+pub struct devlib::word::Count
+impl worldports::world::library::Convention<u16> for devlib::word::Count
+pub const devlib::word::Count::READS_BACK: bool
+pub fn devlib::word::Count::code(&self, &u16) -> core::option::Option<core::num::nonzero::NonZeroI32>
+pub fn devlib::word::Count::fail(&self, core::num::nonzero::NonZeroI32) -> u16
+impl worldports::world::library::Convention<u32> for devlib::word::Count
+pub const devlib::word::Count::READS_BACK: bool
+pub fn devlib::word::Count::code(&self, &u32) -> core::option::Option<core::num::nonzero::NonZeroI32>
+pub fn devlib::word::Count::fail(&self, core::num::nonzero::NonZeroI32) -> u32
+impl worldports::world::library::Convention<u64> for devlib::word::Count
+pub const devlib::word::Count::READS_BACK: bool
+pub fn devlib::word::Count::code(&self, &u64) -> core::option::Option<core::num::nonzero::NonZeroI32>
+pub fn devlib::word::Count::fail(&self, core::num::nonzero::NonZeroI32) -> u64
+impl worldports::world::library::Convention<usize> for devlib::word::Count
+pub const devlib::word::Count::READS_BACK: bool
+pub fn devlib::word::Count::code(&self, &usize) -> core::option::Option<core::num::nonzero::NonZeroI32>
+pub fn devlib::word::Count::fail(&self, core::num::nonzero::NonZeroI32) -> usize
+impl worldports::world::library::Stateless for devlib::word::Count
+pub struct devlib::word::ErrorWord<E, S>
+impl<E: devlib::PerThread<Item = core::ffi::primitives::c_int>, S> devlib::word::ErrorWord<E, S>
+pub unsafe fn devlib::word::ErrorWord<E, S>::over(core::ptr::non_null::NonNull<core::ffi::primitives::c_int>) -> Self
+impl<E, S> core::fmt::Debug for devlib::word::ErrorWord<E, S>
+pub fn devlib::word::ErrorWord<E, S>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<E: devlib::PerThread<Item = core::ffi::primitives::c_int>, T> worldports::world::library::Convention<*const T> for devlib::word::ErrorWord<E, devlib::word::Null>
+pub fn devlib::word::ErrorWord<E, devlib::word::Null>::code(&self, &*const T) -> core::option::Option<core::num::nonzero::NonZeroI32>
+pub fn devlib::word::ErrorWord<E, devlib::word::Null>::fail(&self, core::num::nonzero::NonZeroI32) -> *const T
+impl<E: devlib::PerThread<Item = core::ffi::primitives::c_int>, T> worldports::world::library::Convention<*mut T> for devlib::word::ErrorWord<E, devlib::word::Null>
+pub fn devlib::word::ErrorWord<E, devlib::word::Null>::code(&self, &*mut T) -> core::option::Option<core::num::nonzero::NonZeroI32>
+pub fn devlib::word::ErrorWord<E, devlib::word::Null>::fail(&self, core::num::nonzero::NonZeroI32) -> *mut T
+impl<E: devlib::PerThread<Item = core::ffi::primitives::c_int>> worldports::world::library::Convention<i32> for devlib::word::ErrorWord<E, devlib::word::BelowZero>
+pub fn devlib::word::ErrorWord<E, devlib::word::BelowZero>::code(&self, &core::ffi::primitives::c_int) -> core::option::Option<core::num::nonzero::NonZeroI32>
+pub fn devlib::word::ErrorWord<E, devlib::word::BelowZero>::fail(&self, core::num::nonzero::NonZeroI32) -> core::ffi::primitives::c_int
+impl<E: devlib::PerThread<Item = core::ffi::primitives::c_int>> worldports::world::library::Convention<i32> for devlib::word::ErrorWord<E, devlib::word::MinusOne>
+pub fn devlib::word::ErrorWord<E, devlib::word::MinusOne>::code(&self, &core::ffi::primitives::c_int) -> core::option::Option<core::num::nonzero::NonZeroI32>
+pub fn devlib::word::ErrorWord<E, devlib::word::MinusOne>::fail(&self, core::num::nonzero::NonZeroI32) -> core::ffi::primitives::c_int
+pub struct devlib::word::MinusOne
+pub struct devlib::word::Null
+pub struct devlib::word::Unexplained<E>(_)
+impl<E> core::clone::Clone for devlib::word::Unexplained<E>
+pub fn devlib::word::Unexplained<E>::clone(&self) -> Self
+impl<E> core::default::Default for devlib::word::Unexplained<E>
+pub fn devlib::word::Unexplained<E>::default() -> Self
+impl<E> core::fmt::Debug for devlib::word::Unexplained<E>
+pub fn devlib::word::Unexplained<E>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<E> core::marker::Copy for devlib::word::Unexplained<E>
+impl<E> worldports::world::library::Stateless for devlib::word::Unexplained<E>
+impl<R: core::cmp::PartialEq, E: devlib::word::Marked<R>> worldports::world::library::Convention<R> for devlib::word::Unexplained<E>
+pub fn devlib::word::Unexplained<E>::code(&self, &R) -> core::option::Option<core::num::nonzero::NonZeroI32>
+pub fn devlib::word::Unexplained<E>::fail(&self, core::num::nonzero::NonZeroI32) -> R
+pub trait devlib::word::Marked<R>
+pub const devlib::word::Marked::SENTINEL: R
+pub enum devlib::EndRefusal<E>
+pub devlib::EndRefusal::Failed(E)
+pub devlib::EndRefusal::Forked
+pub devlib::EndRefusal::Shared
+#[non_exhaustive] pub enum devlib::LoadError
+pub devlib::LoadError::CallFailed
+pub devlib::LoadError::CallFailed::code: core::num::nonzero::NonZeroI32
+pub devlib::LoadError::CallFailed::entry: &'static str
+pub devlib::LoadError::CallFailed::library: &'static str
+pub devlib::LoadError::CallFailed::name: core::option::Option<&'static str>
+pub devlib::LoadError::DriverTooOld
+pub devlib::LoadError::DriverTooOld::capability: &'static str
+pub devlib::LoadError::DriverTooOld::consumer: &'static str
+pub devlib::LoadError::DriverTooOld::found: devlib::Version
+pub devlib::LoadError::DriverTooOld::library: &'static str
+pub devlib::LoadError::DriverTooOld::required: devlib::Version
+pub devlib::LoadError::Mismatch
+pub devlib::LoadError::Mismatch::expected: devlib::Version
+pub devlib::LoadError::Mismatch::found: devlib::Version
+pub devlib::LoadError::Mismatch::library: &'static str
+pub devlib::LoadError::Mismatch::symbol: core::option::Option<&'static str>
+pub devlib::LoadError::NotOffered
+pub devlib::LoadError::NotOffered::library: &'static str
+pub devlib::LoadError::NotOffered::symbol: core::option::Option<&'static str>
+pub devlib::LoadError::NotYet
+pub devlib::LoadError::NotYet::library: &'static str
+pub devlib::LoadError::OtherLoader
+pub devlib::LoadError::OtherLoader::library: &'static str
+pub enum devlib::Origin
+pub devlib::Origin::InProcess
+pub devlib::Origin::Opened
+pub enum devlib::Undone
+pub devlib::Undone::Done
+pub devlib::Undone::Kept(&'static str)
+pub devlib::Undone::Refused(i64)
+impl devlib::Undone
+pub fn devlib::Undone::by_code(impl core::convert::Into<i64>) -> Self
+#[repr(transparent)] pub struct devlib::Binding<L>
+impl<L: devlib::Library> devlib::Binding<L>
+pub fn devlib::Binding<L>::floor(&self) -> core::option::Option<&'static devlib::Requirement>
+pub fn devlib::Binding<L>::origin(&self) -> devlib::Origin
+pub fn devlib::Binding<L>::version(&self) -> devlib::Version
+#[non_exhaustive] pub struct devlib::Columns
+pub devlib::Columns::name: &'static str
+pub devlib::Columns::node: core::option::Option<&'static str>
+pub devlib::Columns::optional: bool
+pub devlib::Columns::per_device: bool
+pub devlib::Columns::since: core::option::Option<devlib::Version>
+pub devlib::Columns::slot: bool
+pub devlib::Columns::symbol: &'static str
+impl devlib::Columns
+pub const fn devlib::Columns::named(&'static str) -> Self
+pub const fn devlib::Columns::node(self, &'static str) -> Self
+pub const fn devlib::Columns::optional(self) -> Self
+pub const fn devlib::Columns::per_device(self) -> Self
+pub const fn devlib::Columns::since(self, devlib::Version) -> Self
+pub const fn devlib::Columns::slot(self) -> Self
+pub const fn devlib::Columns::symbol(self, &'static str) -> Self
+pub struct devlib::Counted<T: devlib::Undo>
+impl<T: devlib::Undo> devlib::Counted<T>
+pub fn devlib::Counted<T>::counts(&self) -> usize
+pub fn devlib::Counted<T>::creator(&self) -> devlib::Creator
+pub fn devlib::Counted<T>::end<E>(self, impl core::ops::function::FnOnce(&mut T) -> core::result::Result<(), E>) -> core::result::Result<(), (Self, devlib::EndRefusal<E>)>
+pub fn devlib::Counted<T>::new(T) -> Self
+pub fn devlib::Counted<T>::with_creator(T, devlib::Creator) -> Self
+impl<T: devlib::Undo> core::clone::Clone for devlib::Counted<T>
+pub fn devlib::Counted<T>::clone(&self) -> Self
+impl<T: devlib::Undo> core::fmt::Debug for devlib::Counted<T>
+pub fn devlib::Counted<T>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<T: devlib::Undo> core::ops::deref::Deref for devlib::Counted<T>
+pub type devlib::Counted<T>::Target = T
+pub fn devlib::Counted<T>::deref(&self) -> &T
+pub struct devlib::Creator
+impl devlib::Creator
+pub fn devlib::Creator::has_current_pid<W: worldports::world::World>(&self, &W) -> bool
+pub fn devlib::Creator::is_current<W: worldports::world::World>(&self, &W) -> bool
+pub fn devlib::Creator::of<W: worldports::world::World>(&W) -> Self
+pub fn devlib::Creator::over<W: worldports::world::World>(&W, impl core::iter::traits::collect::IntoIterator<Item = Self>) -> core::option::Option<Self>
+pub struct devlib::Device
+impl devlib::Device
+pub fn devlib::Device::check<L: devlib::Library>(&self, &impl worldports::world::World) -> core::result::Result<(), devlib::LoadError>
+pub fn devlib::Device::netdev(&str) -> Self
+pub fn devlib::Device::rdma(&str) -> Self
+pub fn devlib::Device::status<L: devlib::Library>(&self, &impl worldports::world::World) -> devlib::Status
+pub struct devlib::Global<T>(_)
+impl<T> devlib::Global<T>
+pub const fn devlib::Global<T>::as_ptr(self) -> core::ptr::non_null::NonNull<T>
+pub unsafe const fn devlib::Global<T>::element(self, usize) -> core::ptr::non_null::NonNull<T>
+impl<T> core::clone::Clone for devlib::Global<T>
+pub fn devlib::Global<T>::clone(&self) -> Self
+impl<T> core::fmt::Debug for devlib::Global<T>
+pub fn devlib::Global<T>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<T> core::marker::Copy for devlib::Global<T>
+impl<T> core::marker::Send for devlib::Global<T>
+impl<T> core::marker::Sync for devlib::Global<T>
+impl<T> devlib::table::Entry for devlib::Global<T>
+pub unsafe fn devlib::Global<T>::from_addr(core::ptr::non_null::NonNull<core::ffi::c_void>) -> Self
+pub struct devlib::One<E: devlib::Catalogued>(_)
+impl<E: devlib::Catalogued> core::clone::Clone for devlib::One<E>
+pub fn devlib::One<E>::clone(&self) -> Self
+impl<E: devlib::Catalogued> core::fmt::Debug for devlib::One<E>
+pub fn devlib::One<E>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<E: devlib::Catalogued> core::marker::Copy for devlib::One<E>
+impl<E: devlib::Catalogued> devlib::Binds<E> for devlib::One<E>
+impl<E: devlib::Catalogued> devlib::MayBind<E> for devlib::One<E>
+pub struct devlib::Requirement
+pub devlib::Requirement::capability: &'static str
+pub devlib::Requirement::consumer: &'static str
+pub devlib::Requirement::library: &'static str
+pub devlib::Requirement::required: devlib::Version
+pub struct devlib::Status
+impl devlib::Status
+pub fn devlib::Status::floor(&self) -> core::option::Option<&'static devlib::Requirement>
+pub fn devlib::Status::library(&self) -> &'static str
+pub fn devlib::Status::outcome(&self) -> core::result::Result<(), devlib::LoadError>
+pub fn devlib::Status::resolved(&self) -> &[&'static str]
+pub fn devlib::Status::rows(&self) -> &[devlib::Requirement]
+impl core::fmt::Display for devlib::Status
+pub fn devlib::Status::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct devlib::ThreadLocal<'w, T>
+impl<'w, T: core::marker::Copy> devlib::ThreadLocal<'w, T>
+pub const fn devlib::ThreadLocal<'w, T>::as_ptr(&self) -> core::ptr::non_null::NonNull<T>
+pub fn devlib::ThreadLocal<'w, T>::read(&self) -> T
+impl<T> core::fmt::Debug for devlib::ThreadLocal<'_, T>
+pub fn devlib::ThreadLocal<'_, T>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct devlib::Version(_)
+impl devlib::Version
+pub const fn devlib::Version::as_number(self) -> core::option::Option<u32>
+pub const fn devlib::Version::digest([u8; 16]) -> Self
+pub fn devlib::Version::from_parts(&[u32]) -> core::option::Option<Self>
+pub const fn devlib::Version::node(&'static str) -> Self
+pub const fn devlib::Version::number(u32) -> Self
+pub const fn devlib::Version::release(&str) -> Self
+impl core::cmp::Eq for devlib::Version
+impl core::cmp::PartialEq for devlib::Version
+pub fn devlib::Version::eq(&self, &Self) -> bool
+impl core::cmp::PartialOrd for devlib::Version
+pub fn devlib::Version::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
+impl core::fmt::Display for devlib::Version
+pub fn devlib::Version::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub trait devlib::AsCode: core::marker::Sized
+pub fn devlib::AsCode::as_code(&self) -> i32
+pub fn devlib::AsCode::from_code(core::num::nonzero::NonZeroI32) -> Self
+impl devlib::AsCode for core::ffi::primitives::c_int
+pub fn core::ffi::primitives::c_int::as_code(&self) -> i32
+pub fn core::ffi::primitives::c_int::from_code(core::num::nonzero::NonZeroI32) -> Self
+impl devlib::AsCode for u32
+pub fn u32::as_code(&self) -> i32
+pub fn u32::from_code(core::num::nonzero::NonZeroI32) -> Self
+pub unsafe trait devlib::Binds<E: devlib::Catalogued>
+impl<E: devlib::Catalogued, T: devlib::Binds<E>> devlib::Binds<E> for &T
+impl<E: devlib::Catalogued> devlib::Binds<E> for devlib::One<E>
+pub unsafe trait devlib::Catalogued: core::marker::Sized + 'static
+pub type devlib::Catalogued::Library: devlib::Library
+pub type devlib::Catalogued::Raw: devlib::table::Entry
+pub const devlib::Catalogued::COLUMNS: devlib::Columns
+pub trait devlib::GlobalEntry: devlib::Catalogued<Raw = devlib::Global<<Self as devlib::GlobalEntry>::Item>>
+pub type devlib::GlobalEntry::Item
+pub unsafe trait devlib::HandleTable: devlib::table::Table + core::marker::Sized
+pub type devlib::HandleTable::Handle: core::marker::Copy
+pub trait devlib::Libraries: devlib::report::listed::Listed
+impl<T: devlib::report::listed::Listed> devlib::Libraries for T
+pub trait devlib::Library: devlib::binding::sealed::Sealed + core::marker::Sized + 'static
+pub unsafe trait devlib::MayBind<E: devlib::Catalogued>
+impl<E: devlib::Catalogued, T: devlib::MayBind<E>> devlib::MayBind<E> for &T
+impl<E: devlib::Catalogued> devlib::MayBind<E> for devlib::One<E>
+pub unsafe trait devlib::PerThread: core::marker::Sized + 'static
+pub type devlib::PerThread::Item: core::marker::Copy
+pub type devlib::PerThread::Library: devlib::Library
+pub const devlib::PerThread::COLUMNS: devlib::Columns
+pub trait devlib::Undo: core::marker::Send + core::marker::Sync
+pub type devlib::Undo::World: worldports::world::World
+pub const devlib::Undo::WHAT: &'static str
+pub fn devlib::Undo::undo(&mut self) -> devlib::Undone
+pub fn devlib::Undo::world(&self) -> &Self::World
+pub fn devlib::report<L: devlib::Libraries>(&impl worldports::world::World) -> alloc::vec::Vec<devlib::Status>
+pub fn devlib::status<L: devlib::Library>(&impl worldports::world::World) -> devlib::Status

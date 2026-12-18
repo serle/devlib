@@ -1,0 +1,19 @@
+error[E0080]: evaluation panicked: this library's getter takes a version: each entry needs #[devlib(since = …)], the version it appeared in
+ --> tests/cf/entry_without_since.rs:5:5
+  |
+5 |     cuInit: unsafe extern "C" fn(u32) -> i32,
+  |     ^^^^^^ evaluation of `_` failed inside this call
+  |
+note: inside `check_since`
+ --> $RUST/core/src/panic.rs
+  |
+  |           $crate::panicking::panic_fmt($crate::const_format_args!($($t)+));
+  |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the failure occurred here
+  |
+ ::: src/decl/mod.rs
+  |
+  | /     assert!(
+  | |         !asked || since.is_some(),
+  | |         "this library's getter takes a version: each entry needs #[devlib(since = …)], the version it appeared in"
+  | |     );
+  | |_____- in this macro invocation

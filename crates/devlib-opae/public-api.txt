@@ -1,0 +1,8 @@
+pub mod devlib_opae
+pub enum devlib_opae::Opae
+impl devlib_opae::Opae
+pub fn devlib_opae::Opae::open(&impl worldports::world::World) -> core::result::Result<&'static devlib::binding::Binding<Self>, devlib::error::LoadError>
+pub fn devlib_opae::Opae::open_by(&impl worldports::world::World, worldports::clock::timestamp::Timestamp) -> core::result::Result<&'static devlib::binding::Binding<Self>, devlib::error::LoadError>
+impl devlib::binding::Library for devlib_opae::Opae
+impl devlib::binding::sealed::Sealed for devlib_opae::Opae
+pub fn devlib_opae::status(&impl worldports::world::World) -> devlib::report::Status

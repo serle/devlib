@@ -1,0 +1,17 @@
+[package]
+name = "devlib-doorbell"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "How one party tells a device there is new work: a queue's record and its doorbell, with the ordering each needs"
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+documentation = "https://docs.rs/devlib-doorbell"
+keywords = ["doorbell", "mmio", "rdma", "driver", "no_std"]
+categories = ["hardware-support", "no-std::no-alloc"]
+include = ["src/**", "README.md", "LICENSE-*"]
+
+[lints]
+workspace = true

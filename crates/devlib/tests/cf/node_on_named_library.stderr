@@ -1,0 +1,19 @@
+error[E0080]: evaluation panicked: only a library that versions its symbols (Dlvsym) takes #[devlib(node = "…")]
+ --> tests/cf/node_on_named_library.rs:5:5
+  |
+5 |     rte_version: unsafe extern "C" fn() -> *const u8,
+  |     ^^^^^^^^^^^ evaluation of `_` failed inside this call
+  |
+note: inside `check_entry`
+ --> $RUST/core/src/panic.rs
+  |
+  |           $crate::panicking::panic_fmt($crate::const_format_args!($($t)+));
+  |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the failure occurred here
+  |
+ ::: src/decl/mod.rs
+  |
+  | /     assert!(
+  | |         dlvsym || node.is_empty(),
+  | |         "only a library that versions its symbols (Dlvsym) takes #[devlib(node = \"…\")]"
+  | |     );
+  | |_____- in this macro invocation

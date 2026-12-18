@@ -1,0 +1,9 @@
+error[E0502]: cannot borrow `pair` as mutable because it is also borrowed as immutable
+  --> tests/cf_lease/02_poll_needs_exclusive.rs:10:5
+   |
+ 9 |     let seen = &pair;           // a callback's way to the pair
+   |                ----- immutable borrow occurs here
+10 |     pair.poll(0, &mut h);       // refused: only `&mut self` makes this an error
+   |     ^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+11 |     let _ = seen.outstanding(); }
+   |             ---- immutable borrow later used here

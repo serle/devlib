@@ -1,0 +1,29 @@
+devlib-spdk
+
+This crate declares SPDK's exported functions and C types for devlib. It links no SPDK code:
+the libraries are opened at run time.
+
+Parts of it are transcribed from the headers of SPDK 26.01, which are under the BSD-3-Clause
+licence (LICENSES/BSD-3-Clause.txt): the C types in src/abi/. Those files carry the SPDX line
+and these copyright lines of the headers they follow:
+
+  spdk/env.h           Copyright (C) 2015 Intel Corporation.
+                       Copyright (c) NetApp, Inc.
+                       Copyright (c) 2023, NVIDIA CORPORATION & AFFILIATES.
+  spdk/env_dpdk.h      Copyright (C) 2018 Intel Corporation.
+  spdk/nvme.h          Copyright (C) 2015 Intel Corporation. All rights reserved.
+                       Copyright (c) 2019-2021 Mellanox Technologies LTD. All rights reserved.
+                       Copyright (c) 2021-2024 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+                       Copyright (c) 2023 Samsung Electronics Co., Ltd. All rights reserved.
+  spdk/nvme_spec.h     Copyright (C) 2015 Intel Corporation. All rights reserved.
+                       Copyright (c) 2024 Samsung Electronics Co., Ltd. All rights reserved.
+  spdk/thread.h        Copyright (C) 2016 Intel Corporation.
+                       Copyright (c) 2022, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+  spdk/cpuset.h        Copyright (C) 2017 Intel Corporation.
+  spdk/init.h          Copyright (C) 2021 Intel Corporation.  All rights reserved.
+                       Copyright (c) 2023 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+  spdk/rpc.h           Copyright (C) 2016 Intel Corporation.
+                       Copyright (c) 2022 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+  spdk/bdev.h          Copyright (C) 2016 Intel Corporation. All rights reserved.
+                       Copyright (c) 2019 Mellanox Technologies LTD. All rights reserved.
+                       Copyright (c) 2021, 2023 NVIDIA CORPORATION & AFFILIATES. All rights reserved.

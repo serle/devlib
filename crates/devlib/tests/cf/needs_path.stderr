@@ -1,0 +1,5 @@
+error: a needed file is named by its soname, not by a path: the loader finds it as it finds the library's own
+ --> tests/cf/needs_path.rs:5:13
+  |
+5 |     needs: ["/usr/lib/libbase.so.26"],
+  |             ^^^^^^^^^^^^^^^^^^^^^^^^

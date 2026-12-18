@@ -1,0 +1,16 @@
+# Two consumer crates and a binary, built by tests/linkers.rs under each linker, with
+# --gc-sections, -z start-stop-gc and fat LTO: the union of rows must survive every one. And
+# nopie, a non-PIE executable holding a canonical PLT entry for libfxtick's witness.
+[workspace]
+members = ["app", "alpha", "beta", "nopie"]
+resolver = "3"
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+devlib = { path = "../..", features = ["fixtures"] }
+worldports = { git = "https://github.com/serle/worldports" }
+worldports-host = { git = "https://github.com/serle/worldports" }

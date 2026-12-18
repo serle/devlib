@@ -1,0 +1,5 @@
+error: `at_destroy: aborts`: `at_destroy` is `runs` or `never` or `later`
+ --> tests/cf_callbacks/at_destroy_made_up.rs:7:89
+  |
+7 |         Queue: { handle: abi::acme_queue, delivery: inline, thread: caller, at_destroy: aborts, inside: [acme_submit] },
+  |                                                                                         ^^^^^^

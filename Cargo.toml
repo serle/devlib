@@ -1,0 +1,81 @@
+[workspace]
+resolver = "3"
+# The core, its macros, and one crate per family. A family depends on the core; the core names
+# no family. Under `tests/`, packages that only test: one that needs two families at once.
+members = [
+    "crates/devlib",
+    "crates/devlib-macros",
+    "crates/devlib-bpf",
+    "crates/devlib-cuda",
+    "crates/devlib-doca",
+    "crates/devlib-doorbell",
+    "crates/devlib-dpdk",
+    "crates/devlib-efvi",
+    "crates/devlib-ibverbs",
+    "crates/devlib-mlx5dv",
+    "crates/devlib-nvml",
+    "crates/devlib-nvshmem",
+    "crates/devlib-opae",
+    "crates/devlib-spdk",
+    "crates/devlib-vulkan",
+    "crates/devlib-wayland",
+    "crates/devlib-xrt",
+    "tests/docs",
+    "tests/hw/gpu-nic",
+    "tests/hw/gpu-vulkan",
+    "tests/hw/wayland-vulkan",
+    "tests/hw/spdk-rdma",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+# Nothing is published until worldports 0.4 is: the crates then ask for that version.
+publish = false
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/serle/devlib"
+
+[workspace.lints.rust]
+missing_docs = "warn"
+unsafe_op_in_unsafe_fn = "deny"
+unused_qualifications = "warn"
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(coverage)", "cfg(loom)"] }
+
+[workspace.lints.clippy]
+# Unsafe: one operation per block, each justified.
+undocumented_unsafe_blocks = "deny"
+multiple_unsafe_ops_per_block = "deny"
+missing_safety_doc = "deny"
+unnecessary_safety_comment = "warn"
+unnecessary_safety_doc = "warn"
+
+# Casts and pointers.
+cast_possible_truncation = "warn"
+cast_possible_wrap = "warn"
+cast_sign_loss = "warn"
+cast_lossless = "warn"
+checked_conversions = "warn"
+cast_ptr_alignment = "warn"
+ptr_as_ptr = "warn"
+ptr_cast_constness = "warn"
+borrow_as_ptr = "warn"
+transmute_ptr_to_ptr = "warn"
+
+# Overrides carry a reason, and use #[expect] so stale ones are reported.
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+
+# Panics and leftovers on externally triggered paths.
+unwrap_used = "warn"
+todo = "warn"
+unimplemented = "warn"
+dbg_macro = "warn"
+print_stdout = "warn"
+print_stderr = "warn"
+
+# Docs.
+missing_errors_doc = "warn"
+missing_panics_doc = "warn"
+too_long_first_doc_paragraph = "warn"
+doc_markdown = "warn"

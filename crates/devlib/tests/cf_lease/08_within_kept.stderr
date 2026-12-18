@@ -1,0 +1,23 @@
+error[E0521]: borrowed data escapes outside of closure
+ --> tests/cf_lease/08_within_kept.rs:8:51
+  |
+7 |     let mut kept: Option<&mut W8> = None;
+  |         -------- `kept` declared here, outside of the closure body
+8 |     let mut h = |_: u32, _: Status, w: &mut W8| { kept = Some(w); };
+  |                                     -             ^^^^^^^^^^^^^^ `w` escapes the closure body here
+  |                                     |
+  |                                     `w` is only valid in the closure body
+
+error[E0521]: borrowed data escapes outside of closure
+ --> tests/cf_lease/08_within_kept.rs:8:51
+  |
+7 |     let mut kept: Option<&mut W8> = None;
+  |         -------- `kept` declared here, outside of the closure body
+8 |     let mut h = |_: u32, _: Status, w: &mut W8| { kept = Some(w); };
+  |                                     -             ^^^^^^^^^^^^^^ `w` escapes the closure body here
+  |                                     |
+  |                                     `w` is only valid in the closure body
+  |
+  = note: requirement occurs because of a mutable reference to `devlib::__private::fixtures::lease::Within<'_, u32, 8>`
+  = note: mutable references are invariant over their type parameter
+  = help: see <https://doc.rust-lang.org/nomicon/subtyping.html> for more information about variance

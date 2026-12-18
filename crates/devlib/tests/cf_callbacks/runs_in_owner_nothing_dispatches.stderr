@@ -1,0 +1,5 @@
+error: `runs_in: Queue`, and no row says `dispatches: Queue`: the callback could never run
+  --> tests/cf_callbacks/runs_in_owner_nothing_dispatches.rs:14:79
+   |
+14 |             calls_back: { with: cb_fn, context: cb_arg, times: once, runs_in: Queue },
+   |                                                                               ^^^^^

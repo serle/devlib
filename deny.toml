@@ -1,0 +1,22 @@
+[graph]
+all-features = true
+
+[advisories]
+yanked = "deny"
+ignore = []          # each entry: { id = "RUSTSEC-…", reason = "…" }
+
+[licenses]
+allow = ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "Unicode-3.0", "Zlib"]
+confidence-threshold = 0.9
+
+[bans]
+multiple-versions = "warn"   # deny once the tree is clean
+wildcards = "deny"
+allow-wildcard-paths = true     # between the packages here, in dev-dependencies and in tests
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+# worldports, until its 0.4 is on crates.io.
+allow-git = ["https://github.com/serle/worldports"]
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

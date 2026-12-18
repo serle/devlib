@@ -1,0 +1,36 @@
+error[E0308]: mismatched types
+  --> tests/cf_lease/22_two_handlers.rs:11:18
+   |
+ 7 |     let mut h1 = |_: u32, _: Status, _: &mut W8| {};
+   |                  ------------------------------- the expected closure
+ 8 |     let mut h2 = |_: u32, _: Status, _: &mut W8| {};
+   |                  ------------------------------- the found closure
+ 9 |     let mut pair = Pair::new(&c, s, 64);
+10 |     let _ = pair.read(1, &mut h1);
+   |             ----         ------- this argument has type `&mut {closure@$DIR/tests/cf_lease/22_two_handlers.rs:7:18: 7:49}`...
+   |             |
+   |             ... which causes `pair` to have type `devlib::__private::fixtures::lease::Pair<'_, u32, Inline<{closure@$DIR/tests/cf_lease/22_two_handlers.rs:7:18: 7:49}>, 8>`
+11 |     pair.poll(0, &mut h2); }      // the callback the library holds was compiled for h1
+   |          ----    ^^^^^^^ expected `&mut {closure@22_two_handlers.rs:7:18}`, found `&mut {closure@22_two_handlers.rs:8:18}`
+   |          |
+   |          arguments to this method are incorrect
+   |
+   = note: expected mutable reference `&mut {closure@$DIR/tests/cf_lease/22_two_handlers.rs:7:18: 7:49}`
+              found mutable reference `&mut {closure@$DIR/tests/cf_lease/22_two_handlers.rs:8:18: 8:49}`
+   = note: no two closures, even if identical, have the same type
+   = help: consider boxing your closure and/or using it as a trait object
+note: method defined here
+  --> src/fixtures/lease/pair.rs
+   |
+   |     pub fn poll(&mut self, most: u32, handler: &mut H) -> i32 {
+   |            ^^^^
+note: the `poll` call is resolved to the method in `devlib::__private::fixtures::lease::Pair<'c, T, devlib::lease::Inline<H>, N>`, shadowing the methods of the same name on `devlib::__private::fixtures::lease::Pair<'_, T, devlib::lease::Polled, N>` and `devlib::lease::Yields`
+  --> tests/cf_lease/22_two_handlers.rs:11:10
+   |
+11 |     pair.poll(0, &mut h2); }      // the callback the library holds was compiled for h1
+   |          ^^^^ refers to `devlib::__private::fixtures::lease::Pair::<'c, T, devlib::lease::Inline<H>, N>::poll`
+help: you might have meant to call the other method; you can use the fully-qualified path to call it explicitly
+   |
+11 -     pair.poll(0, &mut h2); }      // the callback the library holds was compiled for h1
+11 +     <_ as devlib::__private::worldports::Net>::poll::<_>(&pair, 0, &mut h2); }      // the callback the library holds was compiled for h1
+   |

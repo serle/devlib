@@ -1,0 +1,27 @@
+error[E0277]: `post_send` is read from a handle the library returned, not found once for the process
+ --> tests/cf/slot_in_a_process_table.rs:2:27
+  |
+2 |   #[devlib::table(library = devlib_ibverbs::Ibverbs)]
+  |  ___________________________^
+3 | | struct T { ibv_alloc_pd: _, post_send: _ }
+  | |_____________________________________^ a slot: no table resolved for the whole process holds it
+  |
+  = help: the trait `devlib::__private::ProcessWide` is not implemented for `post_send`
+  = note: put it in a table marked `per_handle(handle = ..)`, and read that table with the bound table's `resolve_for(handle)`
+  = help: the following other types implement trait `devlib::__private::ProcessWide`:
+            _ibv_query_gid_ex
+            ibv_ack_async_event
+            ibv_ack_cq_events
+            ibv_alloc_pd
+            ibv_close_device
+            ibv_create_ah
+            ibv_create_comp_channel
+            ibv_create_cq
+          and $N others
+note: required by a bound in `devlib::__private::wanted`
+ --> src/catalogue.rs
+  |
+  | pub const fn wanted<T, E>(required: bool) -> Wanted
+...
+  |     E: Catalogued<Library = T::Library> + ProcessWide,
+  |                                           ^^^^^^^^^^^ required by this bound in `wanted`

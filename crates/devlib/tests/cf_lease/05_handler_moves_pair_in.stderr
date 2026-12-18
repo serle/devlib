@@ -1,0 +1,5 @@
+error[E0308]: mismatched types
+ --> tests/cf_lease/05_handler_moves_pair_in.rs:8:17
+  |
+8 |     let mut h = move |_: u32, _: Status, _: &mut W8| { let _ = &pair; };  // owns the pair, to drop it
+  |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ recursive type with infinite-size name

@@ -1,0 +1,27 @@
+[package]
+name = "gpu-nic"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+description = "Test only: GPU and card memory meeting across families: a GPU dma-buf on a card (devlib-ibverbs), probes of a GPU extbuf pool (devlib-dpdk) and of pinning a BPF map (devlib-bpf)"
+license.workspace = true
+
+# The two families meet only here: neither depends on the other, and the core names neither.
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+devlib = { path = "../../../crates/devlib", features = ["test_util"] }
+devlib-bpf = { path = "../../../crates/devlib-bpf" }
+devlib-cuda = { path = "../../../crates/devlib-cuda" }
+devlib-dpdk = { path = "../../../crates/devlib-dpdk" }
+devlib-ibverbs = { path = "../../../crates/devlib-ibverbs" }
+worldports = { git = "https://github.com/serle/worldports" }
+worldports-host = { git = "https://github.com/serle/worldports", features = ["test_util"] }
+# devlib-ibverbs' shared test helpers, which this package's test includes, call it.
+libc = "0.2.191"
+
+[features]
+# The test drives a GPU and a card, so it runs only where asked.
+test_hw = []
+
+[lints]
+workspace = true

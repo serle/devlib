@@ -1,0 +1,19 @@
+error[E0080]: evaluation panicked: a row of a line library is major.minor: only (major, minor) compare
+ --> tests/cf/row_patch_on_line.rs:3:66
+  |
+3 | #[devlib::table(library = devlib_doca::Doca, requires("doca:x" = Version::release("3.6.5")))]
+  |                                                                  ^^^^^^^ evaluation of `_` failed inside this call
+  |
+note: inside `check_row`
+ --> $RUST/core/src/panic.rs
+  |
+  |           $crate::panicking::panic_fmt($crate::const_format_args!($($t)+));
+  |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the failure occurred here
+  |
+ ::: src/decl/mod.rs
+  |
+  | /         assert!(
+  | |             parts <= 2,
+  | |             "a row of a line library is major.minor: only (major, minor) compare"
+  | |         );
+  | |_________- in this macro invocation

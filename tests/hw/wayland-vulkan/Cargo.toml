@@ -1,0 +1,32 @@
+[package]
+name = "wayland-vulkan"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+description = "Test only: pictures drawn by CUDA, copied into Vulkan's images and shown by the compositor"
+license.workspace = true
+
+# The three families meet only here: none of them names another.
+[target.'cfg(target_os = "linux")'.dependencies]
+devlib = { path = "../../../crates/devlib" }
+devlib-cuda = { path = "../../../crates/devlib-cuda" }
+devlib-vulkan = { path = "../../../crates/devlib-vulkan" }
+devlib-wayland = { path = "../../../crates/devlib-wayland" }
+worldports = { git = "https://github.com/serle/worldports" }
+worldports-host = { git = "https://github.com/serle/worldports" }
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+devlib = { path = "../../../crates/devlib", features = ["test_util"] }
+
+[features]
+# What draws on the GPU runs only where asked. The example opens a window besides, so it is run
+# by a person at the desk and by nothing else.
+test_hw = []
+
+[[example]]
+name = "grid"
+required-features = ["test_hw"]
+
+[lints]
+workspace = true

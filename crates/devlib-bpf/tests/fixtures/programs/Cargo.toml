@@ -1,0 +1,26 @@
+# The BPF programs the crate's tests load, in plain `no_std` Rust: no framework, no dependency
+# but `core`, and no linker beyond the toolchain's own LLVM tools. This crate is its own
+# workspace, built by `../build.sh` with the nightly `rust-toolchain.toml` pins; the stable
+# workspace above never resolves or builds it, and tests load the committed objects.
+[package]
+name = "devlib-bpf-fixtures"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "steer"
+path = "src/steer.rs"
+
+[[bin]]
+name = "bad"
+path = "src/bad.rs"
+
+[profile.release]
+opt-level = 2
+# The object's type information (BTF) is generated from the debug info.
+debug = 2
+panic = "abort"
+codegen-units = 1
+
+[workspace]

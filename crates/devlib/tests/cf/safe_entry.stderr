@@ -1,0 +1,18 @@
+error[E0277]: a table entry is `unsafe extern "C" fn(..)` of at most 12 arguments, none variadic: `extern "C" fn(u32) -> i32` is not
+ --> tests/cf/safe_entry.rs:4:69
+  |
+4 | struct T { #[devlib(since = devlib::Version::number(2000))] cuInit: extern "C" fn(u32) -> i32 }
+  |                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^ not `unsafe extern "C" fn(..)` of at most 12 arguments
+  |
+  = help: the trait `devlib::__private::Entry` is not implemented for `extern "C" fn(u32) -> i32`
+  = note: calling foreign code through a signature nothing checked needs `unsafe` at the call
+  = help: the following other types implement trait `devlib::__private::Entry`:
+            unsafe extern "C" fn() -> R
+            unsafe extern "C" fn(A) -> R
+            unsafe extern "C" fn(A, B) -> R
+            unsafe extern "C" fn(A, B, C) -> R
+            unsafe extern "C" fn(A, B, C, D) -> R
+            unsafe extern "C" fn(A, B, C, D, E) -> R
+            unsafe extern "C" fn(A, B, C, D, E, F) -> R
+            unsafe extern "C" fn(A, B, C, D, E, F, G) -> R
+          and $N others

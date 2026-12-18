@@ -1,0 +1,14 @@
+error[E0382]: borrow of moved value: `buffer`
+  --> tests/cf_lease/15_lent_value_used_after.rs:11:20
+   |
+ 9 |     let buffer = vec![0u8; 4096];
+   |         ------ move occurs because `buffer` has type `Vec<u8>`, which does not implement the `Copy` trait
+10 |     let _ = pair.read(buffer, &mut h);
+   |                       ------ value moved here
+11 |     println!("{}", buffer[0]); }    // the device has it
+   |                    ^^^^^^ value borrowed here after move
+   |
+help: consider cloning the value if the performance cost is acceptable
+   |
+10 |     let _ = pair.read(buffer.clone(), &mut h);
+   |                             ++++++++

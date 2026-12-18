@@ -1,0 +1,23 @@
+# The cost of a submit's reset hold (`devlib_spdk`'s `resets.rs`), compiled from the module's
+# own source: a crate of its own, outside the workspace, so criterion is in no build of the
+# family.
+#
+#   cargo bench
+[package]
+name = "devlib-spdk-resets-bench"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+[dev-dependencies]
+criterion = { version = "0.5", default-features = false }
+
+[[bench]]
+name = "hold"
+harness = false
+
+[lints.rust]
+unexpected_cfgs = { level = "allow", check-cfg = ["cfg(loom)"] }
+
+[workspace]

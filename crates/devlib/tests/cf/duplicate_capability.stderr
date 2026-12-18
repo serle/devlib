@@ -1,0 +1,5 @@
+error: capability `cuda:init` is named twice in one table
+ --> tests/cf/duplicate_capability.rs:2:101
+  |
+2 | #[devlib::table(library = devlib_cuda::Cuda, requires("cuda:init" = devlib::Version::number(12020), "cuda:init" = devlib::Version::nu...
+  |                                                                                                     ^^^^^^^^^^^

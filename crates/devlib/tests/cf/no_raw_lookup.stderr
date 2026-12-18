@@ -1,0 +1,5 @@
+error[E0425]: cannot find function `dlsym` in crate `devlib`
+ --> tests/cf/no_raw_lookup.rs:3:21
+  |
+3 |     let f = devlib::dlsym(c"cuMemCreate");
+  |                     ^^^^^ not found in `devlib`

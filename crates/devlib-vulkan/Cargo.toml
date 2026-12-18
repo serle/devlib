@@ -1,0 +1,39 @@
+[package]
+name = "devlib-vulkan"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Vulkan for devlib: the loader, 60 catalogued commands, and counted owners of instances, devices, memory, images, semaphores and queues"
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+documentation = "https://docs.rs/devlib-vulkan"
+keywords = ["vulkan", "gpu", "dma-buf", "ffi", "driver"]
+categories = ["external-ffi-bindings", "hardware-support"]
+include = ["src/**", "build.rs", "README.md", "LICENSE-*", "NOTICE", "LICENSES/**"]
+# One declaration of the library per binary: Cargo refuses a second copy of this crate in one
+# build.
+links = "devlib-libvulkan.so.1"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+devlib = { path = "../devlib", version = "0.1.0" }
+worldports = { git = "https://github.com/serle/worldports" }
+
+# The error types' `Display` and `Error`.
+[dependencies]
+thiserror = "2"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+# By path for the same reason as above; `test_util` is what gives a test's world its parts.
+worldports-host = { git = "https://github.com/serle/worldports", features = ["test_util"] }
+# The test kit every family's tests share.
+devlib = { path = "../devlib", features = ["test_util"] }
+libc = "0.2.191"
+
+[features]
+# The tests that run work on a GPU.
+test_hw = []

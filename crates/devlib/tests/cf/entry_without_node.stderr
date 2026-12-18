@@ -1,0 +1,19 @@
+error[E0080]: evaluation panicked: a library that versions its symbols (Dlvsym) needs each entry's #[devlib(node = "…")]
+ --> tests/cf/entry_without_node.rs:3:12
+  |
+3 | struct T { ibv_reg_mr: unsafe extern "C" fn() }
+  |            ^^^^^^^^^^ evaluation of `_` failed inside this call
+  |
+note: inside `check_entry`
+ --> $RUST/core/src/panic.rs
+  |
+  |           $crate::panicking::panic_fmt($crate::const_format_args!($($t)+));
+  |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the failure occurred here
+  |
+ ::: src/decl/mod.rs
+  |
+  | /     assert!(
+  | |         !dlvsym || !node.is_empty(),
+  | |         "a library that versions its symbols (Dlvsym) needs each entry's #[devlib(node = \"…\")]"
+  | |     );
+  | |_____- in this macro invocation

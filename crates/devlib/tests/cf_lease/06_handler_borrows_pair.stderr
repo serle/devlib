@@ -1,0 +1,5 @@
+error[E0308]: mismatched types
+ --> tests/cf_lease/06_handler_borrows_pair.rs:8:17
+  |
+8 |     let mut h = |_: u32, _: Status, _: &mut W8| { pair.borrow_mut().take(); };
+  |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ recursive type with infinite-size name

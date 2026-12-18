@@ -1,0 +1,38 @@
+[package]
+name = "devlib-nvml"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "NVIDIA's NVML declared for devlib, as far as BAR1's total and free bytes: the version, a counted start, a device by UUID, and the one query"
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+documentation = "https://docs.rs/devlib-nvml"
+keywords = ["nvml", "gpu", "nvidia", "ffi", "driver"]
+categories = ["external-ffi-bindings", "hardware-support"]
+include = ["src/**", "build.rs", "README.md", "LICENSE-*"]
+# One declaration of the library per binary: Cargo refuses a second copy of this crate in one
+# build.
+links = "devlib-libnvidia-ml.so.1"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+devlib = { path = "../devlib", version = "0.1.0" }
+worldports = { git = "https://github.com/serle/worldports" }
+
+# The error types' `Display` and `Error`.
+[dependencies]
+thiserror = "2"
+
+[features]
+# No test is behind it: BAR1's query changes nothing on the card, so its test always runs.
+test_hw = []
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+# By path for the same reason as above; `test_util` is what gives a test's world its observer.
+worldports-host = { git = "https://github.com/serle/worldports", features = ["test_util"] }
+# The checks against the installed headers that every family's tests share.
+devlib = { path = "../devlib", features = ["test_util"] }

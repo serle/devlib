@@ -1,0 +1,16 @@
+error[E0080]: evaluation panicked: this entry is newer than the table's floor, so a library that meets the floor may lack it: raise a row of `requires(..)` to the entry's node or version, or write the field as `Option<_>`
+ --> tests/cf/catalogued_since_above_floor.rs:3:23
+  |
+3 | struct T { cuInit: _, cuGreenCtxCreate: _ }
+  |                       ^^^^^^^^^^^^^^^^ evaluation of `_` failed inside this call
+  |
+note: inside `devlib::__private::check_floor::<T, cuGreenCtxCreate>`
+ --> $RUST/core/src/panic.rs
+  |
+  |         $crate::panicking::panic_display(&$arg);
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the failure occurred here
+  |
+ ::: src/catalogue.rs
+  |
+  |         assert!(covered, "{}", NEWER);
+  |         ----------------------------- in this macro invocation

@@ -1,0 +1,5 @@
+error: an entry names its node once
+ --> tests/cf/entry_node_twice.rs:4:36
+  |
+4 |     #[devlib(node = "IBVERBS_1.1", node = "IBVERBS_1.1")]
+  |                                    ^^^^^^^^^^^^^^^^^^^^

@@ -1,0 +1,23 @@
+[package]
+name = "gpu-vulkan"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+description = "Test only: Vulkan memory imported into CUDA by opaque descriptor, and what CUDA cannot do with it"
+license.workspace = true
+
+# The two families meet only here: neither depends on the other, and the core names neither.
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+devlib = { path = "../../../crates/devlib", features = ["test_util"] }
+devlib-cuda = { path = "../../../crates/devlib-cuda" }
+devlib-vulkan = { path = "../../../crates/devlib-vulkan" }
+worldports = { git = "https://github.com/serle/worldports" }
+worldports-host = { git = "https://github.com/serle/worldports", features = ["test_util"] }
+
+[features]
+# The test drives the GPU through two libraries, so it runs only where asked.
+test_hw = []
+
+[lints]
+workspace = true

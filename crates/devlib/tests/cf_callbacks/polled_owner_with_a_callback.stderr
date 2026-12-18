@@ -1,0 +1,5 @@
+error: `acme_submit` calls back and runs in `Queue`, which is `delivery: polled`: a polled owner's library calls no function, it hands the context back as data (`lends: { until: { row: .., in: .. } }`)
+  --> tests/cf_callbacks/polled_owner_with_a_callback.rs:14:79
+   |
+14 |             calls_back: { with: cb_fn, context: cb_arg, times: once, runs_in: Queue },
+   |                                                                               ^^^^^

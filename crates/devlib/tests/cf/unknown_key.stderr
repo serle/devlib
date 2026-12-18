@@ -1,0 +1,5 @@
+error: unknown key `floor`; expected one of library, requires, per_handle
+ --> tests/cf/unknown_key.rs:2:46
+  |
+2 | #[devlib::table(library = devlib_cuda::Cuda, floor = 12020)]
+  |                                              ^^^^^

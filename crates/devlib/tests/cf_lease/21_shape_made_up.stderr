@@ -1,0 +1,30 @@
+error[E0277]: the trait bound `Mine: lease::delivery::sealed::Sealed` is not satisfied
+ --> tests/cf_lease/21_shape_made_up.rs:6:32
+  |
+6 | struct Mine; impl Delivery for Mine {}
+  |                                ^^^^ unsatisfied trait bound
+  |
+help: the trait `lease::delivery::sealed::Sealed` is not implemented for `Mine`
+ --> tests/cf_lease/21_shape_made_up.rs:6:1
+  |
+6 | struct Mine; impl Delivery for Mine {}
+  | ^^^^^^^^^^^
+help: the following other types implement trait `lease::delivery::sealed::Sealed`
+ --> src/lease/delivery.rs
+  |
+  | impl<H> sealed::Sealed for Inline<H> {}
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Inline<H>`
+  | impl sealed::Sealed for Polled {}
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Polled`
+  | impl<H> sealed::Sealed for Concurrent<H> {}
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Concurrent<H>`
+note: required by a bound in `devlib::lease::Delivery`
+ --> src/lease/delivery.rs
+  |
+  | pub trait Delivery: sealed::Sealed {}
+  |                     ^^^^^^^^^^^^^^ required by this bound in `Delivery`
+  = note: `Delivery` is a "sealed trait", because to implement it you also need to implement `devlib::lease::delivery::sealed::Sealed`, which is not accessible; this is usually done to force you to use one of the provided types that already implement it
+  = help: the following types implement the trait:
+            devlib::lease::Inline<H>
+            devlib::lease::Polled
+            devlib::lease::Concurrent<H>

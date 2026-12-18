@@ -1,0 +1,9 @@
+[package]
+name = "beta"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+devlib.workspace = true
+worldports.workspace = true

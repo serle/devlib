@@ -1,0 +1,5 @@
+error: #[devlib::table] derives Clone and Copy itself: remove this derive
+ --> tests/cf/derive_clash.rs:3:10
+  |
+3 | #[derive(Clone, Debug)]
+  |          ^^^^^

@@ -1,0 +1,5 @@
+error: `times: twice`: `times` is `once` or `at_most_once` or `many`
+  --> tests/cf_callbacks/times_made_up.rs:14:64
+   |
+14 |             calls_back: { with: cb_fn, context: cb_arg, times: twice, runs_in: Queue },
+   |                                                                ^^^^^

@@ -1,0 +1,5 @@
+error[E0599]: no method named `close` found for mutable reference `&mut devlib::__private::fixtures::lease::Within<'_, u32, 8>` in the current scope
+ --> tests/cf_lease/10_within_cannot_close.rs:7:53
+  |
+7 |     let mut h = |_: u32, _: Status, w: &mut W8| { w.close(); };
+  |                                                     ^^^^^ method not found in `&mut devlib::__private::fixtures::lease::Within<'_, u32, 8>`

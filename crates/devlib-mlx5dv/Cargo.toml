@@ -1,0 +1,49 @@
+[package]
+name = "devlib-mlx5dv"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "libmlx5's direct interface declared for devlib, and a ConnectX's send queue and completion queue driven without a library call"
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+documentation = "https://docs.rs/devlib-mlx5dv"
+keywords = ["rdma", "mlx5", "connectx", "nic", "ffi"]
+categories = ["external-ffi-bindings", "network-programming", "hardware-support"]
+include = ["src/**", "build.rs", "README.md", "LICENSE-*", "NOTICE", "LICENSES/**"]
+# One declaration of the library per binary: Cargo refuses a second copy of this crate in one
+# build.
+links = "devlib-libmlx5.so.1"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+devlib = { path = "../devlib", version = "0.1.0" }
+# How a queue is rung: a crate of its own, for a device's own code rings one too.
+devlib-doorbell = { path = "../devlib-doorbell", version = "0.1.0" }
+# The queue pair and the completion queue that are driven, and the registrations.
+devlib-ibverbs = { path = "../devlib-ibverbs", version = "0.1.0" }
+worldports = { git = "https://github.com/serle/worldports" }
+
+# The error types' `Display` and `Error`.
+[dependencies]
+thiserror = "2"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+# By path for the same reason as above; `test_util` is what gives a test's world its observer.
+worldports-host = { git = "https://github.com/serle/worldports", features = ["test_util"] }
+# The checks against the installed headers that every family's tests share.
+devlib = { path = "../devlib", features = ["test_util"] }
+# The test of each row's exact symbol asks the library itself, beside devlib.
+libc = "0.2.191"
+
+# Compiled to assembly by tests/codegen.rs, which counts what a program's hot path becomes.
+[[example]]
+name = "hot_path"
+crate-type = ["lib"]
+
+[features]
+# Tests that send traffic between two ports of a card, so they run only where asked.
+test_hw = []

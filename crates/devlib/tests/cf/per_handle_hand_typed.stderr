@@ -1,0 +1,5 @@
+error: `per_handle` is for a table over a catalogue, whose entries are written `name: _`: a slot's type is its catalogue's
+ --> tests/cf/per_handle_hand_typed.rs:2:52
+  |
+2 | #[devlib::table(library = devlib_ibverbs::Ibverbs, per_handle(handle = *mut devlib_ibverbs::abi::ibv_context))]
+  |                                                    ^^^^^^^^^^

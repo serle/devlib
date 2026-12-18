@@ -1,0 +1,5 @@
+error[E0599]: no method named `poll` found for mutable reference `&mut devlib::__private::fixtures::lease::Within<'_, u32, 8>` in the current scope
+ --> tests/cf_lease/09_within_cannot_poll.rs:7:53
+  |
+7 |     let mut h = |_: u32, _: Status, w: &mut W8| { w.poll(0); };
+  |                                                     ^^^^ method not found in `&mut devlib::__private::fixtures::lease::Within<'_, u32, 8>`

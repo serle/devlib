@@ -1,0 +1,5 @@
+error: `until: calls_back` on `acme_count`, which has no `calls_back:`: a lease ends at the row's callback, or where a named row hands the context back (`until: { row: <row>, in: <argument or field> }`)
+  --> tests/cf_callbacks/lends_until_callback_without_one.rs:28:41
+   |
+28 |             lends: { memory: [], until: calls_back, refused: kept },
+   |                                         ^^^^^^^^^^

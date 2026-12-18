@@ -1,0 +1,7 @@
+error: missing key `library`: #[devlib::table(library = devlib_cuda::Cuda, requires(…))]; the keys are library, requires, per_handle
+ --> tests/cf/missing_key.rs:2:1
+  |
+2 | #[devlib::table(requires())]
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: this error originates in the attribute macro `devlib::table` (in Nightly builds, run with -Z macro-backtrace for more info)

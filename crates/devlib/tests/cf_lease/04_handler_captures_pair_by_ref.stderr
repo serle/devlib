@@ -1,0 +1,12 @@
+error[E0506]: cannot assign to `slot` because it is borrowed
+  --> tests/cf_lease/04_handler_captures_pair_by_ref.rs:9:5
+   |
+ 8 |     let mut drops_it = || { slot = None; };          // what a callback would do
+   |                        --   ---- borrow occurs due to use in closure
+   |                        |
+   |                        `slot` is borrowed here
+ 9 |     slot = Some(Pair::new(&c, s, 64));
+   |     ^^^^ `slot` is assigned to here but it was already borrowed
+10 |     slot.as_mut().unwrap().poll(0, &mut h);
+11 |     drops_it(); }
+   |     -------- borrow later used here

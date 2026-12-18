@@ -1,0 +1,9 @@
+[build]
+target = "bpfel-unknown-none"
+
+[unstable]
+build-std = ["core"]
+
+[env]
+# Keep `.BTF` and `.BTF.ext`, drop the `.debug_*` sections.
+BPF_STRIP_DWARF = "1"

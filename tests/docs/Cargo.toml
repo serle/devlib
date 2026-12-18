@@ -1,0 +1,31 @@
+[package]
+name = "docs"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+description = "Test only: the programs in the README, the guide and the crates' READMEs, compiled, and their links"
+license.workspace = true
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+devlib = { path = "../../crates/devlib", features = ["firmware", "test_util"] }
+devlib-bpf = { path = "../../crates/devlib-bpf" }
+devlib-cuda = { path = "../../crates/devlib-cuda" }
+devlib-doca = { path = "../../crates/devlib-doca" }
+devlib-doorbell = { path = "../../crates/devlib-doorbell" }
+devlib-dpdk = { path = "../../crates/devlib-dpdk" }
+devlib-efvi = { path = "../../crates/devlib-efvi" }
+devlib-ibverbs = { path = "../../crates/devlib-ibverbs" }
+devlib-mlx5dv = { path = "../../crates/devlib-mlx5dv" }
+devlib-nvml = { path = "../../crates/devlib-nvml" }
+devlib-nvshmem = { path = "../../crates/devlib-nvshmem" }
+devlib-opae = { path = "../../crates/devlib-opae" }
+devlib-spdk = { path = "../../crates/devlib-spdk" }
+devlib-vulkan = { path = "../../crates/devlib-vulkan" }
+devlib-wayland = { path = "../../crates/devlib-wayland" }
+devlib-xrt = { path = "../../crates/devlib-xrt" }
+worldports = { git = "https://github.com/serle/worldports" }
+worldports-host = { git = "https://github.com/serle/worldports", features = ["test_util"] }
+
+[lints]
+workspace = true

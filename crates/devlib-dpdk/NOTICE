@@ -1,0 +1,26 @@
+devlib-dpdk
+
+This crate declares DPDK's exported functions and C types for devlib. It links no DPDK code:
+the libraries are opened at run time.
+
+Parts of it are transcribed from the headers of DPDK 25.11, which are under the BSD-3-Clause
+licence (LICENSES/BSD-3-Clause.txt): the C types in src/abi/, and the three header functions
+written again in Rust in src/inline.rs (rte_eth_rx_burst, rte_eth_tx_burst and
+rte_pktmbuf_alloc_bulk, with the pool's cache they read). Those files carry the SPDX line
+and these copyright lines of the headers they follow:
+
+  rte_ethdev.h         Copyright(c) 2010-2017 Intel Corporation
+  rte_ethdev_core.h    Copyright(c) 2017 Intel Corporation
+  rte_ether.h          Copyright(c) 2010-2014 Intel Corporation
+  rte_eal.h            Copyright(c) 2010-2018 Intel Corporation
+  rte_launch.h         Copyright(c) 2010-2014 Intel Corporation
+  rte_epoll.h          Copyright(C) 2021 Marvell International Ltd.
+  rte_dev.h            Copyright(c) 2014 6WIND S.A.
+  rte_mempool.h        Copyright(c) 2010-2014 Intel Corporation.
+                       Copyright(c) 2016 6WIND S.A.
+                       Copyright(c) 2022 SmartShare Systems
+  rte_mbuf.h,          Copyright(c) 2010-2014 Intel Corporation.
+  rte_mbuf_core.h      Copyright 2014 6WIND S.A.
+  rte_mbuf_dyn.h       Copyright 2019 6WIND S.A.
+  rte_flow.h           Copyright 2016 6WIND S.A.
+                       Copyright 2016 Mellanox Technologies, Ltd

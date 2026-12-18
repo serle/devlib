@@ -1,0 +1,35 @@
+[package]
+name = "devlib-macros"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "devlib's proc-macro companion: `#[devlib::table]`, `library!`, `catalogue!` and `abi!`"
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+documentation = "https://docs.rs/devlib-macros"
+keywords = ["ffi", "dlopen", "driver", "macros"]
+categories = ["external-ffi-bindings", "hardware-support"]
+include = ["src/**", "README.md", "LICENSE-*"]
+
+[lib]
+proc-macro = true
+
+[dependencies]
+proc-macro2 = "1"
+quote = "1"
+syn = { version = "3", features = ["full"] }
+
+[lints.rust]
+missing_docs = "warn"
+unused_qualifications = "warn"
+
+[lints.clippy]
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+unwrap_used = "warn"
+doc_markdown = "warn"
+missing_errors_doc = "warn"
+missing_panics_doc = "warn"
+too_long_first_doc_paragraph = "warn"

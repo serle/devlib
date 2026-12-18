@@ -1,0 +1,16 @@
+error[E0080]: evaluation panicked: an entry's `since` is above every row of its table
+ --> tests/cf/entry_since_above_rows.rs:5:22
+  |
+5 |     #[devlib(since = Version::number(12040))]
+  |                      ^^^^^^^ evaluation of `_` failed inside this call
+  |
+note: inside `check_since`
+ --> $RUST/core/src/panic.rs
+  |
+  |         $crate::panicking::panic_fmt($crate::const_format_args!($($t)+));
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the failure occurred here
+  |
+ ::: src/decl/mod.rs
+  |
+  |         assert!(!above, "an entry's `since` is above every row of its table");
+  |         --------------------------------------------------------------------- in this macro invocation

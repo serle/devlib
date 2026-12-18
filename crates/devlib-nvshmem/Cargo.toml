@@ -1,0 +1,35 @@
+[package]
+name = "devlib-nvshmem"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+# Not proven against its library: not published.
+publish = false
+description = "NVSHMEM's host library declared for devlib: the library, its release read as three numbers, and its line of a status report"
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+documentation = "https://docs.rs/devlib-nvshmem"
+keywords = ["nvshmem", "gpu", "nvidia", "ffi", "driver"]
+categories = ["external-ffi-bindings", "hardware-support"]
+include = ["src/**", "build.rs", "README.md", "LICENSE-*"]
+# One declaration of the library per binary: Cargo refuses a second copy of this crate in one
+# build.
+links = "devlib-libnvshmem_host.so"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+devlib = { path = "../devlib", version = "0.1.0" }
+worldports = { git = "https://github.com/serle/worldports" }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+# By path for the same reason as above; `test_util` is what gives a test's world its parts.
+worldports-host = { git = "https://github.com/serle/worldports", features = ["test_util"] }
+# The test kit every family's tests share.
+devlib = { path = "../devlib", features = ["test_util"] }
+
+[features]
+# No test is behind it yet: a test that starts NVSHMEM on a GPU and a NIC will be.
+test_hw = []

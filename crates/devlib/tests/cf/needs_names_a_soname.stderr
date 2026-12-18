@@ -1,0 +1,5 @@
+error: this file is one of the library's `sonames`, which are in its set already: `needs` lists the others
+ --> tests/cf/needs_names_a_soname.rs:5:13
+  |
+5 |     needs: ["libblock.so.4"],
+  |             ^^^^^^^^^^^^^^^

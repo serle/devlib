@@ -1,0 +1,40 @@
+[package]
+name = "devlib-bpf"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "libbpf declared for devlib: its object, map, XDP link and ring buffer calls as world calls, their C types, and five owners"
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+documentation = "https://docs.rs/devlib-bpf"
+keywords = ["bpf", "ebpf", "libbpf", "xdp", "ffi"]
+categories = ["external-ffi-bindings", "os::linux-apis"]
+include = ["src/**", "build.rs", "README.md", "LICENSE-*", "NOTICE", "LICENSES/**"]
+# One declaration of the library per binary: Cargo refuses a second copy of this crate in one
+# build.
+links = "devlib-libbpf.so.1"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+devlib = { path = "../devlib", version = "0.1.0" }
+worldports = { git = "https://github.com/serle/worldports" }
+
+# The error types' `Display` and `Error`.
+[dependencies]
+thiserror = "2"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+# By path for the same reason as above; `test_util` is what gives a test's world its parts.
+worldports-host = { git = "https://github.com/serle/worldports", features = ["test_util"] }
+# The test kit every family's tests share.
+devlib = { path = "../devlib", features = ["test_util"] }
+# A test's own calls: the symbols asked beside devlib, and the printer's `vsnprintf`.
+libc = "0.2.191"
+
+[features]
+# The test on a real network port (`tests/port.rs`): an attach disturbs the port it is given.
+test_hw = []

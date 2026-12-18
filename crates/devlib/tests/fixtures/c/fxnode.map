@@ -1,0 +1,5 @@
+/* Oldest first; each node inherits the one before it. */
+FXNODE_1.1 { global: fxnode_a; local: *; };
+FXNODE_1.9 { global: fxnode_b; } FXNODE_1.1;
+FXNODE_1.12 { global: fxnode_a; fxnode_c; } FXNODE_1.9;
+FXNODE_PRIVATE_7 { global: fxnode_private; } FXNODE_1.12;

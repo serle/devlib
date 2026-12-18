@@ -1,0 +1,49 @@
+# Where DPDK 25.11.3 calls the program's callbacks, read from its source: the list behind each
+# row's `dispatches:` in the catalogue. `tests/doors.rs` compares it with the installed source.
+#
+# door  <owner> | <row> | <file>:<line> | <text on that line>
+#   The row can run the owner's callbacks, because its code reaches this line.
+# calls <callback type> | <pattern> [| <pattern> ..]
+#   Every spelling by which the library calls a function of this type.
+# sites <pattern> | <file> | <every line of the file that holds the pattern>
+#   Every place a pattern appears, in every file under `scope`. A line that moves, comes or
+#   goes, in a listed file or in one that had none, fails the lane: read the new place, and
+#   say which rows reach it.
+# scope <directory> ..
+#   The directories of the source that are searched, every .c and .h file under them.
+
+scope lib/ethdev lib/eal lib/mbuf lib/mempool
+
+# A queue's receive and transmit callbacks: one call each, in the exported halves of the
+# burst functions, which the header's inline bursts call when a queue has callbacks.
+calls rte_rx_callback_fn | cb->fn.rx(
+calls rte_tx_callback_fn | cb->fn.tx(
+sites cb->fn.rx( | lib/ethdev/ethdev_private.c | 314
+sites cb->fn.tx( | lib/ethdev/ethdev_private.c | 337
+door Port | rte_eth_call_rx_callbacks | lib/ethdev/ethdev_private.c:314 | nb_rx = cb->fn.rx(port_id, queue_id, rx_pkts, nb_rx,
+door Port | rte_eth_call_tx_callbacks | lib/ethdev/ethdev_private.c:337 | nb_pkts = cb->fn.tx(port_id, queue_id, tx_pkts, nb_pkts,
+# The header's inline bursts (the catalogue's `rx_burst` and `tx_burst`, which are written
+# again in Rust and are no row of the prototypes) reach them at rte_ethdev.h:6396 and :6730.
+
+# The driver's own burst and dequeue functions, which the catalogue's inline rows call
+# through the fast-path table: no function of the program's.
+calls eth_rx_burst_t | ->rx_pkt_burst(
+calls eth_tx_burst_t | ->tx_pkt_burst(
+calls rte_mempool_dequeue_t | ops->dequeue(
+
+# An external buffer's free callback runs in whichever call drops the last reference. The
+# memory header's `free_cb` in rte_mempool.c is another type with the same field name.
+calls rte_mbuf_extbuf_free_callback_t | ->free_cb(
+
+# A worker's function runs on its lcore's thread, once; an interrupt's on the EAL's thread.
+calls lcore_function_t | f(fct_arg)
+calls rte_mempool_mem_cb_t | mem_cb(
+calls rte_intr_event_cb_t | cb_fun(
+sites ->rx_pkt_burst( | lib/ethdev/rte_ethdev.h | 6379
+sites ->tx_pkt_burst( | lib/ethdev/rte_ethdev.h | 6738
+sites ops->dequeue( | lib/mempool/rte_mempool.h | 793
+sites ->free_cb( | lib/mbuf/rte_mbuf.h | 1322
+sites ->free_cb( | lib/mempool/rte_mempool.c | 296
+sites f(fct_arg) | lib/eal/common/eal_common_thread.c | 199
+sites mem_cb( | lib/mempool/rte_mempool.c | 202 212
+sites cb_fun( | lib/eal/linux/eal_interrupts.c | 1305

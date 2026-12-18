@@ -1,0 +1,11 @@
+error[E0502]: cannot borrow `c` as mutable because it is also borrowed as immutable
+ --> tests/cf_lease/13_parent_detached_in_handler.rs:7:17
+  |
+6 |     let mut pair = Pair::new(c.as_ref().unwrap(), s, 64);
+  |                              - immutable borrow occurs here
+7 |     let mut h = |_: u32, _: Status, _: &mut W8| { if let Some(c) = c.take() { c.detach() } };
+  |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                    - second borrow occurs due to use of `c` in closure
+  |                 |
+  |                 mutable borrow occurs here
+8 |     pair.poll(0, &mut h); }
+  |     ---- immutable borrow later used here

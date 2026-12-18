@@ -1,0 +1,5 @@
+error: `context: arg` names no argument of `acme_submit`
+  --> tests/cf_callbacks/context_no_argument.rs:14:49
+   |
+14 |             calls_back: { with: cb_fn, context: arg, times: once, runs_in: Queue },
+   |                                                 ^^^

@@ -1,0 +1,5 @@
+error: `Queue` is `delivery: concurrent` and `thread: caller`: a concurrent dispatcher's callbacks run on a thread of the library's (`thread: library`), and an inline or polled one's on the caller's (`thread: caller`)
+ --> tests/cf_callbacks/concurrent_on_the_callers_thread.rs:7:73
+  |
+7 |         Queue: { handle: abi::acme_queue, delivery: concurrent, thread: caller, at_destroy: runs, inside: [acme_submit] },
+  |                                                                         ^^^^^^

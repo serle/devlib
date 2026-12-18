@@ -1,0 +1,40 @@
+[package]
+name = "devlib-ibverbs"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "libibverbs, the RDMA verbs library, declared for devlib: its version nodes, its entries as world calls, and its C types"
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+documentation = "https://docs.rs/devlib-ibverbs"
+keywords = ["rdma", "infiniband", "ibverbs", "roce", "ffi"]
+categories = ["external-ffi-bindings", "network-programming", "hardware-support"]
+include = ["src/**", "build.rs", "README.md", "LICENSE-*", "NOTICE", "LICENSES/**"]
+# One declaration of the library per binary: Cargo refuses a second copy of this crate in one
+# build.
+links = "devlib-libibverbs.so.1"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+devlib = { path = "../devlib", version = "0.1.0" }
+worldports = { git = "https://github.com/serle/worldports" }
+
+# The error types' `Display` and `Error`.
+[dependencies]
+thiserror = "2"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+# By path for the same reason as above; `test_util` is what gives a test's world its observer.
+worldports-host = { git = "https://github.com/serle/worldports", features = ["test_util"] }
+# The checks against the installed headers that every family's tests share.
+devlib = { path = "../devlib", features = ["test_util"] }
+# The test of each row's exact symbol asks the library itself, beside devlib.
+libc = "0.2.191"
+
+[features]
+# Tests that drive a card: they send traffic or change a port, so they run only where asked.
+test_hw = []

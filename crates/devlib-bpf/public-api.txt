@@ -1,0 +1,809 @@
+pub mod devlib_bpf
+pub mod devlib_bpf::abi
+#[repr(C)] pub struct devlib_bpf::abi::bpf_link
+#[repr(C)] pub struct devlib_bpf::abi::bpf_map
+#[repr(transparent)] pub struct devlib_bpf::abi::bpf_map_type(pub core::ffi::primitives::c_uint)
+impl devlib_bpf::abi::bpf_map_type
+pub const devlib_bpf::abi::bpf_map_type::ARENA: Self
+pub const devlib_bpf::abi::bpf_map_type::ARRAY: Self
+pub const devlib_bpf::abi::bpf_map_type::HASH: Self
+pub const devlib_bpf::abi::bpf_map_type::RINGBUF: Self
+pub const devlib_bpf::abi::bpf_map_type::UNSPEC: Self
+pub const devlib_bpf::abi::bpf_map_type::XSKMAP: Self
+impl core::clone::Clone for devlib_bpf::abi::bpf_map_type
+pub fn devlib_bpf::abi::bpf_map_type::clone(&self) -> Self
+impl core::default::Default for devlib_bpf::abi::bpf_map_type
+pub fn devlib_bpf::abi::bpf_map_type::default() -> Self
+impl core::fmt::Debug for devlib_bpf::abi::bpf_map_type
+pub fn devlib_bpf::abi::bpf_map_type::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for devlib_bpf::abi::bpf_map_type
+#[repr(C)] pub struct devlib_bpf::abi::bpf_object
+#[repr(C)] pub struct devlib_bpf::abi::bpf_object_open_opts
+pub devlib_bpf::abi::bpf_object_open_opts::bpf_token_path: *const core::ffi::primitives::c_char
+pub devlib_bpf::abi::bpf_object_open_opts::btf_custom_path: *const core::ffi::primitives::c_char
+pub devlib_bpf::abi::bpf_object_open_opts::kconfig: *const core::ffi::primitives::c_char
+pub devlib_bpf::abi::bpf_object_open_opts::kernel_log_buf: *mut core::ffi::primitives::c_char
+pub devlib_bpf::abi::bpf_object_open_opts::kernel_log_level: u32
+pub devlib_bpf::abi::bpf_object_open_opts::kernel_log_size: usize
+pub devlib_bpf::abi::bpf_object_open_opts::object_name: *const core::ffi::primitives::c_char
+pub devlib_bpf::abi::bpf_object_open_opts::pin_root_path: *const core::ffi::primitives::c_char
+pub devlib_bpf::abi::bpf_object_open_opts::relaxed_maps: bool
+pub devlib_bpf::abi::bpf_object_open_opts::sz: usize
+impl devlib_bpf::abi::bpf_object_open_opts
+pub fn devlib_bpf::abi::bpf_object_open_opts::sized() -> Self
+impl core::clone::Clone for devlib_bpf::abi::bpf_object_open_opts
+pub fn devlib_bpf::abi::bpf_object_open_opts::clone(&self) -> Self
+impl core::default::Default for devlib_bpf::abi::bpf_object_open_opts
+pub fn devlib_bpf::abi::bpf_object_open_opts::default() -> Self
+impl core::marker::Copy for devlib_bpf::abi::bpf_object_open_opts
+#[repr(C)] pub struct devlib_bpf::abi::bpf_program
+#[repr(C)] pub struct devlib_bpf::abi::bpf_xdp_query_opts
+pub devlib_bpf::abi::bpf_xdp_query_opts::attach_mode: u8
+pub devlib_bpf::abi::bpf_xdp_query_opts::drv_prog_id: u32
+pub devlib_bpf::abi::bpf_xdp_query_opts::feature_flags: u64
+pub devlib_bpf::abi::bpf_xdp_query_opts::hw_prog_id: u32
+pub devlib_bpf::abi::bpf_xdp_query_opts::prog_id: u32
+pub devlib_bpf::abi::bpf_xdp_query_opts::skb_prog_id: u32
+pub devlib_bpf::abi::bpf_xdp_query_opts::sz: usize
+pub devlib_bpf::abi::bpf_xdp_query_opts::xdp_zc_max_segs: u32
+impl devlib_bpf::abi::bpf_xdp_query_opts
+pub fn devlib_bpf::abi::bpf_xdp_query_opts::sized() -> Self
+impl core::clone::Clone for devlib_bpf::abi::bpf_xdp_query_opts
+pub fn devlib_bpf::abi::bpf_xdp_query_opts::clone(&self) -> Self
+impl core::default::Default for devlib_bpf::abi::bpf_xdp_query_opts
+pub fn devlib_bpf::abi::bpf_xdp_query_opts::default() -> Self
+impl core::marker::Copy for devlib_bpf::abi::bpf_xdp_query_opts
+#[repr(transparent)] pub struct devlib_bpf::abi::libbpf_print_level(pub core::ffi::primitives::c_uint)
+impl devlib_bpf::abi::libbpf_print_level
+pub const devlib_bpf::abi::libbpf_print_level::DEBUG: Self
+pub const devlib_bpf::abi::libbpf_print_level::INFO: Self
+pub const devlib_bpf::abi::libbpf_print_level::WARN: Self
+impl core::clone::Clone for devlib_bpf::abi::libbpf_print_level
+pub fn devlib_bpf::abi::libbpf_print_level::clone(&self) -> Self
+impl core::default::Default for devlib_bpf::abi::libbpf_print_level
+pub fn devlib_bpf::abi::libbpf_print_level::default() -> Self
+impl core::fmt::Debug for devlib_bpf::abi::libbpf_print_level
+pub fn devlib_bpf::abi::libbpf_print_level::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for devlib_bpf::abi::libbpf_print_level
+#[repr(C)] pub struct devlib_bpf::abi::ring_buffer
+#[repr(C)] pub struct devlib_bpf::abi::ring_buffer_opts
+pub devlib_bpf::abi::ring_buffer_opts::sz: usize
+impl devlib_bpf::abi::ring_buffer_opts
+pub fn devlib_bpf::abi::ring_buffer_opts::sized() -> Self
+impl core::clone::Clone for devlib_bpf::abi::ring_buffer_opts
+pub fn devlib_bpf::abi::ring_buffer_opts::clone(&self) -> Self
+impl core::default::Default for devlib_bpf::abi::ring_buffer_opts
+pub fn devlib_bpf::abi::ring_buffer_opts::default() -> Self
+impl core::marker::Copy for devlib_bpf::abi::ring_buffer_opts
+pub const devlib_bpf::abi::BPF_ANY: u64
+pub const devlib_bpf::abi::BPF_EXIST: u64
+pub const devlib_bpf::abi::BPF_NOEXIST: u64
+pub const devlib_bpf::abi::CALLBACKS: [&[devlib::abi::Callback]; 2]
+pub const devlib_bpf::abi::HEADERS: &[&str]
+pub const devlib_bpf::abi::MACROS: &[(&str, u64)]
+pub const devlib_bpf::abi::NETDEV_XDP_ACT_BASIC: u64
+pub const devlib_bpf::abi::NETDEV_XDP_ACT_HW_OFFLOAD: u64
+pub const devlib_bpf::abi::NETDEV_XDP_ACT_NDO_XMIT: u64
+pub const devlib_bpf::abi::NETDEV_XDP_ACT_NDO_XMIT_SG: u64
+pub const devlib_bpf::abi::NETDEV_XDP_ACT_REDIRECT: u64
+pub const devlib_bpf::abi::NETDEV_XDP_ACT_RX_SG: u64
+pub const devlib_bpf::abi::NETDEV_XDP_ACT_XSK_ZEROCOPY: u64
+pub const devlib_bpf::abi::TYPES: [&[devlib::abi::Type]; 2]
+pub const devlib_bpf::abi::XDP_ATTACHED_DRV: u8
+pub const devlib_bpf::abi::XDP_ATTACHED_SKB: u8
+pub type devlib_bpf::abi::libbpf_print_fn_t = fn(devlib_bpf::abi::libbpf_print_level, *const core::ffi::primitives::c_char, core::ffi::va_list::VaList<'_>) -> core::ffi::primitives::c_int
+pub type devlib_bpf::abi::ring_buffer_sample_fn = fn(*mut core::ffi::c_void, *mut core::ffi::c_void, usize) -> core::ffi::primitives::c_int
+pub mod devlib_bpf::codes
+pub use devlib_bpf::codes::<<devlib::errno::*>>
+pub const devlib_bpf::codes::ALL: &[(&str, core::num::nonzero::NonZeroI32)]
+pub const devlib_bpf::codes::ENDIAN: core::num::nonzero::NonZeroI32
+pub const devlib_bpf::codes::FORMAT: core::num::nonzero::NonZeroI32
+pub const devlib_bpf::codes::INTERNAL: core::num::nonzero::NonZeroI32
+pub const devlib_bpf::codes::INVSEQ: core::num::nonzero::NonZeroI32
+pub const devlib_bpf::codes::KVER: core::num::nonzero::NonZeroI32
+pub const devlib_bpf::codes::KVERSION: core::num::nonzero::NonZeroI32
+pub const devlib_bpf::codes::LIBELF: core::num::nonzero::NonZeroI32
+pub const devlib_bpf::codes::LOAD: core::num::nonzero::NonZeroI32
+pub const devlib_bpf::codes::NLPARSE: core::num::nonzero::NonZeroI32
+pub const devlib_bpf::codes::PROG2BIG: core::num::nonzero::NonZeroI32
+pub const devlib_bpf::codes::PROGTYPE: core::num::nonzero::NonZeroI32
+pub const devlib_bpf::codes::RELOC: core::num::nonzero::NonZeroI32
+pub const devlib_bpf::codes::VERIFY: core::num::nonzero::NonZeroI32
+pub const devlib_bpf::codes::WRNGPID: core::num::nonzero::NonZeroI32
+pub enum devlib_bpf::Bpf
+impl devlib_bpf::Bpf
+pub const devlib_bpf::Bpf::CALLS: worldports::world::library_table::LibraryCalls
+pub const devlib_bpf::Bpf::CATALOGUE: &'static [devlib::catalogue::Columns]
+pub const devlib_bpf::Bpf::DISPATCHERS: &'static [devlib::callbacks::Dispatcher]
+pub const devlib_bpf::Bpf::ENTRIES: &'static [&'static str]
+pub const devlib_bpf::Bpf::PROTOTYPES: &'static [devlib::abi::Prototype]
+impl devlib_bpf::Bpf
+pub fn devlib_bpf::Bpf::open(&impl worldports::world::World) -> core::result::Result<&'static devlib::binding::Binding<Self>, devlib::error::LoadError>
+pub fn devlib_bpf::Bpf::open_by(&impl worldports::world::World, worldports::clock::timestamp::Timestamp) -> core::result::Result<&'static devlib::binding::Binding<Self>, devlib::error::LoadError>
+impl devlib::binding::Library for devlib_bpf::Bpf
+impl devlib::binding::sealed::Sealed for devlib_bpf::Bpf
+#[non_exhaustive] pub enum devlib_bpf::MapError
+pub devlib_bpf::MapError::Call(devlib_bpf::CallError)
+pub devlib_bpf::MapError::NotMappable
+pub devlib_bpf::MapError::NotMappable::flags: u32
+pub devlib_bpf::MapError::NotMappable::kind: devlib_bpf::abi::bpf_map_type
+pub devlib_bpf::MapError::NotSocketMap
+pub devlib_bpf::MapError::NotSocketMap::key_size: u32
+pub devlib_bpf::MapError::NotSocketMap::kind: devlib_bpf::abi::bpf_map_type
+pub devlib_bpf::MapError::NotSocketMap::value_size: u32
+impl devlib_bpf::MapError
+pub fn devlib_bpf::MapError::error(&self) -> core::option::Option<&core::io::error::Error>
+pub enum devlib_bpf::bpf_link__destroy
+impl devlib_bpf::bpf_link__destroy
+pub const devlib_bpf::bpf_link__destroy::ASYNC_ERRORS: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+impl devlib::catalogue::Catalogued for devlib_bpf::bpf_link__destroy
+pub type devlib_bpf::bpf_link__destroy::Library = devlib_bpf::Bpf
+pub type devlib_bpf::bpf_link__destroy::Raw = fn(*mut devlib_bpf::abi::bpf_link) -> i32
+pub const devlib_bpf::bpf_link__destroy::COLUMNS: devlib::catalogue::Columns
+impl worldports::world::library::LibraryCall for devlib_bpf::bpf_link__destroy
+pub type devlib_bpf::bpf_link__destroy::Fails = worldports::world::library::NegatedErrno
+pub type devlib_bpf::bpf_link__destroy::Handle = *mut devlib_bpf::abi::bpf_link
+pub type devlib_bpf::bpf_link__destroy::Returned = i32
+pub const devlib_bpf::bpf_link__destroy::CODES: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+pub const devlib_bpf::bpf_link__destroy::MAY_WAIT: bool
+pub const devlib_bpf::bpf_link__destroy::MOVES_OWNERSHIP: bool
+impl worldports::world::site::Call for devlib_bpf::bpf_link__destroy
+pub const devlib_bpf::bpf_link__destroy::ENTRY: &'static str
+pub enum devlib_bpf::bpf_map__delete_elem
+impl devlib_bpf::bpf_map__delete_elem
+pub const devlib_bpf::bpf_map__delete_elem::ASYNC_ERRORS: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+impl devlib::catalogue::Catalogued for devlib_bpf::bpf_map__delete_elem
+pub type devlib_bpf::bpf_map__delete_elem::Library = devlib_bpf::Bpf
+pub type devlib_bpf::bpf_map__delete_elem::Raw = fn(*const devlib_bpf::abi::bpf_map, *const core::ffi::c_void, usize, u64) -> i32
+pub const devlib_bpf::bpf_map__delete_elem::COLUMNS: devlib::catalogue::Columns
+impl worldports::world::library::LibraryCall for devlib_bpf::bpf_map__delete_elem
+pub type devlib_bpf::bpf_map__delete_elem::Fails = worldports::world::library::NegatedErrno
+pub type devlib_bpf::bpf_map__delete_elem::Handle = *const devlib_bpf::abi::bpf_map
+pub type devlib_bpf::bpf_map__delete_elem::Returned = i32
+pub const devlib_bpf::bpf_map__delete_elem::CODES: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+pub const devlib_bpf::bpf_map__delete_elem::MAY_WAIT: bool
+pub const devlib_bpf::bpf_map__delete_elem::MOVES_OWNERSHIP: bool
+impl worldports::world::site::Call for devlib_bpf::bpf_map__delete_elem
+pub const devlib_bpf::bpf_map__delete_elem::ENTRY: &'static str
+pub enum devlib_bpf::bpf_map__fd
+impl devlib_bpf::bpf_map__fd
+pub const devlib_bpf::bpf_map__fd::ASYNC_ERRORS: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+impl devlib::catalogue::Catalogued for devlib_bpf::bpf_map__fd
+pub type devlib_bpf::bpf_map__fd::Library = devlib_bpf::Bpf
+pub type devlib_bpf::bpf_map__fd::Raw = fn(*const devlib_bpf::abi::bpf_map) -> i32
+pub const devlib_bpf::bpf_map__fd::COLUMNS: devlib::catalogue::Columns
+impl worldports::world::library::LibraryCall for devlib_bpf::bpf_map__fd
+pub type devlib_bpf::bpf_map__fd::Fails = devlib::fails::NegatedOrBare
+pub type devlib_bpf::bpf_map__fd::Handle = *const devlib_bpf::abi::bpf_map
+pub type devlib_bpf::bpf_map__fd::Returned = i32
+pub const devlib_bpf::bpf_map__fd::CODES: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+pub const devlib_bpf::bpf_map__fd::MAY_WAIT: bool
+pub const devlib_bpf::bpf_map__fd::MOVES_OWNERSHIP: bool
+impl worldports::world::site::Call for devlib_bpf::bpf_map__fd
+pub const devlib_bpf::bpf_map__fd::ENTRY: &'static str
+pub enum devlib_bpf::bpf_map__initial_value
+impl devlib_bpf::bpf_map__initial_value
+pub const devlib_bpf::bpf_map__initial_value::ASYNC_ERRORS: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+impl devlib::catalogue::Catalogued for devlib_bpf::bpf_map__initial_value
+pub type devlib_bpf::bpf_map__initial_value::Library = devlib_bpf::Bpf
+pub type devlib_bpf::bpf_map__initial_value::Raw = fn(*const devlib_bpf::abi::bpf_map, *mut usize) -> *mut core::ffi::c_void
+pub const devlib_bpf::bpf_map__initial_value::COLUMNS: devlib::catalogue::Columns
+impl worldports::world::library::LibraryCall for devlib_bpf::bpf_map__initial_value
+pub type devlib_bpf::bpf_map__initial_value::Fails = worldports::world::library::CannotFail
+pub type devlib_bpf::bpf_map__initial_value::Handle = *const devlib_bpf::abi::bpf_map
+pub type devlib_bpf::bpf_map__initial_value::Returned = *mut core::ffi::c_void
+pub const devlib_bpf::bpf_map__initial_value::CODES: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+pub const devlib_bpf::bpf_map__initial_value::MAY_WAIT: bool
+pub const devlib_bpf::bpf_map__initial_value::MOVES_OWNERSHIP: bool
+impl worldports::world::site::Call for devlib_bpf::bpf_map__initial_value
+pub const devlib_bpf::bpf_map__initial_value::ENTRY: &'static str
+pub enum devlib_bpf::bpf_map__key_size
+impl devlib_bpf::bpf_map__key_size
+pub const devlib_bpf::bpf_map__key_size::ASYNC_ERRORS: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+impl devlib::catalogue::Catalogued for devlib_bpf::bpf_map__key_size
+pub type devlib_bpf::bpf_map__key_size::Library = devlib_bpf::Bpf
+pub type devlib_bpf::bpf_map__key_size::Raw = fn(*const devlib_bpf::abi::bpf_map) -> u32
+pub const devlib_bpf::bpf_map__key_size::COLUMNS: devlib::catalogue::Columns
+impl worldports::world::library::LibraryCall for devlib_bpf::bpf_map__key_size
+pub type devlib_bpf::bpf_map__key_size::Fails = worldports::world::library::CannotFail
+pub type devlib_bpf::bpf_map__key_size::Handle = *const devlib_bpf::abi::bpf_map
+pub type devlib_bpf::bpf_map__key_size::Returned = u32
+pub const devlib_bpf::bpf_map__key_size::CODES: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+pub const devlib_bpf::bpf_map__key_size::MAY_WAIT: bool
+pub const devlib_bpf::bpf_map__key_size::MOVES_OWNERSHIP: bool
+impl worldports::world::site::Call for devlib_bpf::bpf_map__key_size
+pub const devlib_bpf::bpf_map__key_size::ENTRY: &'static str
+pub enum devlib_bpf::bpf_map__lookup_elem
+impl devlib_bpf::bpf_map__lookup_elem
+pub const devlib_bpf::bpf_map__lookup_elem::ASYNC_ERRORS: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+impl devlib::catalogue::Catalogued for devlib_bpf::bpf_map__lookup_elem
+pub type devlib_bpf::bpf_map__lookup_elem::Library = devlib_bpf::Bpf
+pub type devlib_bpf::bpf_map__lookup_elem::Raw = fn(*const devlib_bpf::abi::bpf_map, *const core::ffi::c_void, usize, *mut core::ffi::c_void, usize, u64) -> i32
+pub const devlib_bpf::bpf_map__lookup_elem::COLUMNS: devlib::catalogue::Columns
+impl worldports::world::library::LibraryCall for devlib_bpf::bpf_map__lookup_elem
+pub type devlib_bpf::bpf_map__lookup_elem::Fails = worldports::world::library::NegatedErrno
+pub type devlib_bpf::bpf_map__lookup_elem::Handle = *const devlib_bpf::abi::bpf_map
+pub type devlib_bpf::bpf_map__lookup_elem::Returned = i32
+pub const devlib_bpf::bpf_map__lookup_elem::CODES: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+pub const devlib_bpf::bpf_map__lookup_elem::MAY_WAIT: bool
+pub const devlib_bpf::bpf_map__lookup_elem::MOVES_OWNERSHIP: bool
+impl worldports::world::site::Call for devlib_bpf::bpf_map__lookup_elem
+pub const devlib_bpf::bpf_map__lookup_elem::ENTRY: &'static str
+pub enum devlib_bpf::bpf_map__map_flags
+impl devlib_bpf::bpf_map__map_flags
+pub const devlib_bpf::bpf_map__map_flags::ASYNC_ERRORS: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+impl devlib::catalogue::Catalogued for devlib_bpf::bpf_map__map_flags
+pub type devlib_bpf::bpf_map__map_flags::Library = devlib_bpf::Bpf
+pub type devlib_bpf::bpf_map__map_flags::Raw = fn(*const devlib_bpf::abi::bpf_map) -> u32
+pub const devlib_bpf::bpf_map__map_flags::COLUMNS: devlib::catalogue::Columns
+impl worldports::world::library::LibraryCall for devlib_bpf::bpf_map__map_flags
+pub type devlib_bpf::bpf_map__map_flags::Fails = worldports::world::library::CannotFail
+pub type devlib_bpf::bpf_map__map_flags::Handle = *const devlib_bpf::abi::bpf_map
+pub type devlib_bpf::bpf_map__map_flags::Returned = u32
+pub const devlib_bpf::bpf_map__map_flags::CODES: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+pub const devlib_bpf::bpf_map__map_flags::MAY_WAIT: bool
+pub const devlib_bpf::bpf_map__map_flags::MOVES_OWNERSHIP: bool
+impl worldports::world::site::Call for devlib_bpf::bpf_map__map_flags
+pub const devlib_bpf::bpf_map__map_flags::ENTRY: &'static str
+pub enum devlib_bpf::bpf_map__max_entries
+impl devlib_bpf::bpf_map__max_entries
+pub const devlib_bpf::bpf_map__max_entries::ASYNC_ERRORS: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+impl devlib::catalogue::Catalogued for devlib_bpf::bpf_map__max_entries
+pub type devlib_bpf::bpf_map__max_entries::Library = devlib_bpf::Bpf
+pub type devlib_bpf::bpf_map__max_entries::Raw = fn(*const devlib_bpf::abi::bpf_map) -> u32
+pub const devlib_bpf::bpf_map__max_entries::COLUMNS: devlib::catalogue::Columns
+impl worldports::world::library::LibraryCall for devlib_bpf::bpf_map__max_entries
+pub type devlib_bpf::bpf_map__max_entries::Fails = worldports::world::library::CannotFail
+pub type devlib_bpf::bpf_map__max_entries::Handle = *const devlib_bpf::abi::bpf_map
+pub type devlib_bpf::bpf_map__max_entries::Returned = u32
+pub const devlib_bpf::bpf_map__max_entries::CODES: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+pub const devlib_bpf::bpf_map__max_entries::MAY_WAIT: bool
+pub const devlib_bpf::bpf_map__max_entries::MOVES_OWNERSHIP: bool
+impl worldports::world::site::Call for devlib_bpf::bpf_map__max_entries
+pub const devlib_bpf::bpf_map__max_entries::ENTRY: &'static str
+pub enum devlib_bpf::bpf_map__set_max_entries
+impl devlib_bpf::bpf_map__set_max_entries
+pub const devlib_bpf::bpf_map__set_max_entries::ASYNC_ERRORS: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+impl devlib::catalogue::Catalogued for devlib_bpf::bpf_map__set_max_entries
+pub type devlib_bpf::bpf_map__set_max_entries::Library = devlib_bpf::Bpf
+pub type devlib_bpf::bpf_map__set_max_entries::Raw = fn(*mut devlib_bpf::abi::bpf_map, u32) -> i32
+pub const devlib_bpf::bpf_map__set_max_entries::COLUMNS: devlib::catalogue::Columns
+impl worldports::world::library::LibraryCall for devlib_bpf::bpf_map__set_max_entries
+pub type devlib_bpf::bpf_map__set_max_entries::Fails = worldports::world::library::NegatedErrno
+pub type devlib_bpf::bpf_map__set_max_entries::Handle = *mut devlib_bpf::abi::bpf_map
+pub type devlib_bpf::bpf_map__set_max_entries::Returned = i32
+pub const devlib_bpf::bpf_map__set_max_entries::CODES: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+pub const devlib_bpf::bpf_map__set_max_entries::MAY_WAIT: bool
+pub const devlib_bpf::bpf_map__set_max_entries::MOVES_OWNERSHIP: bool
+impl worldports::world::site::Call for devlib_bpf::bpf_map__set_max_entries
+pub const devlib_bpf::bpf_map__set_max_entries::ENTRY: &'static str
+pub enum devlib_bpf::bpf_map__type
+impl devlib_bpf::bpf_map__type
+pub const devlib_bpf::bpf_map__type::ASYNC_ERRORS: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+impl devlib::catalogue::Catalogued for devlib_bpf::bpf_map__type
+pub type devlib_bpf::bpf_map__type::Library = devlib_bpf::Bpf
+pub type devlib_bpf::bpf_map__type::Raw = fn(*const devlib_bpf::abi::bpf_map) -> devlib_bpf::abi::bpf_map_type
+pub const devlib_bpf::bpf_map__type::COLUMNS: devlib::catalogue::Columns
+impl worldports::world::library::LibraryCall for devlib_bpf::bpf_map__type
+pub type devlib_bpf::bpf_map__type::Fails = worldports::world::library::CannotFail
+pub type devlib_bpf::bpf_map__type::Handle = *const devlib_bpf::abi::bpf_map
+pub type devlib_bpf::bpf_map__type::Returned = devlib_bpf::abi::bpf_map_type
+pub const devlib_bpf::bpf_map__type::CODES: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+pub const devlib_bpf::bpf_map__type::MAY_WAIT: bool
+pub const devlib_bpf::bpf_map__type::MOVES_OWNERSHIP: bool
+impl worldports::world::site::Call for devlib_bpf::bpf_map__type
+pub const devlib_bpf::bpf_map__type::ENTRY: &'static str
+pub enum devlib_bpf::bpf_map__update_elem
+impl devlib_bpf::bpf_map__update_elem
+pub const devlib_bpf::bpf_map__update_elem::ASYNC_ERRORS: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+impl devlib::catalogue::Catalogued for devlib_bpf::bpf_map__update_elem
+pub type devlib_bpf::bpf_map__update_elem::Library = devlib_bpf::Bpf
+pub type devlib_bpf::bpf_map__update_elem::Raw = fn(*const devlib_bpf::abi::bpf_map, *const core::ffi::c_void, usize, *const core::ffi::c_void, usize, u64) -> i32
+pub const devlib_bpf::bpf_map__update_elem::COLUMNS: devlib::catalogue::Columns
+impl worldports::world::library::LibraryCall for devlib_bpf::bpf_map__update_elem
+pub type devlib_bpf::bpf_map__update_elem::Fails = worldports::world::library::NegatedErrno
+pub type devlib_bpf::bpf_map__update_elem::Handle = *const devlib_bpf::abi::bpf_map
+pub type devlib_bpf::bpf_map__update_elem::Returned = i32
+pub const devlib_bpf::bpf_map__update_elem::CODES: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+pub const devlib_bpf::bpf_map__update_elem::MAY_WAIT: bool
+pub const devlib_bpf::bpf_map__update_elem::MOVES_OWNERSHIP: bool
+impl worldports::world::site::Call for devlib_bpf::bpf_map__update_elem
+pub const devlib_bpf::bpf_map__update_elem::ENTRY: &'static str
+pub enum devlib_bpf::bpf_map__value_size
+impl devlib_bpf::bpf_map__value_size
+pub const devlib_bpf::bpf_map__value_size::ASYNC_ERRORS: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+impl devlib::catalogue::Catalogued for devlib_bpf::bpf_map__value_size
+pub type devlib_bpf::bpf_map__value_size::Library = devlib_bpf::Bpf
+pub type devlib_bpf::bpf_map__value_size::Raw = fn(*const devlib_bpf::abi::bpf_map) -> u32
+pub const devlib_bpf::bpf_map__value_size::COLUMNS: devlib::catalogue::Columns
+impl worldports::world::library::LibraryCall for devlib_bpf::bpf_map__value_size
+pub type devlib_bpf::bpf_map__value_size::Fails = worldports::world::library::CannotFail
+pub type devlib_bpf::bpf_map__value_size::Handle = *const devlib_bpf::abi::bpf_map
+pub type devlib_bpf::bpf_map__value_size::Returned = u32
+pub const devlib_bpf::bpf_map__value_size::CODES: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+pub const devlib_bpf::bpf_map__value_size::MAY_WAIT: bool
+pub const devlib_bpf::bpf_map__value_size::MOVES_OWNERSHIP: bool
+impl worldports::world::site::Call for devlib_bpf::bpf_map__value_size
+pub const devlib_bpf::bpf_map__value_size::ENTRY: &'static str
+pub enum devlib_bpf::bpf_object__close
+impl devlib_bpf::bpf_object__close
+pub const devlib_bpf::bpf_object__close::ASYNC_ERRORS: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+impl devlib::catalogue::Catalogued for devlib_bpf::bpf_object__close
+pub type devlib_bpf::bpf_object__close::Library = devlib_bpf::Bpf
+pub type devlib_bpf::bpf_object__close::Raw = fn(*mut devlib_bpf::abi::bpf_object)
+pub const devlib_bpf::bpf_object__close::COLUMNS: devlib::catalogue::Columns
+impl worldports::world::library::LibraryCall for devlib_bpf::bpf_object__close
+pub type devlib_bpf::bpf_object__close::Fails = worldports::world::library::CannotFail
+pub type devlib_bpf::bpf_object__close::Handle = *mut devlib_bpf::abi::bpf_object
+pub type devlib_bpf::bpf_object__close::Returned = ()
+pub const devlib_bpf::bpf_object__close::CODES: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+pub const devlib_bpf::bpf_object__close::MAY_WAIT: bool
+pub const devlib_bpf::bpf_object__close::MOVES_OWNERSHIP: bool
+impl worldports::world::site::Call for devlib_bpf::bpf_object__close
+pub const devlib_bpf::bpf_object__close::ENTRY: &'static str
+pub enum devlib_bpf::bpf_object__find_map_by_name
+impl devlib_bpf::bpf_object__find_map_by_name
+pub const devlib_bpf::bpf_object__find_map_by_name::ASYNC_ERRORS: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+impl devlib::catalogue::Catalogued for devlib_bpf::bpf_object__find_map_by_name
+pub type devlib_bpf::bpf_object__find_map_by_name::Library = devlib_bpf::Bpf
+pub type devlib_bpf::bpf_object__find_map_by_name::Raw = fn(*const devlib_bpf::abi::bpf_object, *const i8) -> *mut devlib_bpf::abi::bpf_map
+pub const devlib_bpf::bpf_object__find_map_by_name::COLUMNS: devlib::catalogue::Columns
+impl worldports::world::library::LibraryCall for devlib_bpf::bpf_object__find_map_by_name
+pub type devlib_bpf::bpf_object__find_map_by_name::Fails = worldports::world::library::NullErrno
+pub type devlib_bpf::bpf_object__find_map_by_name::Handle = *const devlib_bpf::abi::bpf_object
+pub type devlib_bpf::bpf_object__find_map_by_name::Returned = *mut devlib_bpf::abi::bpf_map
+pub const devlib_bpf::bpf_object__find_map_by_name::CODES: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+pub const devlib_bpf::bpf_object__find_map_by_name::MAY_WAIT: bool
+pub const devlib_bpf::bpf_object__find_map_by_name::MOVES_OWNERSHIP: bool
+impl worldports::world::site::Call for devlib_bpf::bpf_object__find_map_by_name
+pub const devlib_bpf::bpf_object__find_map_by_name::ENTRY: &'static str
+pub enum devlib_bpf::bpf_object__find_program_by_name
+impl devlib_bpf::bpf_object__find_program_by_name
+pub const devlib_bpf::bpf_object__find_program_by_name::ASYNC_ERRORS: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+impl devlib::catalogue::Catalogued for devlib_bpf::bpf_object__find_program_by_name
+pub type devlib_bpf::bpf_object__find_program_by_name::Library = devlib_bpf::Bpf
+pub type devlib_bpf::bpf_object__find_program_by_name::Raw = fn(*const devlib_bpf::abi::bpf_object, *const i8) -> *mut devlib_bpf::abi::bpf_program
+pub const devlib_bpf::bpf_object__find_program_by_name::COLUMNS: devlib::catalogue::Columns
+impl worldports::world::library::LibraryCall for devlib_bpf::bpf_object__find_program_by_name
+pub type devlib_bpf::bpf_object__find_program_by_name::Fails = worldports::world::library::NullErrno
+pub type devlib_bpf::bpf_object__find_program_by_name::Handle = *const devlib_bpf::abi::bpf_object
+pub type devlib_bpf::bpf_object__find_program_by_name::Returned = *mut devlib_bpf::abi::bpf_program
+pub const devlib_bpf::bpf_object__find_program_by_name::CODES: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+pub const devlib_bpf::bpf_object__find_program_by_name::MAY_WAIT: bool
+pub const devlib_bpf::bpf_object__find_program_by_name::MOVES_OWNERSHIP: bool
+impl worldports::world::site::Call for devlib_bpf::bpf_object__find_program_by_name
+pub const devlib_bpf::bpf_object__find_program_by_name::ENTRY: &'static str
+pub enum devlib_bpf::bpf_object__load
+impl devlib_bpf::bpf_object__load
+pub const devlib_bpf::bpf_object__load::ASYNC_ERRORS: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+impl devlib::catalogue::Catalogued for devlib_bpf::bpf_object__load
+pub type devlib_bpf::bpf_object__load::Library = devlib_bpf::Bpf
+pub type devlib_bpf::bpf_object__load::Raw = fn(*mut devlib_bpf::abi::bpf_object) -> i32
+pub const devlib_bpf::bpf_object__load::COLUMNS: devlib::catalogue::Columns
+impl worldports::world::library::LibraryCall for devlib_bpf::bpf_object__load
+pub type devlib_bpf::bpf_object__load::Fails = worldports::world::library::NegatedErrno
+pub type devlib_bpf::bpf_object__load::Handle = *mut devlib_bpf::abi::bpf_object
+pub type devlib_bpf::bpf_object__load::Returned = i32
+pub const devlib_bpf::bpf_object__load::CODES: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+pub const devlib_bpf::bpf_object__load::MAY_WAIT: bool
+pub const devlib_bpf::bpf_object__load::MOVES_OWNERSHIP: bool
+impl worldports::world::site::Call for devlib_bpf::bpf_object__load
+pub const devlib_bpf::bpf_object__load::ENTRY: &'static str
+pub enum devlib_bpf::bpf_object__open_mem
+impl devlib_bpf::bpf_object__open_mem
+pub const devlib_bpf::bpf_object__open_mem::ASYNC_ERRORS: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+impl devlib::catalogue::Catalogued for devlib_bpf::bpf_object__open_mem
+pub type devlib_bpf::bpf_object__open_mem::Library = devlib_bpf::Bpf
+pub type devlib_bpf::bpf_object__open_mem::Raw = fn(*const core::ffi::c_void, usize, *const devlib_bpf::abi::bpf_object_open_opts) -> *mut devlib_bpf::abi::bpf_object
+pub const devlib_bpf::bpf_object__open_mem::COLUMNS: devlib::catalogue::Columns
+impl worldports::world::library::LibraryCall for devlib_bpf::bpf_object__open_mem
+pub type devlib_bpf::bpf_object__open_mem::Fails = worldports::world::library::NullErrno
+pub type devlib_bpf::bpf_object__open_mem::Handle = ()
+pub type devlib_bpf::bpf_object__open_mem::Returned = *mut devlib_bpf::abi::bpf_object
+pub const devlib_bpf::bpf_object__open_mem::CODES: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+pub const devlib_bpf::bpf_object__open_mem::MAY_WAIT: bool
+pub const devlib_bpf::bpf_object__open_mem::MOVES_OWNERSHIP: bool
+impl worldports::world::site::Call for devlib_bpf::bpf_object__open_mem
+pub const devlib_bpf::bpf_object__open_mem::ENTRY: &'static str
+pub enum devlib_bpf::bpf_program__attach_xdp
+impl devlib_bpf::bpf_program__attach_xdp
+pub const devlib_bpf::bpf_program__attach_xdp::ASYNC_ERRORS: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+impl devlib::catalogue::Catalogued for devlib_bpf::bpf_program__attach_xdp
+pub type devlib_bpf::bpf_program__attach_xdp::Library = devlib_bpf::Bpf
+pub type devlib_bpf::bpf_program__attach_xdp::Raw = fn(*const devlib_bpf::abi::bpf_program, i32) -> *mut devlib_bpf::abi::bpf_link
+pub const devlib_bpf::bpf_program__attach_xdp::COLUMNS: devlib::catalogue::Columns
+impl worldports::world::library::LibraryCall for devlib_bpf::bpf_program__attach_xdp
+pub type devlib_bpf::bpf_program__attach_xdp::Fails = worldports::world::library::NullErrno
+pub type devlib_bpf::bpf_program__attach_xdp::Handle = *const devlib_bpf::abi::bpf_program
+pub type devlib_bpf::bpf_program__attach_xdp::Returned = *mut devlib_bpf::abi::bpf_link
+pub const devlib_bpf::bpf_program__attach_xdp::CODES: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+pub const devlib_bpf::bpf_program__attach_xdp::MAY_WAIT: bool
+pub const devlib_bpf::bpf_program__attach_xdp::MOVES_OWNERSHIP: bool
+impl worldports::world::site::Call for devlib_bpf::bpf_program__attach_xdp
+pub const devlib_bpf::bpf_program__attach_xdp::ENTRY: &'static str
+pub enum devlib_bpf::bpf_xdp_query
+impl devlib_bpf::bpf_xdp_query
+pub const devlib_bpf::bpf_xdp_query::ASYNC_ERRORS: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+impl devlib::catalogue::Catalogued for devlib_bpf::bpf_xdp_query
+pub type devlib_bpf::bpf_xdp_query::Library = devlib_bpf::Bpf
+pub type devlib_bpf::bpf_xdp_query::Raw = fn(i32, i32, *mut devlib_bpf::abi::bpf_xdp_query_opts) -> i32
+pub const devlib_bpf::bpf_xdp_query::COLUMNS: devlib::catalogue::Columns
+impl worldports::world::library::LibraryCall for devlib_bpf::bpf_xdp_query
+pub type devlib_bpf::bpf_xdp_query::Fails = worldports::world::library::NegatedErrno
+pub type devlib_bpf::bpf_xdp_query::Handle = ()
+pub type devlib_bpf::bpf_xdp_query::Returned = i32
+pub const devlib_bpf::bpf_xdp_query::CODES: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+pub const devlib_bpf::bpf_xdp_query::MAY_WAIT: bool
+pub const devlib_bpf::bpf_xdp_query::MOVES_OWNERSHIP: bool
+impl worldports::world::site::Call for devlib_bpf::bpf_xdp_query
+pub const devlib_bpf::bpf_xdp_query::ENTRY: &'static str
+pub enum devlib_bpf::libbpf_set_print
+impl devlib_bpf::libbpf_set_print
+pub const devlib_bpf::libbpf_set_print::ASYNC_ERRORS: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+impl devlib::catalogue::Catalogued for devlib_bpf::libbpf_set_print
+pub type devlib_bpf::libbpf_set_print::Library = devlib_bpf::Bpf
+pub type devlib_bpf::libbpf_set_print::Raw = fn(core::option::Option<fn(devlib_bpf::abi::libbpf_print_level, *const i8, core::ffi::va_list::VaList<'_>) -> i32>) -> core::option::Option<fn(devlib_bpf::abi::libbpf_print_level, *const i8, core::ffi::va_list::VaList<'_>) -> i32>
+pub const devlib_bpf::libbpf_set_print::COLUMNS: devlib::catalogue::Columns
+impl worldports::world::library::LibraryCall for devlib_bpf::libbpf_set_print
+pub type devlib_bpf::libbpf_set_print::Fails = worldports::world::library::CannotFail
+pub type devlib_bpf::libbpf_set_print::Handle = ()
+pub type devlib_bpf::libbpf_set_print::Returned = core::option::Option<fn(devlib_bpf::abi::libbpf_print_level, *const i8, core::ffi::va_list::VaList<'_>) -> i32>
+pub const devlib_bpf::libbpf_set_print::CODES: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+pub const devlib_bpf::libbpf_set_print::MAY_WAIT: bool
+pub const devlib_bpf::libbpf_set_print::MOVES_OWNERSHIP: bool
+impl worldports::world::site::Call for devlib_bpf::libbpf_set_print
+pub const devlib_bpf::libbpf_set_print::ENTRY: &'static str
+pub enum devlib_bpf::ring_buffer__consume
+impl devlib_bpf::ring_buffer__consume
+pub const devlib_bpf::ring_buffer__consume::ASYNC_ERRORS: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+impl devlib::catalogue::Catalogued for devlib_bpf::ring_buffer__consume
+pub type devlib_bpf::ring_buffer__consume::Library = devlib_bpf::Bpf
+pub type devlib_bpf::ring_buffer__consume::Raw = fn(*mut devlib_bpf::abi::ring_buffer) -> i32
+pub const devlib_bpf::ring_buffer__consume::COLUMNS: devlib::catalogue::Columns
+impl worldports::world::library::LibraryCall for devlib_bpf::ring_buffer__consume
+pub type devlib_bpf::ring_buffer__consume::Fails = worldports::world::library::NegatedErrno
+pub type devlib_bpf::ring_buffer__consume::Handle = *mut devlib_bpf::abi::ring_buffer
+pub type devlib_bpf::ring_buffer__consume::Returned = i32
+pub const devlib_bpf::ring_buffer__consume::CODES: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+pub const devlib_bpf::ring_buffer__consume::MAY_WAIT: bool
+pub const devlib_bpf::ring_buffer__consume::MOVES_OWNERSHIP: bool
+impl worldports::world::site::Call for devlib_bpf::ring_buffer__consume
+pub const devlib_bpf::ring_buffer__consume::ENTRY: &'static str
+pub enum devlib_bpf::ring_buffer__free
+impl devlib_bpf::ring_buffer__free
+pub const devlib_bpf::ring_buffer__free::ASYNC_ERRORS: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+impl devlib::catalogue::Catalogued for devlib_bpf::ring_buffer__free
+pub type devlib_bpf::ring_buffer__free::Library = devlib_bpf::Bpf
+pub type devlib_bpf::ring_buffer__free::Raw = fn(*mut devlib_bpf::abi::ring_buffer)
+pub const devlib_bpf::ring_buffer__free::COLUMNS: devlib::catalogue::Columns
+impl worldports::world::library::LibraryCall for devlib_bpf::ring_buffer__free
+pub type devlib_bpf::ring_buffer__free::Fails = worldports::world::library::CannotFail
+pub type devlib_bpf::ring_buffer__free::Handle = *mut devlib_bpf::abi::ring_buffer
+pub type devlib_bpf::ring_buffer__free::Returned = ()
+pub const devlib_bpf::ring_buffer__free::CODES: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+pub const devlib_bpf::ring_buffer__free::MAY_WAIT: bool
+pub const devlib_bpf::ring_buffer__free::MOVES_OWNERSHIP: bool
+impl worldports::world::site::Call for devlib_bpf::ring_buffer__free
+pub const devlib_bpf::ring_buffer__free::ENTRY: &'static str
+pub enum devlib_bpf::ring_buffer__new
+impl devlib_bpf::ring_buffer__new
+pub const devlib_bpf::ring_buffer__new::ASYNC_ERRORS: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+impl devlib::catalogue::Catalogued for devlib_bpf::ring_buffer__new
+pub type devlib_bpf::ring_buffer__new::Library = devlib_bpf::Bpf
+pub type devlib_bpf::ring_buffer__new::Raw = fn(i32, fn(*mut core::ffi::c_void, *mut core::ffi::c_void, usize) -> i32, *mut core::ffi::c_void, *const devlib_bpf::abi::ring_buffer_opts) -> *mut devlib_bpf::abi::ring_buffer
+pub const devlib_bpf::ring_buffer__new::COLUMNS: devlib::catalogue::Columns
+impl worldports::world::library::LibraryCall for devlib_bpf::ring_buffer__new
+pub type devlib_bpf::ring_buffer__new::Fails = worldports::world::library::NullErrno
+pub type devlib_bpf::ring_buffer__new::Handle = ()
+pub type devlib_bpf::ring_buffer__new::Returned = *mut devlib_bpf::abi::ring_buffer
+pub const devlib_bpf::ring_buffer__new::CODES: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+pub const devlib_bpf::ring_buffer__new::MAY_WAIT: bool
+pub const devlib_bpf::ring_buffer__new::MOVES_OWNERSHIP: bool
+impl worldports::world::site::Call for devlib_bpf::ring_buffer__new
+pub const devlib_bpf::ring_buffer__new::ENTRY: &'static str
+pub enum devlib_bpf::ring_buffer__poll
+impl devlib_bpf::ring_buffer__poll
+pub const devlib_bpf::ring_buffer__poll::ASYNC_ERRORS: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+impl devlib::catalogue::Catalogued for devlib_bpf::ring_buffer__poll
+pub type devlib_bpf::ring_buffer__poll::Library = devlib_bpf::Bpf
+pub type devlib_bpf::ring_buffer__poll::Raw = fn(*mut devlib_bpf::abi::ring_buffer, i32) -> i32
+pub const devlib_bpf::ring_buffer__poll::COLUMNS: devlib::catalogue::Columns
+impl worldports::world::library::LibraryCall for devlib_bpf::ring_buffer__poll
+pub type devlib_bpf::ring_buffer__poll::Fails = worldports::world::library::NegatedErrno
+pub type devlib_bpf::ring_buffer__poll::Handle = *mut devlib_bpf::abi::ring_buffer
+pub type devlib_bpf::ring_buffer__poll::Returned = i32
+pub const devlib_bpf::ring_buffer__poll::CODES: &'static [(&'static str, core::num::nonzero::NonZeroI32)]
+pub const devlib_bpf::ring_buffer__poll::MAY_WAIT: bool
+pub const devlib_bpf::ring_buffer__poll::MOVES_OWNERSHIP: bool
+impl worldports::world::site::Call for devlib_bpf::ring_buffer__poll
+pub const devlib_bpf::ring_buffer__poll::ENTRY: &'static str
+pub struct devlib_bpf::Always<'a, W, T, S>
+impl<W: worldports::world::World, T> devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_link__destroy>>
+pub unsafe fn devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_link__destroy>>::bpf_link__destroy(self, *mut devlib_bpf::abi::bpf_link) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_link__destroy>
+impl<W: worldports::world::World, T> devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_map__delete_elem>>
+pub unsafe fn devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_map__delete_elem>>::bpf_map__delete_elem(self, *const devlib_bpf::abi::bpf_map, *const core::ffi::c_void, usize, u64) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__delete_elem>
+impl<W: worldports::world::World, T> devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_map__fd>>
+pub unsafe fn devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_map__fd>>::bpf_map__fd(self, *const devlib_bpf::abi::bpf_map) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__fd>
+impl<W: worldports::world::World, T> devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_map__initial_value>>
+pub unsafe fn devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_map__initial_value>>::bpf_map__initial_value(self, *const devlib_bpf::abi::bpf_map, *mut usize) -> *mut core::ffi::c_void where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__initial_value>
+impl<W: worldports::world::World, T> devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_map__key_size>>
+pub unsafe fn devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_map__key_size>>::bpf_map__key_size(self, *const devlib_bpf::abi::bpf_map) -> u32 where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__key_size>
+impl<W: worldports::world::World, T> devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_map__lookup_elem>>
+pub unsafe fn devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_map__lookup_elem>>::bpf_map__lookup_elem(self, *const devlib_bpf::abi::bpf_map, *const core::ffi::c_void, usize, *mut core::ffi::c_void, usize, u64) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__lookup_elem>
+impl<W: worldports::world::World, T> devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_map__map_flags>>
+pub unsafe fn devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_map__map_flags>>::bpf_map__map_flags(self, *const devlib_bpf::abi::bpf_map) -> u32 where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__map_flags>
+impl<W: worldports::world::World, T> devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_map__max_entries>>
+pub unsafe fn devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_map__max_entries>>::bpf_map__max_entries(self, *const devlib_bpf::abi::bpf_map) -> u32 where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__max_entries>
+impl<W: worldports::world::World, T> devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_map__set_max_entries>>
+pub unsafe fn devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_map__set_max_entries>>::bpf_map__set_max_entries(self, *mut devlib_bpf::abi::bpf_map, u32) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__set_max_entries>
+impl<W: worldports::world::World, T> devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_map__type>>
+pub unsafe fn devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_map__type>>::bpf_map__type(self, *const devlib_bpf::abi::bpf_map) -> devlib_bpf::abi::bpf_map_type where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__type>
+impl<W: worldports::world::World, T> devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_map__update_elem>>
+pub unsafe fn devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_map__update_elem>>::bpf_map__update_elem(self, *const devlib_bpf::abi::bpf_map, *const core::ffi::c_void, usize, *const core::ffi::c_void, usize, u64) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__update_elem>
+impl<W: worldports::world::World, T> devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_map__value_size>>
+pub unsafe fn devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_map__value_size>>::bpf_map__value_size(self, *const devlib_bpf::abi::bpf_map) -> u32 where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__value_size>
+impl<W: worldports::world::World, T> devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_object__close>>
+pub unsafe fn devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_object__close>>::bpf_object__close(self, *mut devlib_bpf::abi::bpf_object) where T: devlib::catalogue::Binds<devlib_bpf::bpf_object__close>
+impl<W: worldports::world::World, T> devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_object__find_map_by_name>>
+pub unsafe fn devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_object__find_map_by_name>>::bpf_object__find_map_by_name(self, *const devlib_bpf::abi::bpf_object, *const core::ffi::primitives::c_char) -> *mut devlib_bpf::abi::bpf_map where T: devlib::catalogue::Binds<devlib_bpf::bpf_object__find_map_by_name>
+impl<W: worldports::world::World, T> devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_object__find_program_by_name>>
+pub unsafe fn devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_object__find_program_by_name>>::bpf_object__find_program_by_name(self, *const devlib_bpf::abi::bpf_object, *const core::ffi::primitives::c_char) -> *mut devlib_bpf::abi::bpf_program where T: devlib::catalogue::Binds<devlib_bpf::bpf_object__find_program_by_name>
+impl<W: worldports::world::World, T> devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_object__load>>
+pub unsafe fn devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_object__load>>::bpf_object__load(self, *mut devlib_bpf::abi::bpf_object) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_object__load>
+impl<W: worldports::world::World, T> devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_object__open_mem>>
+pub unsafe fn devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_object__open_mem>>::bpf_object__open_mem(self, *const core::ffi::c_void, usize, *const devlib_bpf::abi::bpf_object_open_opts) -> *mut devlib_bpf::abi::bpf_object where T: devlib::catalogue::Binds<devlib_bpf::bpf_object__open_mem>
+impl<W: worldports::world::World, T> devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_program__attach_xdp>>
+pub unsafe fn devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_program__attach_xdp>>::bpf_program__attach_xdp(self, *const devlib_bpf::abi::bpf_program, core::ffi::primitives::c_int) -> *mut devlib_bpf::abi::bpf_link where T: devlib::catalogue::Binds<devlib_bpf::bpf_program__attach_xdp>
+impl<W: worldports::world::World, T> devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_xdp_query>>
+pub unsafe fn devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::bpf_xdp_query>>::bpf_xdp_query(self, core::ffi::primitives::c_int, core::ffi::primitives::c_int, *mut devlib_bpf::abi::bpf_xdp_query_opts) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_xdp_query>
+impl<W: worldports::world::World, T> devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::libbpf_set_print>>
+pub unsafe fn devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::libbpf_set_print>>::libbpf_set_print(self, core::option::Option<devlib_bpf::abi::libbpf_print_fn_t>) -> core::option::Option<devlib_bpf::abi::libbpf_print_fn_t> where T: devlib::catalogue::Binds<devlib_bpf::libbpf_set_print>
+impl<W: worldports::world::World, T> devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::ring_buffer__consume>>
+pub unsafe fn devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::ring_buffer__consume>>::ring_buffer__consume(self, *mut devlib_bpf::abi::ring_buffer) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::ring_buffer__consume>
+impl<W: worldports::world::World, T> devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::ring_buffer__free>>
+pub unsafe fn devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::ring_buffer__free>>::ring_buffer__free(self, *mut devlib_bpf::abi::ring_buffer) where T: devlib::catalogue::Binds<devlib_bpf::ring_buffer__free>
+impl<W: worldports::world::World, T> devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::ring_buffer__new>>
+pub unsafe fn devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::ring_buffer__new>>::ring_buffer__new(self, core::ffi::primitives::c_int, devlib_bpf::abi::ring_buffer_sample_fn, *mut core::ffi::c_void, *const devlib_bpf::abi::ring_buffer_opts) -> *mut devlib_bpf::abi::ring_buffer where T: devlib::catalogue::Binds<devlib_bpf::ring_buffer__new>
+impl<W: worldports::world::World, T> devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::ring_buffer__poll>>
+pub unsafe fn devlib_bpf::Always<'_, W, T, worldports::world::site::Site<devlib_bpf::ring_buffer__poll>>::ring_buffer__poll(self, *mut devlib_bpf::abi::ring_buffer, core::ffi::primitives::c_int) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::ring_buffer__poll>
+impl<W: worldports::world::World, T> devlib_bpf::Always<'_, W, T>
+pub unsafe fn devlib_bpf::Always<'_, W, T>::bpf_link__destroy(self, *mut devlib_bpf::abi::bpf_link) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_link__destroy>
+pub unsafe fn devlib_bpf::Always<'_, W, T>::bpf_map__delete_elem(self, *const devlib_bpf::abi::bpf_map, *const core::ffi::c_void, usize, u64) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__delete_elem>
+pub unsafe fn devlib_bpf::Always<'_, W, T>::bpf_map__fd(self, *const devlib_bpf::abi::bpf_map) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__fd>
+pub unsafe fn devlib_bpf::Always<'_, W, T>::bpf_map__initial_value(self, *const devlib_bpf::abi::bpf_map, *mut usize) -> *mut core::ffi::c_void where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__initial_value>
+pub unsafe fn devlib_bpf::Always<'_, W, T>::bpf_map__key_size(self, *const devlib_bpf::abi::bpf_map) -> u32 where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__key_size>
+pub unsafe fn devlib_bpf::Always<'_, W, T>::bpf_map__lookup_elem(self, *const devlib_bpf::abi::bpf_map, *const core::ffi::c_void, usize, *mut core::ffi::c_void, usize, u64) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__lookup_elem>
+pub unsafe fn devlib_bpf::Always<'_, W, T>::bpf_map__map_flags(self, *const devlib_bpf::abi::bpf_map) -> u32 where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__map_flags>
+pub unsafe fn devlib_bpf::Always<'_, W, T>::bpf_map__max_entries(self, *const devlib_bpf::abi::bpf_map) -> u32 where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__max_entries>
+pub unsafe fn devlib_bpf::Always<'_, W, T>::bpf_map__set_max_entries(self, *mut devlib_bpf::abi::bpf_map, u32) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__set_max_entries>
+pub unsafe fn devlib_bpf::Always<'_, W, T>::bpf_map__type(self, *const devlib_bpf::abi::bpf_map) -> devlib_bpf::abi::bpf_map_type where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__type>
+pub unsafe fn devlib_bpf::Always<'_, W, T>::bpf_map__update_elem(self, *const devlib_bpf::abi::bpf_map, *const core::ffi::c_void, usize, *const core::ffi::c_void, usize, u64) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__update_elem>
+pub unsafe fn devlib_bpf::Always<'_, W, T>::bpf_map__value_size(self, *const devlib_bpf::abi::bpf_map) -> u32 where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__value_size>
+pub unsafe fn devlib_bpf::Always<'_, W, T>::bpf_object__close(self, *mut devlib_bpf::abi::bpf_object) where T: devlib::catalogue::Binds<devlib_bpf::bpf_object__close>
+pub unsafe fn devlib_bpf::Always<'_, W, T>::bpf_object__find_map_by_name(self, *const devlib_bpf::abi::bpf_object, *const core::ffi::primitives::c_char) -> *mut devlib_bpf::abi::bpf_map where T: devlib::catalogue::Binds<devlib_bpf::bpf_object__find_map_by_name>
+pub unsafe fn devlib_bpf::Always<'_, W, T>::bpf_object__find_program_by_name(self, *const devlib_bpf::abi::bpf_object, *const core::ffi::primitives::c_char) -> *mut devlib_bpf::abi::bpf_program where T: devlib::catalogue::Binds<devlib_bpf::bpf_object__find_program_by_name>
+pub unsafe fn devlib_bpf::Always<'_, W, T>::bpf_object__load(self, *mut devlib_bpf::abi::bpf_object) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_object__load>
+pub unsafe fn devlib_bpf::Always<'_, W, T>::bpf_object__open_mem(self, *const core::ffi::c_void, usize, *const devlib_bpf::abi::bpf_object_open_opts) -> *mut devlib_bpf::abi::bpf_object where T: devlib::catalogue::Binds<devlib_bpf::bpf_object__open_mem>
+pub unsafe fn devlib_bpf::Always<'_, W, T>::bpf_program__attach_xdp(self, *const devlib_bpf::abi::bpf_program, core::ffi::primitives::c_int) -> *mut devlib_bpf::abi::bpf_link where T: devlib::catalogue::Binds<devlib_bpf::bpf_program__attach_xdp>
+pub unsafe fn devlib_bpf::Always<'_, W, T>::bpf_xdp_query(self, core::ffi::primitives::c_int, core::ffi::primitives::c_int, *mut devlib_bpf::abi::bpf_xdp_query_opts) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_xdp_query>
+pub unsafe fn devlib_bpf::Always<'_, W, T>::libbpf_set_print(self, core::option::Option<devlib_bpf::abi::libbpf_print_fn_t>) -> core::option::Option<devlib_bpf::abi::libbpf_print_fn_t> where T: devlib::catalogue::Binds<devlib_bpf::libbpf_set_print>
+pub unsafe fn devlib_bpf::Always<'_, W, T>::ring_buffer__consume(self, *mut devlib_bpf::abi::ring_buffer) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::ring_buffer__consume>
+pub unsafe fn devlib_bpf::Always<'_, W, T>::ring_buffer__free(self, *mut devlib_bpf::abi::ring_buffer) where T: devlib::catalogue::Binds<devlib_bpf::ring_buffer__free>
+pub unsafe fn devlib_bpf::Always<'_, W, T>::ring_buffer__new(self, core::ffi::primitives::c_int, devlib_bpf::abi::ring_buffer_sample_fn, *mut core::ffi::c_void, *const devlib_bpf::abi::ring_buffer_opts) -> *mut devlib_bpf::abi::ring_buffer where T: devlib::catalogue::Binds<devlib_bpf::ring_buffer__new>
+pub unsafe fn devlib_bpf::Always<'_, W, T>::ring_buffer__poll(self, *mut devlib_bpf::abi::ring_buffer, core::ffi::primitives::c_int) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::ring_buffer__poll>
+impl<W, T, S> core::fmt::Debug for devlib_bpf::Always<'_, W, T, S>
+pub fn devlib_bpf::Always<'_, W, T, S>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct devlib_bpf::Attached
+pub devlib_bpf::Attached::driver_program: u32
+pub devlib_bpf::Attached::features: u64
+pub devlib_bpf::Attached::generic_program: u32
+pub devlib_bpf::Attached::hardware_program: u32
+pub devlib_bpf::Attached::mode: u8
+pub devlib_bpf::Attached::zero_copy_segments: u32
+impl devlib_bpf::Attached
+pub const fn devlib_bpf::Attached::any(&self) -> bool
+pub const fn devlib_bpf::Attached::is_native(&self) -> bool
+pub const fn devlib_bpf::Attached::zero_copy(&self) -> bool
+pub struct devlib_bpf::Bound<W, T>
+impl<W: worldports::world::World, T> devlib_bpf::Bound<W, T>
+pub fn devlib_bpf::Bound<W, T>::always(&self) -> devlib_bpf::Always<'_, W, T>
+pub fn devlib_bpf::Bound<W, T>::at<C>(&self, worldports::world::site::Site<C>) -> devlib_bpf::Labelled<'_, W, T, C> where C: worldports::world::library::LibraryCall
+pub fn devlib_bpf::Bound<W, T>::global<E>(&self) -> devlib::data::Global<<E as devlib::data::GlobalEntry>::Item> where E: devlib::data::GlobalEntry<Library = devlib_bpf::Bpf>, T: devlib::catalogue::Binds<E>
+pub fn devlib_bpf::Bound<W, T>::offered<E>(&self) -> core::option::Option<devlib_bpf::Bound<W, devlib::catalogue::One<E>>> where E: devlib::catalogue::Catalogued<Library = devlib_bpf::Bpf>, T: devlib::catalogue::MayBind<E>
+pub fn devlib_bpf::Bound<W, T>::only<E>(&self) -> devlib_bpf::Bound<W, devlib::catalogue::One<E>> where E: devlib::catalogue::Catalogued<Library = devlib_bpf::Bpf>, T: devlib::catalogue::Binds<E>
+pub unsafe fn devlib_bpf::Bound<W, T>::resolve_for<O>(&self, <O as devlib::handle::HandleTable>::Handle) -> core::result::Result<devlib_bpf::Bound<W, O>, devlib::error::LoadError> where O: devlib::handle::HandleTable<Library = devlib_bpf::Bpf>
+pub fn devlib_bpf::Bound<W, T>::world(&self) -> &W
+impl<W: worldports::world::World, T> devlib_bpf::Bound<W, T>
+pub unsafe fn devlib_bpf::Bound<W, T>::bpf_link__destroy(&self, *mut devlib_bpf::abi::bpf_link) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_link__destroy>
+pub unsafe fn devlib_bpf::Bound<W, T>::bpf_map__delete_elem(&self, *const devlib_bpf::abi::bpf_map, *const core::ffi::c_void, usize, u64) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__delete_elem>
+pub unsafe fn devlib_bpf::Bound<W, T>::bpf_map__fd(&self, *const devlib_bpf::abi::bpf_map) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__fd>
+pub unsafe fn devlib_bpf::Bound<W, T>::bpf_map__initial_value(&self, *const devlib_bpf::abi::bpf_map, *mut usize) -> *mut core::ffi::c_void where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__initial_value>
+pub unsafe fn devlib_bpf::Bound<W, T>::bpf_map__key_size(&self, *const devlib_bpf::abi::bpf_map) -> u32 where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__key_size>
+pub unsafe fn devlib_bpf::Bound<W, T>::bpf_map__lookup_elem(&self, *const devlib_bpf::abi::bpf_map, *const core::ffi::c_void, usize, *mut core::ffi::c_void, usize, u64) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__lookup_elem>
+pub unsafe fn devlib_bpf::Bound<W, T>::bpf_map__map_flags(&self, *const devlib_bpf::abi::bpf_map) -> u32 where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__map_flags>
+pub unsafe fn devlib_bpf::Bound<W, T>::bpf_map__max_entries(&self, *const devlib_bpf::abi::bpf_map) -> u32 where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__max_entries>
+pub unsafe fn devlib_bpf::Bound<W, T>::bpf_map__set_max_entries(&self, *mut devlib_bpf::abi::bpf_map, u32) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__set_max_entries>
+pub unsafe fn devlib_bpf::Bound<W, T>::bpf_map__type(&self, *const devlib_bpf::abi::bpf_map) -> devlib_bpf::abi::bpf_map_type where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__type>
+pub unsafe fn devlib_bpf::Bound<W, T>::bpf_map__update_elem(&self, *const devlib_bpf::abi::bpf_map, *const core::ffi::c_void, usize, *const core::ffi::c_void, usize, u64) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__update_elem>
+pub unsafe fn devlib_bpf::Bound<W, T>::bpf_map__value_size(&self, *const devlib_bpf::abi::bpf_map) -> u32 where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__value_size>
+pub unsafe fn devlib_bpf::Bound<W, T>::bpf_object__close(&self, *mut devlib_bpf::abi::bpf_object) where T: devlib::catalogue::Binds<devlib_bpf::bpf_object__close>
+pub unsafe fn devlib_bpf::Bound<W, T>::bpf_object__find_map_by_name(&self, *const devlib_bpf::abi::bpf_object, *const core::ffi::primitives::c_char) -> *mut devlib_bpf::abi::bpf_map where T: devlib::catalogue::Binds<devlib_bpf::bpf_object__find_map_by_name>
+pub unsafe fn devlib_bpf::Bound<W, T>::bpf_object__find_program_by_name(&self, *const devlib_bpf::abi::bpf_object, *const core::ffi::primitives::c_char) -> *mut devlib_bpf::abi::bpf_program where T: devlib::catalogue::Binds<devlib_bpf::bpf_object__find_program_by_name>
+pub unsafe fn devlib_bpf::Bound<W, T>::bpf_object__load(&self, *mut devlib_bpf::abi::bpf_object) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_object__load>
+pub unsafe fn devlib_bpf::Bound<W, T>::bpf_object__open_mem(&self, *const core::ffi::c_void, usize, *const devlib_bpf::abi::bpf_object_open_opts) -> *mut devlib_bpf::abi::bpf_object where T: devlib::catalogue::Binds<devlib_bpf::bpf_object__open_mem>
+pub unsafe fn devlib_bpf::Bound<W, T>::bpf_program__attach_xdp(&self, *const devlib_bpf::abi::bpf_program, core::ffi::primitives::c_int) -> *mut devlib_bpf::abi::bpf_link where T: devlib::catalogue::Binds<devlib_bpf::bpf_program__attach_xdp>
+pub unsafe fn devlib_bpf::Bound<W, T>::bpf_xdp_query(&self, core::ffi::primitives::c_int, core::ffi::primitives::c_int, *mut devlib_bpf::abi::bpf_xdp_query_opts) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_xdp_query>
+pub unsafe fn devlib_bpf::Bound<W, T>::libbpf_set_print(&self, core::option::Option<devlib_bpf::abi::libbpf_print_fn_t>) -> core::option::Option<devlib_bpf::abi::libbpf_print_fn_t> where T: devlib::catalogue::Binds<devlib_bpf::libbpf_set_print>
+pub unsafe fn devlib_bpf::Bound<W, T>::ring_buffer__consume(&self, *mut devlib_bpf::abi::ring_buffer) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::ring_buffer__consume>
+pub unsafe fn devlib_bpf::Bound<W, T>::ring_buffer__free(&self, *mut devlib_bpf::abi::ring_buffer) where T: devlib::catalogue::Binds<devlib_bpf::ring_buffer__free>
+pub unsafe fn devlib_bpf::Bound<W, T>::ring_buffer__new(&self, core::ffi::primitives::c_int, devlib_bpf::abi::ring_buffer_sample_fn, *mut core::ffi::c_void, *const devlib_bpf::abi::ring_buffer_opts) -> *mut devlib_bpf::abi::ring_buffer where T: devlib::catalogue::Binds<devlib_bpf::ring_buffer__new>
+pub unsafe fn devlib_bpf::Bound<W, T>::ring_buffer__poll(&self, *mut devlib_bpf::abi::ring_buffer, core::ffi::primitives::c_int) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::ring_buffer__poll>
+impl<W, T> core::fmt::Debug for devlib_bpf::Bound<W, T>
+pub fn devlib_bpf::Bound<W, T>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<W: core::clone::Clone, T: core::clone::Clone> core::clone::Clone for devlib_bpf::Bound<W, T>
+pub fn devlib_bpf::Bound<W, T>::clone(&self) -> Self
+impl<W: core::marker::Copy, T: core::marker::Copy> core::marker::Copy for devlib_bpf::Bound<W, T>
+impl<W: worldports::world::World, T, H> devlib::lease::delivery::Dispatches<devlib_bpf::Bound<W, T>, H> for devlib_bpf::RingBuffer<'_, W, devlib::lease::delivery::Inline<H>> where T: devlib::catalogue::Binds<devlib_bpf::ring_buffer__consume>, H: core::ops::function::FnMut(&[u8]) -> core::ops::control_flow::ControlFlow<()>
+pub unsafe fn devlib_bpf::RingBuffer<'_, W, devlib::lease::delivery::Inline<H>>::dispatch(&mut self, &devlib_bpf::Bound<W, T>, &mut H) -> i32
+pub struct devlib_bpf::CallError
+impl devlib_bpf::CallError
+pub fn devlib_bpf::CallError::entry(&self) -> &'static str
+pub fn devlib_bpf::CallError::error(&self) -> &core::io::error::Error
+impl core::convert::From<devlib_bpf::CallError> for core::io::error::Error
+pub fn core::io::error::Error::from(devlib_bpf::CallError) -> Self
+pub struct devlib_bpf::CreateError<S>
+impl<S> devlib_bpf::CreateError<S>
+pub fn devlib_bpf::CreateError<S>::entry(&self) -> &'static str
+pub fn devlib_bpf::CreateError<S>::error(&self) -> &core::io::error::Error
+pub fn devlib_bpf::CreateError<S>::into_parts(self) -> (S, core::io::error::Error)
+pub fn devlib_bpf::CreateError<S>::into_spec(self) -> S
+impl<S> core::convert::From<devlib_bpf::CreateError<S>> for core::io::error::Error
+pub fn core::io::error::Error::from(devlib_bpf::CreateError<S>) -> Self
+impl<S> core::fmt::Debug for devlib_bpf::CreateError<S>
+pub fn devlib_bpf::CreateError<S>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct devlib_bpf::Labelled<'a, W, T, C: worldports::world::site::Call>
+impl<'a, W: worldports::world::World, T, C: worldports::world::site::Call> devlib_bpf::Labelled<'a, W, T, C>
+pub fn devlib_bpf::Labelled<'a, W, T, C>::always(self) -> devlib_bpf::Always<'a, W, T, worldports::world::site::Site<C>>
+impl<W: worldports::world::World, T> devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_link__destroy>
+pub unsafe fn devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_link__destroy>::bpf_link__destroy(self, *mut devlib_bpf::abi::bpf_link) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_link__destroy>
+impl<W: worldports::world::World, T> devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_map__delete_elem>
+pub unsafe fn devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_map__delete_elem>::bpf_map__delete_elem(self, *const devlib_bpf::abi::bpf_map, *const core::ffi::c_void, usize, u64) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__delete_elem>
+impl<W: worldports::world::World, T> devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_map__fd>
+pub unsafe fn devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_map__fd>::bpf_map__fd(self, *const devlib_bpf::abi::bpf_map) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__fd>
+impl<W: worldports::world::World, T> devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_map__initial_value>
+pub unsafe fn devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_map__initial_value>::bpf_map__initial_value(self, *const devlib_bpf::abi::bpf_map, *mut usize) -> *mut core::ffi::c_void where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__initial_value>
+impl<W: worldports::world::World, T> devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_map__key_size>
+pub unsafe fn devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_map__key_size>::bpf_map__key_size(self, *const devlib_bpf::abi::bpf_map) -> u32 where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__key_size>
+impl<W: worldports::world::World, T> devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_map__lookup_elem>
+pub unsafe fn devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_map__lookup_elem>::bpf_map__lookup_elem(self, *const devlib_bpf::abi::bpf_map, *const core::ffi::c_void, usize, *mut core::ffi::c_void, usize, u64) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__lookup_elem>
+impl<W: worldports::world::World, T> devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_map__map_flags>
+pub unsafe fn devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_map__map_flags>::bpf_map__map_flags(self, *const devlib_bpf::abi::bpf_map) -> u32 where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__map_flags>
+impl<W: worldports::world::World, T> devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_map__max_entries>
+pub unsafe fn devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_map__max_entries>::bpf_map__max_entries(self, *const devlib_bpf::abi::bpf_map) -> u32 where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__max_entries>
+impl<W: worldports::world::World, T> devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_map__set_max_entries>
+pub unsafe fn devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_map__set_max_entries>::bpf_map__set_max_entries(self, *mut devlib_bpf::abi::bpf_map, u32) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__set_max_entries>
+impl<W: worldports::world::World, T> devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_map__type>
+pub unsafe fn devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_map__type>::bpf_map__type(self, *const devlib_bpf::abi::bpf_map) -> devlib_bpf::abi::bpf_map_type where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__type>
+impl<W: worldports::world::World, T> devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_map__update_elem>
+pub unsafe fn devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_map__update_elem>::bpf_map__update_elem(self, *const devlib_bpf::abi::bpf_map, *const core::ffi::c_void, usize, *const core::ffi::c_void, usize, u64) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__update_elem>
+impl<W: worldports::world::World, T> devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_map__value_size>
+pub unsafe fn devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_map__value_size>::bpf_map__value_size(self, *const devlib_bpf::abi::bpf_map) -> u32 where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__value_size>
+impl<W: worldports::world::World, T> devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_object__close>
+pub unsafe fn devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_object__close>::bpf_object__close(self, *mut devlib_bpf::abi::bpf_object) where T: devlib::catalogue::Binds<devlib_bpf::bpf_object__close>
+impl<W: worldports::world::World, T> devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_object__find_map_by_name>
+pub unsafe fn devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_object__find_map_by_name>::bpf_object__find_map_by_name(self, *const devlib_bpf::abi::bpf_object, *const core::ffi::primitives::c_char) -> *mut devlib_bpf::abi::bpf_map where T: devlib::catalogue::Binds<devlib_bpf::bpf_object__find_map_by_name>
+impl<W: worldports::world::World, T> devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_object__find_program_by_name>
+pub unsafe fn devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_object__find_program_by_name>::bpf_object__find_program_by_name(self, *const devlib_bpf::abi::bpf_object, *const core::ffi::primitives::c_char) -> *mut devlib_bpf::abi::bpf_program where T: devlib::catalogue::Binds<devlib_bpf::bpf_object__find_program_by_name>
+impl<W: worldports::world::World, T> devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_object__load>
+pub unsafe fn devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_object__load>::bpf_object__load(self, *mut devlib_bpf::abi::bpf_object) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_object__load>
+impl<W: worldports::world::World, T> devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_object__open_mem>
+pub unsafe fn devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_object__open_mem>::bpf_object__open_mem(self, *const core::ffi::c_void, usize, *const devlib_bpf::abi::bpf_object_open_opts) -> *mut devlib_bpf::abi::bpf_object where T: devlib::catalogue::Binds<devlib_bpf::bpf_object__open_mem>
+impl<W: worldports::world::World, T> devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_program__attach_xdp>
+pub unsafe fn devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_program__attach_xdp>::bpf_program__attach_xdp(self, *const devlib_bpf::abi::bpf_program, core::ffi::primitives::c_int) -> *mut devlib_bpf::abi::bpf_link where T: devlib::catalogue::Binds<devlib_bpf::bpf_program__attach_xdp>
+impl<W: worldports::world::World, T> devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_xdp_query>
+pub unsafe fn devlib_bpf::Labelled<'_, W, T, devlib_bpf::bpf_xdp_query>::bpf_xdp_query(self, core::ffi::primitives::c_int, core::ffi::primitives::c_int, *mut devlib_bpf::abi::bpf_xdp_query_opts) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::bpf_xdp_query>
+impl<W: worldports::world::World, T> devlib_bpf::Labelled<'_, W, T, devlib_bpf::libbpf_set_print>
+pub unsafe fn devlib_bpf::Labelled<'_, W, T, devlib_bpf::libbpf_set_print>::libbpf_set_print(self, core::option::Option<devlib_bpf::abi::libbpf_print_fn_t>) -> core::option::Option<devlib_bpf::abi::libbpf_print_fn_t> where T: devlib::catalogue::Binds<devlib_bpf::libbpf_set_print>
+impl<W: worldports::world::World, T> devlib_bpf::Labelled<'_, W, T, devlib_bpf::ring_buffer__consume>
+pub unsafe fn devlib_bpf::Labelled<'_, W, T, devlib_bpf::ring_buffer__consume>::ring_buffer__consume(self, *mut devlib_bpf::abi::ring_buffer) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::ring_buffer__consume>
+impl<W: worldports::world::World, T> devlib_bpf::Labelled<'_, W, T, devlib_bpf::ring_buffer__free>
+pub unsafe fn devlib_bpf::Labelled<'_, W, T, devlib_bpf::ring_buffer__free>::ring_buffer__free(self, *mut devlib_bpf::abi::ring_buffer) where T: devlib::catalogue::Binds<devlib_bpf::ring_buffer__free>
+impl<W: worldports::world::World, T> devlib_bpf::Labelled<'_, W, T, devlib_bpf::ring_buffer__new>
+pub unsafe fn devlib_bpf::Labelled<'_, W, T, devlib_bpf::ring_buffer__new>::ring_buffer__new(self, core::ffi::primitives::c_int, devlib_bpf::abi::ring_buffer_sample_fn, *mut core::ffi::c_void, *const devlib_bpf::abi::ring_buffer_opts) -> *mut devlib_bpf::abi::ring_buffer where T: devlib::catalogue::Binds<devlib_bpf::ring_buffer__new>
+impl<W: worldports::world::World, T> devlib_bpf::Labelled<'_, W, T, devlib_bpf::ring_buffer__poll>
+pub unsafe fn devlib_bpf::Labelled<'_, W, T, devlib_bpf::ring_buffer__poll>::ring_buffer__poll(self, *mut devlib_bpf::abi::ring_buffer, core::ffi::primitives::c_int) -> core::ffi::primitives::c_int where T: devlib::catalogue::Binds<devlib_bpf::ring_buffer__poll>
+impl<W, T, C: worldports::world::site::Call> core::fmt::Debug for devlib_bpf::Labelled<'_, W, T, C>
+pub fn devlib_bpf::Labelled<'_, W, T, C>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct devlib_bpf::Link<W: worldports::world::World>
+impl<W: worldports::world::World> devlib_bpf::Link<W>
+pub const fn devlib_bpf::Link<W>::as_ptr(&self) -> *mut devlib_bpf::abi::bpf_link
+pub fn devlib_bpf::Link<W>::detach(self) -> core::result::Result<(), devlib_bpf::CallError>
+pub unsafe fn devlib_bpf::Link<W>::new<'o, T>(&devlib_bpf::Bound<W, T>, devlib_bpf::LinkSpec<'o>) -> core::result::Result<Self, devlib_bpf::CreateError<devlib_bpf::LinkSpec<'o>>> where T: devlib::catalogue::Binds<devlib_bpf::bpf_program__attach_xdp> + devlib::catalogue::Binds<devlib_bpf::bpf_link__destroy>
+impl<W: worldports::world::World> core::fmt::Debug for devlib_bpf::Link<W>
+pub fn devlib_bpf::Link<W>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<W: worldports::world::World> core::marker::Send for devlib_bpf::Link<W>
+impl<W: worldports::world::World> core::ops::drop::Drop for devlib_bpf::Link<W>
+pub fn devlib_bpf::Link<W>::drop(&mut self)
+pub struct devlib_bpf::LinkSpec<'o>
+pub devlib_bpf::LinkSpec::ifindex: u32
+pub devlib_bpf::LinkSpec::program: devlib_bpf::Program<'o>
+pub struct devlib_bpf::Map<'o>
+impl devlib_bpf::Map<'_>
+pub const fn devlib_bpf::Map<'_>::as_ptr(&self) -> *mut devlib_bpf::abi::bpf_map
+pub fn devlib_bpf::Map<'_>::delete<W: worldports::world::World, T>(&self, &devlib_bpf::Bound<W, T>, &[u8]) -> core::result::Result<bool, devlib_bpf::MapError> where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__delete_elem>
+pub const fn devlib_bpf::Map<'_>::key_size(&self) -> u32
+pub const fn devlib_bpf::Map<'_>::kind(&self) -> devlib_bpf::abi::bpf_map_type
+pub fn devlib_bpf::Map<'_>::lookup<W: worldports::world::World, T>(&self, &devlib_bpf::Bound<W, T>, &[u8], &mut [u8]) -> core::result::Result<bool, devlib_bpf::MapError> where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__lookup_elem>
+pub const fn devlib_bpf::Map<'_>::max_entries(&self) -> u32
+pub fn devlib_bpf::Map<'_>::update<W: worldports::world::World, T>(&self, &devlib_bpf::Bound<W, T>, &[u8], &[u8], u64) -> core::result::Result<(), devlib_bpf::MapError> where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__update_elem>
+pub const fn devlib_bpf::Map<'_>::value_size(&self) -> u32
+impl core::fmt::Debug for devlib_bpf::Map<'_>
+pub fn devlib_bpf::Map<'_>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct devlib_bpf::MapMemory<W: worldports::world::World>
+impl<W: worldports::world::World> devlib_bpf::MapMemory<W>
+pub fn devlib_bpf::MapMemory<W>::as_ptr(&self) -> core::ptr::non_null::NonNull<u8>
+pub fn devlib_bpf::MapMemory<W>::is_empty(&self) -> bool
+pub fn devlib_bpf::MapMemory<W>::len(&self) -> usize
+pub fn devlib_bpf::MapMemory<W>::object_counts(&self) -> usize
+impl<W: worldports::world::World> core::fmt::Debug for devlib_bpf::MapMemory<W>
+pub fn devlib_bpf::MapMemory<W>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<W: worldports::world::World> core::marker::Send for devlib_bpf::MapMemory<W>
+impl<W: worldports::world::World> core::marker::Sync for devlib_bpf::MapMemory<W>
+pub struct devlib_bpf::Object<W: worldports::world::World>
+impl<W: worldports::world::World> devlib_bpf::Object<W>
+pub fn devlib_bpf::Object<W>::as_ptr(&self) -> *mut devlib_bpf::abi::bpf_object
+pub fn devlib_bpf::Object<W>::counts(&self) -> usize
+pub fn devlib_bpf::Object<W>::creator(&self) -> devlib::creator::Creator
+pub fn devlib_bpf::Object<W>::map<T>(&self, &devlib_bpf::Bound<W, T>, &core::ffi::c_str::CStr) -> core::result::Result<devlib_bpf::Map<'_>, devlib_bpf::CallError> where T: devlib::catalogue::Binds<devlib_bpf::bpf_object__find_map_by_name> + devlib::catalogue::Binds<devlib_bpf::bpf_map__type> + devlib::catalogue::Binds<devlib_bpf::bpf_map__key_size> + devlib::catalogue::Binds<devlib_bpf::bpf_map__value_size> + devlib::catalogue::Binds<devlib_bpf::bpf_map__max_entries>
+pub unsafe fn devlib_bpf::Object<W>::new<'a, T>(&devlib_bpf::Bound<W, T>, devlib_bpf::ObjectSpec<'a>) -> core::result::Result<Self, devlib_bpf::CreateError<devlib_bpf::ObjectSpec<'a>>> where T: devlib::catalogue::Binds<devlib_bpf::bpf_object__open_mem> + devlib::catalogue::Binds<devlib_bpf::bpf_object__find_map_by_name> + devlib::catalogue::Binds<devlib_bpf::bpf_map__set_max_entries> + devlib::catalogue::Binds<devlib_bpf::bpf_object__load> + devlib::catalogue::Binds<devlib_bpf::bpf_object__close>
+pub fn devlib_bpf::Object<W>::program<T>(&self, &devlib_bpf::Bound<W, T>, &core::ffi::c_str::CStr) -> core::result::Result<devlib_bpf::Program<'_>, devlib_bpf::CallError> where T: devlib::catalogue::Binds<devlib_bpf::bpf_object__find_program_by_name>
+pub fn devlib_bpf::Object<W>::xsk_map<T>(&self, &devlib_bpf::Bound<W, T>, &core::ffi::c_str::CStr) -> core::result::Result<devlib_bpf::XskMap<'_>, devlib_bpf::MapError> where T: devlib::catalogue::Binds<devlib_bpf::bpf_object__find_map_by_name> + devlib::catalogue::Binds<devlib_bpf::bpf_map__type> + devlib::catalogue::Binds<devlib_bpf::bpf_map__key_size> + devlib::catalogue::Binds<devlib_bpf::bpf_map__value_size> + devlib::catalogue::Binds<devlib_bpf::bpf_map__max_entries>
+impl<W: worldports::world::World> devlib_bpf::Object<W>
+pub fn devlib_bpf::Object<W>::map_memory<T>(&self, &devlib_bpf::Bound<W, T>, &core::ffi::c_str::CStr) -> core::result::Result<devlib_bpf::MapMemory<W>, devlib_bpf::MapError> where T: devlib::catalogue::Binds<devlib_bpf::bpf_object__find_map_by_name> + devlib::catalogue::Binds<devlib_bpf::bpf_map__type> + devlib::catalogue::Binds<devlib_bpf::bpf_map__map_flags> + devlib::catalogue::Binds<devlib_bpf::bpf_map__value_size> + devlib::catalogue::Binds<devlib_bpf::bpf_map__max_entries> + devlib::catalogue::Binds<devlib_bpf::bpf_map__fd> + devlib::catalogue::Binds<devlib_bpf::bpf_map__initial_value>
+impl<W: worldports::world::World> core::fmt::Debug for devlib_bpf::Object<W>
+pub fn devlib_bpf::Object<W>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct devlib_bpf::ObjectSpec<'a>
+pub devlib_bpf::ObjectSpec::bytes: &'a [u8]
+pub devlib_bpf::ObjectSpec::log: core::option::Option<&'a mut [u8]>
+pub devlib_bpf::ObjectSpec::name: core::option::Option<&'a core::ffi::c_str::CStr>
+pub devlib_bpf::ObjectSpec::sizes: &'a [(&'a core::ffi::c_str::CStr, u32)]
+impl core::fmt::Debug for devlib_bpf::ObjectSpec<'_>
+pub fn devlib_bpf::ObjectSpec<'_>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct devlib_bpf::Program<'o>
+impl devlib_bpf::Program<'_>
+pub const fn devlib_bpf::Program<'_>::as_ptr(&self) -> *mut devlib_bpf::abi::bpf_program
+impl core::fmt::Debug for devlib_bpf::Program<'_>
+pub fn devlib_bpf::Program<'_>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub struct devlib_bpf::RingBuffer<'o, W: worldports::world::World, D: devlib::lease::delivery::Delivery>
+impl<'o, W: worldports::world::World, H> devlib_bpf::RingBuffer<'o, W, devlib::lease::delivery::Inline<H>> where H: core::ops::function::FnMut(&[u8]) -> core::ops::control_flow::ControlFlow<()>
+pub fn devlib_bpf::RingBuffer<'o, W, devlib::lease::delivery::Inline<H>>::consume<T>(&mut self, &devlib_bpf::Bound<W, T>, &mut H) -> core::result::Result<u32, devlib_bpf::CallError> where T: devlib::catalogue::Binds<devlib_bpf::ring_buffer__consume>
+pub fn devlib_bpf::RingBuffer<'o, W, devlib::lease::delivery::Inline<H>>::new<T>(&devlib_bpf::Bound<W, T>, devlib_bpf::RingBufferSpec<'o>) -> core::result::Result<Self, devlib_bpf::CreateError<devlib_bpf::RingBufferSpec<'o>>> where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__fd> + devlib::catalogue::Binds<devlib_bpf::ring_buffer__new> + devlib::catalogue::Binds<devlib_bpf::ring_buffer__free>
+pub fn devlib_bpf::RingBuffer<'o, W, devlib::lease::delivery::Inline<H>>::poll<T>(&mut self, &devlib_bpf::Bound<W, T>, i32, &mut H) -> core::result::Result<u32, devlib_bpf::CallError> where T: devlib::catalogue::Binds<devlib_bpf::ring_buffer__poll>
+impl<W: worldports::world::World, D: devlib::lease::delivery::Delivery> devlib_bpf::RingBuffer<'_, W, D>
+pub const fn devlib_bpf::RingBuffer<'_, W, D>::as_ptr(&self) -> *mut devlib_bpf::abi::ring_buffer
+impl<W: worldports::world::World, D: devlib::lease::delivery::Delivery> core::fmt::Debug for devlib_bpf::RingBuffer<'_, W, D>
+pub fn devlib_bpf::RingBuffer<'_, W, D>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<W: worldports::world::World, D: devlib::lease::delivery::Delivery> core::ops::drop::Drop for devlib_bpf::RingBuffer<'_, W, D>
+pub fn devlib_bpf::RingBuffer<'_, W, D>::drop(&mut self)
+impl<W: worldports::world::World, D: devlib::lease::delivery::Delivery> devlib::lease::delivery::Completes for devlib_bpf::RingBuffer<'_, W, D>
+pub type devlib_bpf::RingBuffer<'_, W, D>::Delivery = D
+pub type devlib_bpf::RingBuffer<'_, W, D>::Lent = ()
+pub type devlib_bpf::RingBuffer<'_, W, D>::Status = ()
+pub fn devlib_bpf::RingBuffer<'_, W, D>::outstanding(&self) -> u32
+impl<W: worldports::world::World, T, H> devlib::lease::delivery::Dispatches<devlib_bpf::Bound<W, T>, H> for devlib_bpf::RingBuffer<'_, W, devlib::lease::delivery::Inline<H>> where T: devlib::catalogue::Binds<devlib_bpf::ring_buffer__consume>, H: core::ops::function::FnMut(&[u8]) -> core::ops::control_flow::ControlFlow<()>
+pub unsafe fn devlib_bpf::RingBuffer<'_, W, devlib::lease::delivery::Inline<H>>::dispatch(&mut self, &devlib_bpf::Bound<W, T>, &mut H) -> i32
+pub struct devlib_bpf::RingBufferSpec<'o>
+pub devlib_bpf::RingBufferSpec::map: devlib_bpf::Map<'o>
+pub struct devlib_bpf::XskMap<'o>
+impl<'o> devlib_bpf::XskMap<'o>
+pub const fn devlib_bpf::XskMap<'o>::as_map(&self) -> devlib_bpf::Map<'o>
+pub fn devlib_bpf::XskMap<'o>::clear<W: worldports::world::World, T>(&self, &devlib_bpf::Bound<W, T>, u32) -> core::result::Result<(), devlib_bpf::MapError> where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__delete_elem>
+pub fn devlib_bpf::XskMap<'o>::set<W: worldports::world::World, T>(&self, &devlib_bpf::Bound<W, T>, u32, &impl std::os::fd::owned::AsFd) -> core::result::Result<(), devlib_bpf::MapError> where T: devlib::catalogue::Binds<devlib_bpf::bpf_map__update_elem>
+impl core::fmt::Debug for devlib_bpf::XskMap<'_>
+pub fn devlib_bpf::XskMap<'_>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub const devlib_bpf::BPF_F_MMAPABLE: u32
+pub const devlib_bpf::BPF_F_SEGV_ON_FAULT: u32
+pub trait devlib_bpf::ShareXdpSockets: worldports::world::World<Networldports::world::net::Net<XdpRxstd::os::fd::owned::AsFd, XdpTxstd::os::fd::owned::AsFd>>
+impl<W> devlib_bpf::ShareXdpSockets for W where W: worldports::world::World<Networldports::world::net::Net<XdpRxstd::os::fd::owned::AsFd, XdpTxstd::os::fd::owned::AsFd>>
+pub fn devlib_bpf::attached<W: worldports::world::World, T>(&devlib_bpf::Bound<W, T>, u32) -> core::result::Result<devlib_bpf::Attached, devlib_bpf::CallError> where T: devlib::catalogue::Binds<devlib_bpf::bpf_xdp_query>
+pub fn devlib_bpf::status(&impl worldports::world::World) -> devlib::report::Status

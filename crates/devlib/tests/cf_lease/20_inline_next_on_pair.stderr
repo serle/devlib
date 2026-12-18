@@ -1,0 +1,7 @@
+error[E0599]: no method named `next` found for struct `devlib::__private::fixtures::lease::Pair<'_, u32, devlib::lease::Inline<for<'a, 'b> fn(u32, devlib::lease::Status, &'a mut devlib::__private::fixtures::lease::Within<'b, u32, 8>)>, 8>` in the current scope
+ --> tests/cf_lease/20_inline_next_on_pair.rs:8:18
+  |
+8 |     let _ = pair.next(); }
+  |                  ^^^^ method not found in `devlib::__private::fixtures::lease::Pair<'_, u32, devlib::lease::Inline<for<'a, 'b> fn(u32, devlib::lease::Status, &'a mut devlib::__private::fixtures::lease::Within<'b, u32, 8>)>, 8>`
+  |
+  = note: the method was found for `devlib::__private::fixtures::lease::Pair<'_, T, Polled, N>`

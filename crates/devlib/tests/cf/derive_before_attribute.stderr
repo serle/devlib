@@ -1,0 +1,9 @@
+error[E0119]: conflicting implementations of trait `Clone` for type `T`
+ --> tests/cf/derive_before_attribute.rs:4:1
+  |
+3 | #[derive(Clone)]
+  |          ----- first implementation here
+4 | #[devlib::table(library = devlib_dpdk::Dpdk)]
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ conflicting implementation for `T`
+  |
+  = note: this error originates in the attribute macro `devlib::table` (in Nightly builds, run with -Z macro-backtrace for more info)

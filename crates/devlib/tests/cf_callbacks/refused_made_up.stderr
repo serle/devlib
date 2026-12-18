@@ -1,0 +1,5 @@
+error: `refused: dropped`: `refused` is `handed_back` or `kept`
+  --> tests/cf_callbacks/refused_made_up.rs:15:65
+   |
+15 |             lends: { memory: [buf], until: calls_back, refused: dropped },
+   |                                                                 ^^^^^^^

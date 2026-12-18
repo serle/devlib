@@ -1,0 +1,5 @@
+error: `acme_submit` calls back once, later: say what is the library's until then and what a refused call leaves the caller, `lends: { memory: [..], until: calls_back, refused: handed_back }` (`memory: []` where only the context is kept)
+  --> tests/cf_callbacks/once_without_lends.rs:14:33
+   |
+14 |             calls_back: { with: cb_fn, context: cb_arg, times: once, runs_in: Queue },
+   |                                 ^^^^^

@@ -1,0 +1,13 @@
+error[E0277]: `Plain` is no table read from a handle
+ --> tests/cf/resolve_for_a_process_table.rs:6:28
+  |
+6 |     let _ = unsafe { verbs.resolve_for::<Plain>(context) };
+  |                            ^^^^^^^^^^^ unsatisfied trait bound
+  |
+help: the trait `HandleTable` is not implemented for `Plain`
+ --> tests/cf/resolve_for_a_process_table.rs:3:1
+  |
+3 | #[devlib::table(library = devlib_ibverbs::Ibverbs)]
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  = note: mark the table `#[devlib::table(library = .., per_handle(handle = <the handle's type>))]`
+  = note: this error originates in the attribute macro `devlib::table` (in Nightly builds, run with -Z macro-backtrace for more info)

@@ -1,0 +1,27 @@
+error[E0603]: module `binding` is private
+ --> tests/cf_facade/internal_path.rs:2:13
+  |
+2 | use devlib::binding::Binding;
+  |             ^^^^^^^  ------- struct `Binding` is not publicly re-exported
+  |             |
+  |             private module
+  |
+note: the module `binding` is defined here
+ --> src/lib.rs
+  |
+  | mod binding;
+  | ^^^^^^^^^^^
+
+error[E0603]: module `version` is private
+ --> tests/cf_facade/internal_path.rs:3:13
+  |
+3 | use devlib::version::Version;
+  |             ^^^^^^^  ------- struct `Version` is not publicly re-exported
+  |             |
+  |             private module
+  |
+note: the module `version` is defined here
+ --> src/lib.rs
+  |
+  | mod version;
+  | ^^^^^^^^^^^

@@ -1,0 +1,5 @@
+error: `until: { row: acme_reap }` names no row of this catalogue
+  --> tests/cf_callbacks/lends_until_unknown_row.rs:28:60
+   |
+28 |             lends: { memory: [], context: q, until: { row: acme_reap, in: q }, refused: kept },
+   |                                                            ^^^^^^^^^

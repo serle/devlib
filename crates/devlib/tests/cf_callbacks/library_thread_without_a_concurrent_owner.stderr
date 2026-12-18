@@ -1,0 +1,5 @@
+error: `runs_in: library_thread` on `acme_submit`, and no dispatcher is `delivery: concurrent`: declare the owner whose callbacks the library's thread runs
+  --> tests/cf_callbacks/library_thread_without_a_concurrent_owner.rs:14:79
+   |
+14 |             calls_back: { with: cb_fn, context: cb_arg, times: once, runs_in: library_thread },
+   |                                                                               ^^^^^^^^^^^^^^

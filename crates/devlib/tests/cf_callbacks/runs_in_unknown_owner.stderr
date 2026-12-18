@@ -1,0 +1,5 @@
+error: `runs_in: Pair` names no entry of `dispatchers:`: it is `call` (only inside this call), `any_call` (inside any later call of the library), `library_thread`, or an owner declared there
+  --> tests/cf_callbacks/runs_in_unknown_owner.rs:14:79
+   |
+14 |             calls_back: { with: cb_fn, context: cb_arg, times: once, runs_in: Pair },
+   |                                                                               ^^^^

@@ -1,0 +1,19 @@
+error[E0080]: evaluation panicked: a table over a getter library needs a row: the version its signatures are written against
+ --> tests/cf/getter_table_without_row.rs:2:27
+  |
+2 | #[devlib::table(library = devlib_cuda::Cuda)]
+  |                           ^^^^^^^^^^^ evaluation of `_` failed inside this call
+  |
+note: inside `check_getter_version`
+ --> $RUST/core/src/panic.rs
+  |
+  |           $crate::panicking::panic_fmt($crate::const_format_args!($($t)+));
+  |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the failure occurred here
+  |
+ ::: src/decl/mod.rs
+  |
+  | /     assert!(
+  | |         !getter || at.is_some() || rows > 0,
+  | |         "a table over a getter library needs a row: the version its signatures are written against"
+  | |     );
+  | |_____- in this macro invocation

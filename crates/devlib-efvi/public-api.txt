@@ -1,0 +1,8 @@
+pub mod devlib_efvi
+pub enum devlib_efvi::Efvi
+impl devlib_efvi::Efvi
+pub fn devlib_efvi::Efvi::open(&impl worldports::world::World) -> core::result::Result<&'static devlib::binding::Binding<Self>, devlib::error::LoadError>
+pub fn devlib_efvi::Efvi::open_by(&impl worldports::world::World, worldports::clock::timestamp::Timestamp) -> core::result::Result<&'static devlib::binding::Binding<Self>, devlib::error::LoadError>
+impl devlib::binding::Library for devlib_efvi::Efvi
+impl devlib::binding::sealed::Sealed for devlib_efvi::Efvi
+pub fn devlib_efvi::status(&impl worldports::world::World) -> devlib::report::Status

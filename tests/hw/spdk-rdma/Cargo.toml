@@ -1,0 +1,26 @@
+[package]
+name = "spdk-rdma"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+description = "Test only: SPDK's NVMe RDMA transport over a memory domain whose memory is registered through devlib-ibverbs at an iova of its own"
+license.workspace = true
+
+# The two families meet only here: neither depends on the other, and the core names neither.
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+devlib = { path = "../../../crates/devlib", features = ["test_util"] }
+devlib-ibverbs = { path = "../../../crates/devlib-ibverbs" }
+devlib-spdk = { path = "../../../crates/devlib-spdk" }
+worldports = { git = "https://github.com/serle/worldports" }
+worldports-host = { git = "https://github.com/serle/worldports", features = ["test_util"] }
+# devlib-spdk's shared test helpers, which this package's test includes, call it.
+libc = "0.2.191"
+thiserror = "2"
+
+[features]
+# The test sends NVMe commands over a cabled pair, so it runs only where asked.
+test_hw = []
+
+[lints]
+workspace = true

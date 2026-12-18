@@ -1,0 +1,5 @@
+error[E0308]: mismatched types
+ --> tests/cf_lease/07_rc_holder_in_closure.rs:9:17
+  |
+9 |     let mut h = move |_: u32, _: Status, _: &mut W8| { drop(inside.borrow_mut().take()); };
+  |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ recursive type with infinite-size name

@@ -1,0 +1,5 @@
+error: `with: done` names no argument of `acme_submit`
+  --> tests/cf_callbacks/with_no_argument.rs:14:33
+   |
+14 |             calls_back: { with: done, context: cb_arg, times: once, runs_in: Queue },
+   |                                 ^^^^

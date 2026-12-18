@@ -1,0 +1,19 @@
+# Where libibverbs hands a request's context back, read from its header: the list behind each
+# row's `dispatches:` in the catalogue. `tests/doors.rs` compares it with the installed header.
+#
+# door  <owner> | <row> | <file>:<line> | <text on that line>
+#   The row hands the owner's contexts back, because its code reaches this line.
+# sites <pattern> | <file> | <every line of the file that holds the pattern>
+#   Every place a pattern appears, in every file under `scope`.
+# scope <directory> ..
+#   The directories searched, every .c and .h file under them.
+#
+# The library calls no function of the program's: the catalogue declares no callback type, so
+# there is no `calls` line. A work request's `wr_id` comes back as data, in the records one
+# slot fills.
+
+scope infiniband
+
+# The header's `ibv_poll_cq` is the one caller of the provider's slot.
+sites ops.poll_cq( | infiniband/verbs.h | 2985
+door Cq | poll_cq | infiniband/verbs.h:2985 | return cq->context->ops.poll_cq(cq, num_entries, wc);
