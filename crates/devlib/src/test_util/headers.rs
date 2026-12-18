@@ -102,12 +102,13 @@ impl Headers<'_> {
     ///
     /// # Errors
     ///
-    /// [`Skipped`] where there is no C compiler.
+    /// [`Skipped`] where the compiler or a header is absent.
     ///
     /// # Panics
     ///
     /// Where the program does not build, with the compiler's message, or does not run.
     pub fn run(&self, name: &str, source: &str) -> Result<String, Skipped> {
+        self.installed()?;
         let file = self.written(name, source);
         // The process's own name: two test runs on one target directory never write and run
         // one file.
