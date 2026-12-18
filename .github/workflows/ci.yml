@@ -8,6 +8,8 @@ on:
 env:
   CARGO_TERM_COLOR: always
   CARGO_INCREMENTAL: 0
+  # A hosted runner may have an RDMA card of its own, which these tests were not written for.
+  DEVLIB_NO_DEVICES: 1
 
 # The lanes that need no device and no driver library. A test whose library is absent says
 # `skipped:` and passes. The lanes over real libraries and devices are `scripts/checks.sh`.
@@ -28,9 +30,9 @@ jobs:
       - run: cargo clippy -p devlib --all-targets --all-features -- -D warnings
       - run: cargo test -p devlib-macros -p devlib-doorbell
       - run: cargo test -p devlib-wayland
-      - run: cargo test -p devlib-cuda -p devlib-nvml -p devlib-ibverbs -p devlib-mlx5dv
-      - run: cargo test -p devlib-vulkan -p devlib-dpdk -p devlib-spdk
-      - run: cargo test -p devlib-doca -p devlib-efvi -p devlib-nvshmem -p devlib-opae -p devlib-xrt
+      - run: cargo test --no-fail-fast -p devlib-cuda -p devlib-nvml -p devlib-ibverbs -p devlib-mlx5dv
+      - run: cargo test --no-fail-fast -p devlib-vulkan -p devlib-dpdk -p devlib-spdk
+      - run: cargo test --no-fail-fast -p devlib-doca -p devlib-efvi -p devlib-nvshmem -p devlib-opae -p devlib-xrt
       # The programs and the links of the README, the guide and the crates' READMEs.
       - run: cargo test -p docs
       - run: cargo test --workspace --all-features --doc

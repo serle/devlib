@@ -270,11 +270,14 @@ fn installed<T>(resolve: impl Fn() -> Result<T, LoadError>) -> Option<T> {
     }
 }
 
-/// The names of the ConnectX cards the host lists.
+/// The names of the ConnectX cards the host lists; none where `DEVLIB_NO_DEVICES` is set.
 fn cards<W: World>(
     verbs: &devlib_ibverbs::Bound<W, &'static Verbs>,
     direct: &devlib_mlx5dv::Bound<W, &'static Direct>,
 ) -> Vec<String> {
+    if std::env::var_os("DEVLIB_NO_DEVICES").is_some() {
+        return Vec::new();
+    }
     // SAFETY: no count is asked for; the list is freed once, below.
     let list = unsafe { verbs.always().ibv_get_device_list(ptr::null_mut()) };
     assert!(!list.is_null(), "ibv_get_device_list");

@@ -98,7 +98,7 @@ fn walk<W: World>(verbs: &Bound<W>) -> Result<Walked, Stopped> {
     }
     // SAFETY: the list is null-terminated, so its first element is readable.
     let device = unsafe { list.read() };
-    let opened = if device.is_null() {
+    let opened = if device.is_null() || std::env::var_os("DEVLIB_NO_DEVICES").is_some() {
         Err(Stopped::NoDevice)
     } else {
         // SAFETY: the device is of the list, which is not yet freed.
@@ -215,7 +215,7 @@ fn a_device_says_its_identifier_and_its_first_address_as_the_kernel_does() {
     assert!(!list.is_null(), "ibv_get_device_list: {:?}", errno());
     // SAFETY: the list is null-terminated, so its first element is readable.
     let device = unsafe { list.read() };
-    if device.is_null() {
+    if device.is_null() || std::env::var_os("DEVLIB_NO_DEVICES").is_some() {
         // SAFETY: the list came from the call above, and is not used again.
         unsafe { verbs.always().ibv_free_device_list(list) };
         return absent("no RDMA device is listed");

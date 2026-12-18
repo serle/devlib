@@ -89,12 +89,16 @@ fn each_device<W: World, T>(
     unsafe { verbs.always().ibv_free_device_list(list) };
 }
 
-/// The names of the devices the host lists; empty where it lists none.
+/// The names of the devices the host lists; empty where it lists none, and where
+/// `DEVLIB_NO_DEVICES` is set: a hosted runner's own card is not one these tests were written for.
 pub fn devices<W: World, T>(verbs: &Bound<W, T>) -> Vec<String>
 where
     T: Binds<ibv_get_device_list> + Binds<ibv_free_device_list> + Binds<ibv_get_device_name>,
 {
     let mut names = Vec::new();
+    if std::env::var_os("DEVLIB_NO_DEVICES").is_some() {
+        return names;
+    }
     each_device(verbs, |_, name| {
         names.push(name.to_owned());
         true
