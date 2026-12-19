@@ -32,7 +32,9 @@ library! {
         fails: never,
     },
     compare: minimum,
-    resolve: dlsym,
+    resolve: dlvsym,
+    // `LIBBPF_1.2.0` came in release 1.2: a release floor covers a node.
+    nodes: named_by_release,
     // ABI 1, the soname's
     requires: [{ capability: "bpf:abi", required: { release: "1.0" } }],
 }

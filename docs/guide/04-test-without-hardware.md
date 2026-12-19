@@ -127,8 +127,8 @@ fn main() {
 ## A whole simulated device
 
 A stand-in made by hand serves for a few calls. It does not hold memory, run a queue or deliver a
-packet. `cleantest`, a separate project that is not published yet, simulates the drivers of this
-repository as a world: CUDA, NVML, libibverbs, mlx5dv, DPDK, SPDK, libbpf, Vulkan and Wayland. Code
+packet. [`cleantest`](https://github.com/serle/cleantest), a separate project, simulates the drivers of
+this repository as a world: CUDA, NVML, libibverbs, mlx5dv, DPDK, SPDK, libbpf, Vulkan and Wayland. Code
 that takes its world, as above, is ready for it.
 
 ## On a machine that has the device

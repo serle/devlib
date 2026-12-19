@@ -1,38 +1,67 @@
 # devlib
 
-One Rust binary that uses a GPU, an RDMA card or an NVMe drive where the machine has one, and
-says clearly what is missing where it does not.
+Typed Rust calls to the libraries that drive GPUs, network cards and NVMe drives. One binary uses the
+devices a machine has, says clearly what is missing where it has none, and passes memory from one device
+to another without a copy.
 
-A program that links a vendor's library, such as NVIDIA's `libcuda.so.1`, does not start on a
-machine without it: the loader stops it before `main`. `devlib` opens the library while the
-program runs instead. Opening one by hand takes a few lines of `dlopen`; what takes longer is
-everything around it: which version of the library your calls need, a symbol that is not there, a
-second copy already in the process, two crates that want different versions. `devlib` answers each
-of those with one typed error, the same for every library, before your first call.
+> **Status: 0.1, the first release,** taken from GitHub and not from crates.io. It runs on Linux 7.0 or
+> later with Rust 1.100 or later, and its API may change in any 0.x release. [What has run](#status) says
+> which libraries are proven on real hardware.
 
-The libraries also share memory. What one exports (a piece of GPU memory) another takes (a
-network card), with no copy in between and the lifetimes held by Rust types.
+## Why it exists
 
-> **Status.** Not on crates.io yet: the first release follows that of
-> [`worldports`](https://github.com/serle/worldports) 0.4, which `devlib` is built on.
-> [What has run](#status) says which libraries are proven on real hardware. Linux 7.0 or later
-> only.
+`devlib` was born out of low-latency and high-performance computing, where a GPU, an RDMA card and an NVMe
+drive work on the same data, and a copy through the host's memory is time lost. Each device comes with a C
+library of its own, and the trouble lies between them:
 
-## Who this is for
+- Does the program still start on a machine that has no GPU?
+- Two crates need different versions of CUDA. Who finds out, and when?
+- Can the network card write straight into the GPU's memory, and who frees that memory, and when?
+- How is any of this tested on a laptop, or in CI?
 
-- **You call a device library and your program must also run without it.** Start with the next
-  section.
-- **You move data between devices** and want it to stay where it is: [one memory, two
-  devices](#one-memory-two-devices).
-- **You want to test such code on a laptop:** [test without
-  hardware](https://github.com/serle/devlib/blob/main/docs/guide/04-test-without-hardware.md).
-- **You need a library `devlib` does not know:** [add a
-  driver](https://github.com/serle/devlib/blob/main/docs/guide/05-add-a-driver.md).
+**What your program gains:**
+
+- **One binary for every machine.** A program that links `libcuda.so.1` does not start without it: the
+  loader stops it before `main`. `devlib` opens each library while the program runs, so a missing one is
+  an answer your code can act on.
+- **One error, before the first call.** The library is absent, too old, lacks a function, or is there
+  twice: each is a case of one type, the same for every library. Where a version is too old, it names the
+  crate that asked for a newer one.
+- **Memory that stays where it is.** What one library exports, another takes. Rust types hold the lifetimes,
+  and give each piece back when it is dropped.
+- **The vendor's own functions.** You call `cuInit` under its own name, with its signature checked against
+  the vendor's header. Types of `devlib`'s own come in only where something has to be freed or shared, and
+  a function it does not list you can add.
+- **Tests with no device.** Device calls pass the same [two hooks](#a-device-call-is-a-call-like-any-other) as
+  system calls, where a test can watch them or make them fail.
+
+## Why it is possible
+
+A device library is a file of functions. Opened while the program runs, it can be asked which version it
+is and which functions it has, before any of them is called. `devlib` asks once, and keeps the answers in
+a **table** that your program declares:
+
+```text
+   your program        the table you declare          the vendor's library
+                      ┌───────────────────────┐
+   Gpu::resolve(&w) ─►│ requires CUDA 12.2    │─────► libcuda.so.1     is it here? which version?
+                      │ cuInit                │─────►   cuInit         is it there?
+                      │ cuDeviceGetCount      │─────►   cuDeviceGetCount
+                      └───────────┬───────────┘
+                                  │
+               all is there       │       something is not
+                    ┌─────────────┴─────────────┐
+                    ▼                           ▼
+              gpu.cuInit(0)                 LoadError: what is missing, or too old
+```
+
+The `w` is the world, the machine that the program runs on: `Host` is the real one, and a test passes
+another.
 
 ## With the device, and without
 
-This program prices options on the GPU if there is one. You name the functions you call in a
-struct, the **table**; `devlib` finds them.
+This program prices options on the GPU if there is one. The table is a struct that names the functions
+it calls; `devlib` finds them.
 
 ```rust
 use devlib::{LoadError, Version};
@@ -182,10 +211,117 @@ domain, the memory its context. A GPU whose driver exports no dma-buf answers so
 devices](https://github.com/serle/devlib/blob/main/docs/guide/03-share-memory.md) shows the other
 pairs, and who may write when.
 
+## A device call is a call like any other
+
+[`worldports`](https://github.com/serle/worldports) puts two hooks around every call that a program makes to
+its machine: `enter` before it and `leave` after it. `devlib` plugs the device libraries into the same place,
+so `cuInit` is announced just as a file's `write` is:
+
+```text
+   w.fs().write(..)   ─┐                                    ┌─► the kernel
+   gpu.cuInit(0)      ─┼─► enter(call) ─► the call itself ──┼─► libcuda.so.1
+   card.ibv_reg_mr(..)─┘       │                │           └─► libibverbs.so.1
+                               │                ▼
+                               │           leave(call, how it ended)
+                               └─► or refuse it: the call is not made, and answers an error of its own
+```
+
+On `Host` both hooks are empty. Another world can use them to record each call, to count it, to time it or to
+make it fail, and one observer sees system calls and device calls in the order they were made. Here a test
+tells a program that the machine has a CUDA driver and no card:
+
+<!-- quoted from docs/guide/04-test-without-hardware.md, which runs it -->
+```rust,ignore
+let watch = Watch::family("cuda");
+let cardless = observed! { observer: watch.clone(), loader: driver() };
+watch.refuse_next("cuda.cuInit", "NO_DEVICE");
+assert_eq!(choose(&cardless), Ok(Pricer::Cpu));
+assert_eq!(watch.of("cuda.cuInit"), Seen::REFUSED); // told of, and never made
+```
+
+A call can also carry a name of your program's own, a *site*: `gpu.at(sites::CONTEXT)` labels the call made
+through it, so that a test can aim at that one and leave the others alone.
+
+This holds for every function that a `devlib` crate lists. One whose signature you write yourself is called
+directly, and no hook sees it.
+
+## One pattern for every device
+
+CUDA, DPDK and libbpf have little in common. Each has its own way to say its version, to report a failure
+and to hand out its functions. `devlib` puts those differences in a declaration, so the code around them is
+the same for every device. This is all it takes to open libbpf:
+
+<!-- quoted from crates/devlib-bpf/src/library.rs -->
+```rust,ignore
+library! {
+    /// libbpf, `libbpf.so.1`.
+    name: Bpf,
+    sonames: ["libbpf.so.1"],
+    version: {
+        functions: ["libbpf_major_version", "libbpf_minor_version"],
+        read: major_minor,
+        on: none,
+        moves_ownership: false,
+        fails: never,
+    },
+    compare: minimum,
+    resolve: dlvsym,
+    // `LIBBPF_1.2.0` came in release 1.2: a release floor covers a node.
+    nodes: named_by_release,
+    // ABI 1, the soname's
+    requires: [{ capability: "bpf:abi", required: { release: "1.0" } }],
+}
+```
+
+A new device is added in steps, and each is useful without the next:
+
+| you write | and every program gets |
+|---|---|
+| **a declaration**, as above | the library opened once, its version checked, and the same `LoadError` as every other |
+| **a catalogue**: each function's signature, and how it can fail | `_` in a table, signatures compared with the vendor's header, and `enter` and `leave` around each call |
+| **owning types**, for what the library creates | memory, queues and contexts that free themselves, and that other devices can take |
+
+So whoever has used one device through `devlib` knows how to open the next, how to handle its absence and how
+to test the code around it. A vendor's new library fits the same pattern.
+
+The declaration goes into this repository and not into yours, because a program may hold only one for each
+library. [Add a driver](https://github.com/serle/devlib/blob/main/docs/guide/05-add-a-driver.md) has every
+step, and says what belongs here.
+
+## Three repositories
+
+Each answers one question, and knows nothing of the ones below it in this table:
+
+| | Its question | What it holds | You depend on it |
+|---|---|---|---|
+| [worldports](https://github.com/serle/worldports) | what can a program ask of a machine? | the `World` trait and its parts, and `Host`, the real machine | in production |
+| devlib | how does a program talk to a device? | typed calls to the device libraries, made through a world | in production, if you use devices |
+| [cleantest](https://github.com/serle/cleantest) | what if the machine answered differently? | a simulated machine with simulated cards, and its faults | in tests only |
+
+```text
+                     your program
+                      │        │
+                      │        ▼
+                      │      devlib          typed calls to the libraries that drive devices
+                      ▼        ▼
+                     worldports              what may be asked of a machine: the `World` trait
+                      ▲        ▲
+                      │        │             who answers
+          production  │        │  tests
+                    Host     cleantest
+               real kernel,  simulated machine,
+               real cards    simulated cards
+```
+
+`devlib` does not know which of the two answers it, so the code you test is the code you ship. Its own
+test helpers are enough for a missing driver, a wrong version or a call that fails ([test without
+hardware](https://github.com/serle/devlib/blob/main/docs/guide/04-test-without-hardware.md)). For cards
+that keep state, and for machines joined by a network, use cleantest.
+
 ## Install
 
-Take `devlib`, one crate for each library you call, and `worldports` for the world. Until the
-first release, take them from GitHub; your `Cargo.lock` holds the commit, and calls still change:
+Take `devlib`, one crate for each library you call, and `worldports` for the world. Your `Cargo.lock`
+holds the commit:
 
 ```toml
 [dependencies]
@@ -244,8 +380,7 @@ refusals](https://github.com/serle/devlib/blob/main/docs/guide/02-errors-and-ref
 | Wayland | run against one compositor, cosmic-comp |
 | DOCA, ef_vi, NVSHMEM, OPAE, XRT | **unproven**: no real copy of the library has been opened |
 
-All on one x86-64 machine. A version or a card not named here has not been tried. The API may
-change in any release before 1.0.
+All on one x86-64 machine. A version or a card not named here has not been tried. 
 
 ## Documents
 
