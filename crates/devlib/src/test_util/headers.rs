@@ -1,8 +1,9 @@
 //! A family's installed C headers, and what is checked against them with the host's C
 //! compiler.
 
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::{self, Command, Output};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::{env, fs, io};
 
 use crate::abi::{Callback, Prototype, Type, callbacks, facts, probe, prototypes};
@@ -23,6 +24,15 @@ pub struct Headers<'a> {
     pub headers: &'a [&'a str],
     /// The compiler's flags for them: none, or what the library's `pkg-config` file gives.
     pub flags: &'a [String],
+}
+
+/// A check's C file, removed when the check is done with it.
+struct Source(PathBuf);
+
+impl Drop for Source {
+    fn drop(&mut self) {
+        let _ = fs::remove_file(&self.0);
+    }
 }
 
 /// The compiler flags `pkg-config` gives for `package`.
@@ -64,11 +74,17 @@ impl Headers<'_> {
             .map_err(|e: io::Error| Skipped(format!("no C compiler `{cc}`: {e}")))
     }
 
-    /// Writes `source` as `<family>_<name>.c` and answers its path.
-    fn written(&self, name: &str, source: &str) -> std::path::PathBuf {
-        let file = self.dir.join(format!("{}_{name}.c", self.family));
+    /// Writes `source` as a C file whose name starts with `<family>_<name>`.
+    fn written(&self, name: &str, source: &str) -> Source {
+        // A file of this call's own. Tests run side by side, and one that met another's file
+        // half written would compile nothing and take an absent header for an installed one.
+        static WRITTEN: AtomicU64 = AtomicU64::new(0);
+        let (process, nth) = (process::id(), WRITTEN.fetch_add(1, Ordering::Relaxed));
+        let file = self
+            .dir
+            .join(format!("{}_{name}_{process}_{nth}.c", self.family));
         fs::write(&file, source).expect("a check's C file is written");
-        file
+        Source(file)
     }
 
     /// Whether every header is found.
@@ -83,7 +99,7 @@ impl Headers<'_> {
             .map(|header| format!("#include {header}\n"))
             .collect();
         let file = self.written("installed", &source);
-        let found = self.cc(&[&"-E", &"-o", &"/dev/null", &file])?;
+        let found = self.cc(&[&"-E", &"-o", &"/dev/null", &file.0])?;
         if found.status.success() {
             Ok(())
         } else {
@@ -115,7 +131,7 @@ impl Headers<'_> {
         let binary = self
             .dir
             .join(format!("{}_{name}_{}", self.family, process::id()));
-        let built = self.cc(&[&"-o", &binary, &file])?;
+        let built = self.cc(&[&"-o", &binary, &file.0])?;
         assert!(
             built.status.success(),
             "the probe does not build: {}",
@@ -181,7 +197,7 @@ impl Headers<'_> {
             &"-Werror=incompatible-pointer-types",
             &"-Werror=int-conversion",
             &"-Werror=implicit-function-declaration",
-            &file,
+            &file.0,
         ])?;
         assert!(
             checked.status.success(),
@@ -223,7 +239,7 @@ impl Headers<'_> {
             &"-fsyntax-only",
             &"-Werror=incompatible-pointer-types",
             &"-Werror=int-conversion",
-            &file,
+            &file.0,
         ])?;
         assert!(
             checked.status.success(),
